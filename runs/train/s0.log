@@ -1,0 +1,17 @@
+ep   25  eps 0.886  block 0.1300  setupF 0.0086  Qc +7.666  Qr +5.766  rej 0.00  buf 3765
+ep   50  eps 0.767  block 0.1350  setupF 0.0029  Qc +8.913  Qr +6.969  rej 0.00  buf 7539
+ep   75  eps 0.649  block 0.1475  setupF 0.0000  Qc +8.819  Qr +6.882  rej 0.00  buf 11296
+ep  100  eps 0.530  block 0.1400  setupF 0.0000  Qc +8.953  Qr +7.062  rej 0.00  buf 15144
+ep  125  eps 0.411  block 0.1350  setupF 0.0000  Qc +9.131  Qr +7.143  rej 0.00  buf 18821
+ep  150  eps 0.292  block 0.1450  setupF 0.0029  Qc +8.950  Qr +7.072  rej 0.00  buf 20000
+ep  175  eps 0.173  block 0.1425  setupF 0.0000  Qc +8.955  Qr +7.018  rej 0.00  buf 20000
+ep  200  eps 0.055  block 0.1425  setupF 0.0000  Qc +8.829  Qr +7.121  rej 0.00  buf 20000
+ep  225  eps 0.050  block 0.1575  setupF 0.0178  Qc +8.874  Qr +6.990  rej 0.00  buf 20000
+ep  250  eps 0.050  block 0.1450  setupF 0.0000  Qc +8.876  Qr +6.986  rej 0.00  buf 20000
+ep  275  eps 0.050  block 0.1425  setupF 0.0029  Qc +8.924  Qr +6.967  rej 0.00  buf 20000
+ep  300  eps 0.050  block 0.1400  setupF 0.0000  Qc +8.961  Qr +7.060  rej 0.00  buf 20000
+ep  325  eps 0.050  block 0.1425  setupF 0.0029  Qc +8.855  Qr +6.962  rej 0.00  buf 20000
+ep  350  eps 0.050  block 0.1450  setupF 0.0029  Qc +8.892  Qr +6.967  rej 0.00  buf 20000
+ep  375  eps 0.050  block 0.1325  setupF 0.0086  Qc +8.928  Qr +7.057  rej 0.00  buf 20000
+ep  400  eps 0.050  block 0.1425  setupF 0.0029  Qc +8.871  Qr +7.004  rej 0.00  buf 20000
+SEED 0 DONE

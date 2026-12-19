@@ -1,0 +1,200 @@
+{
+  "seed": 4,
+  "history": [
+    {
+      "episode": 25,
+      "eps": 0.886,
+      "blocking": 0.14,
+      "setup_failure": 0.005813953488372093,
+      "decisions": 344,
+      "q_cand_max": 7.661259886830352,
+      "q_reject": 5.719636533149453,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 50,
+      "eps": 0.76725,
+      "blocking": 0.14,
+      "setup_failure": 0.0,
+      "decisions": 344,
+      "q_cand_max": 8.866598969282107,
+      "q_reject": 6.917748947476232,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 75,
+      "eps": 0.6485000000000001,
+      "blocking": 0.14249999999999996,
+      "setup_failure": 0.0,
+      "decisions": 343,
+      "q_cand_max": 9.020764303624457,
+      "q_reject": 7.067873573859301,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 100,
+      "eps": 0.5297499999999999,
+      "blocking": 0.14749999999999996,
+      "setup_failure": 0.0,
+      "decisions": 341,
+      "q_cand_max": 8.973742334024648,
+      "q_reject": 7.11795221815361,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 125,
+      "eps": 0.41100000000000003,
+      "blocking": 0.14,
+      "setup_failure": 0.005797101449275362,
+      "decisions": 345,
+      "q_cand_max": 8.97208438265151,
+      "q_reject": 7.064842852993288,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 150,
+      "eps": 0.29225,
+      "blocking": 0.14749999999999996,
+      "setup_failure": 0.0,
+      "decisions": 341,
+      "q_cand_max": 8.84745780463792,
+      "q_reject": 6.9295881472724625,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 175,
+      "eps": 0.1735,
+      "blocking": 0.13749999999999996,
+      "setup_failure": 0.005797101449275362,
+      "decisions": 345,
+      "q_cand_max": 8.89286026885544,
+      "q_reject": 6.938028419881627,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 200,
+      "eps": 0.054750000000000076,
+      "blocking": 0.15249999999999997,
+      "setup_failure": 0.011799410029498525,
+      "decisions": 339,
+      "q_cand_max": 8.800938060501684,
+      "q_reject": 6.8745780652251565,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 225,
+      "eps": 0.050000000000000044,
+      "blocking": 0.14,
+      "setup_failure": 0.0029069767441860465,
+      "decisions": 344,
+      "q_cand_max": 8.90339461038279,
+      "q_reject": 6.929561344690101,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 250,
+      "eps": 0.050000000000000044,
+      "blocking": 0.135,
+      "setup_failure": 0.002890173410404624,
+      "decisions": 346,
+      "q_cand_max": 8.874489475536897,
+      "q_reject": 6.81288746326645,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 275,
+      "eps": 0.050000000000000044,
+      "blocking": 0.13249999999999995,
+      "setup_failure": 0.0,
+      "decisions": 347,
+      "q_cand_max": 8.841531462215896,
+      "q_reject": 7.227264128088607,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 300,
+      "eps": 0.050000000000000044,
+      "blocking": 0.14500000000000002,
+      "setup_failure": 0.0,
+      "decisions": 342,
+      "q_cand_max": 8.793351951398348,
+      "q_reject": 7.168272517577947,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 325,
+      "eps": 0.050000000000000044,
+      "blocking": 0.135,
+      "setup_failure": 0.0,
+      "decisions": 346,
+      "q_cand_max": 8.859825208697016,
+      "q_reject": 6.911539966660428,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 350,
+      "eps": 0.050000000000000044,
+      "blocking": 0.14249999999999996,
+      "setup_failure": 0.0,
+      "decisions": 343,
+      "q_cand_max": 8.970522441252328,
+      "q_reject": 7.028025141957897,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 375,
+      "eps": 0.050000000000000044,
+      "blocking": 0.135,
+      "setup_failure": 0.002890173410404624,
+      "decisions": 346,
+      "q_cand_max": 8.787571584558211,
+      "q_reject": 6.553116276085032,
+      "reject_share": 0.0
+    },
+    {
+      "episode": 400,
+      "eps": 0.050000000000000044,
+      "blocking": 0.13249999999999995,
+      "setup_failure": 0.002881844380403458,
+      "decisions": 347,
+      "q_cand_max": 8.724432230682813,
+      "q_reject": 6.847870213841155,
+      "reject_share": 0.0
+    }
+  ],
+  "agent": {
+    "width": 64,
+    "layers": 3,
+    "heads": 4,
+    "dropout": 0.0,
+    "candidates": 8,
+    "gamma": 0.9,
+    "lr": 0.0003,
+    "target_period": 200,
+    "reject_bias": -0.5
+  },
+  "train": {
+    "episodes": 400,
+    "requests_per_episode": 200,
+    "warmup": 500,
+    "batch": 32,
+    "replay": 20000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_episodes": 200,
+    "target_period": 200,
+    "update_every": 4,
+    "val_every": 25,
+    "val_seeds": [
+      900,
+      901
+    ],
+    "grad_clip": 5.0
+  },
+  "reward": {
+    "w_class": 1.0,
+    "lam_attempt": 0.1,
+    "rho_decline": 1.0,
+    "gamma": 0.95
+  }
+}

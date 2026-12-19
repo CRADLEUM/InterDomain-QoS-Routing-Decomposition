@@ -1,0 +1,54 @@
+
+=== E7: a misreporting domain ===
+liarF is the first-attempt failure rate for routes crossing the liar; n is how many such routes were chosen
+
+model       dur  fac method                          block   setupF    liarF      n
+adaptive     60    2 advertised_shortest            0.1745   0.0727   0.0522   34.4
+adaptive     60    2 age_aware_rule                 0.1565   0.0505   0.0554   34.2
+adaptive     60    2 reputation_rule                0.1605   0.0470   0.0537   34.7
+adaptive     60    2 reputation_rule__no_signal     0.1565   0.0505   0.0554   34.2
+
+adaptive     90    2 advertised_shortest            0.2450   0.0887   0.0739   31.3
+adaptive     90    2 age_aware_rule                 0.2435   0.0638   0.0576   29.2
+adaptive     90    2 reputation_rule                0.2350   0.0699   0.0557   30.5
+adaptive     90    2 reputation_rule__no_signal     0.2435   0.0638   0.0576   29.2
+
+adaptive    120    2 advertised_shortest            0.2950   0.0884   0.0862   29.2
+adaptive    120    2 age_aware_rule                 0.2925   0.0749   0.0633   28.8
+adaptive    120    2 reputation_rule                0.2925   0.0790   0.0626   29.7
+adaptive    120    2 reputation_rule__no_signal     0.2925   0.0749   0.0633   28.8
+
+adaptive    150    2 advertised_shortest            0.3380   0.0750   0.0569   27.5
+adaptive    150    2 age_aware_rule                 0.3475   0.0660   0.0386   27.0
+adaptive    150    2 reputation_rule                0.3465   0.0586   0.0379   27.0
+adaptive    150    2 reputation_rule__no_signal     0.3475   0.0660   0.0386   27.0
+
+fixed        60    2 advertised_shortest            0.1690   0.0787   0.0743   35.8
+fixed        60    2 age_aware_rule                 0.1495   0.0447   0.0318   38.8
+fixed        60    2 reputation_rule                0.1480   0.0458   0.0452   38.8
+fixed        60    2 reputation_rule__no_signal     0.1495   0.0447   0.0318   38.8
+
+fixed        90    2 advertised_shortest            0.2390   0.0871   0.0872   33.1
+fixed        90    2 age_aware_rule                 0.2330   0.0687   0.0689   34.3
+fixed        90    2 reputation_rule                0.2355   0.0694   0.0663   33.9
+fixed        90    2 reputation_rule__no_signal     0.2330   0.0687   0.0689   34.3
+
+fixed       120    2 advertised_shortest            0.2895   0.0886   0.0949   30.1
+fixed       120    2 age_aware_rule                 0.2890   0.0792   0.0732   32.7
+fixed       120    2 reputation_rule                0.2940   0.0737   0.0711   32.7
+fixed       120    2 reputation_rule__no_signal     0.2890   0.0792   0.0732   32.7
+
+fixed       150    2 advertised_shortest            0.3380   0.0762   0.0652   27.9
+fixed       150    2 age_aware_rule                 0.3400   0.0624   0.0664   29.9
+fixed       150    2 reputation_rule                0.3425   0.0604   0.0555   29.5
+fixed       150    2 reputation_rule__no_signal     0.3400   0.0624   0.0664   29.9
+
+=== does the reputation signal help?  paired on blocking ===
+  adaptive  dur60 x2  signal on minus off: +0.0040 [-0.0070,+0.0165]
+  adaptive  dur90 x2  signal on minus off: -0.0085 [-0.0185,+0.0005]
+  adaptive  dur120 x2  signal on minus off: +0.0000 [-0.0105,+0.0100]
+  adaptive  dur150 x2  signal on minus off: -0.0010 [-0.0105,+0.0075]
+  fixed     dur60 x2  signal on minus off: -0.0015 [-0.0105,+0.0075]
+  fixed     dur90 x2  signal on minus off: +0.0025 [-0.0095,+0.0145]
+  fixed     dur120 x2  signal on minus off: +0.0050 [-0.0065,+0.0195]
+  fixed     dur150 x2  signal on minus off: +0.0025 [-0.0070,+0.0115]

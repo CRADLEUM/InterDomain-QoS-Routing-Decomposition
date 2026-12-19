@@ -1,0 +1,31 @@
+{
+  "first_attempt_failure_advertised_shortest": 0.023096129837702872,
+  "first_attempt_failure_perfect_chooser": 0.0018726591760299626,
+  "max_relative_reduction_available": 0.9189189189189189,
+  "first_attempt_failure_age_aware_rule": 0.011860174781523096,
+  "first_attempt_failure_max_margin": 0.011235955056179775,
+  "max_relative_reduction_vs_best_heuristic": 0.8333333333333334,
+  "g3_threshold_relative_reduction": 0.15,
+  "g3_reachable_in_principle": true,
+  "decisions_total": 1649,
+  "decisions_multi_candidate": 1602,
+  "q1_within_request_spread": 0.3445692883895131,
+  "q1_across_request_spread": 0.18188655522861064,
+  "q2_share_argmax_is_first_candidate": 0.978776529338327,
+  "q3_within_as_share_of_bootstrapped_return": 0.021617125865864558,
+  "q2_conditional_share_argmax_is_first_given_candidates_differ": 0.9384057971014492,
+  "share_of_decisions_where_candidates_differ": 0.3445692883895131,
+  "n_discriminating_decisions": 552,
+  "mean_spread_on_discriminating_decisions": 1.0,
+  "mean_candidates": 7.33270911360799,
+  "mean_honourable": 6.583021223470662,
+  "reward_spec": {
+    "w_class": 1.0,
+    "lam_attempt": 0.1,
+    "rho_decline": 1.0,
+    "gamma": 0.95
+  },
+  "seeds": 5,
+  "period": 40.0,
+  "requests": 400
+}

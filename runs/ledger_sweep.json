@@ -1,0 +1,152 @@
+{
+  "latencies": [
+    0.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0,
+    100.0
+  ],
+  "methods": [
+    "advertised_shortest",
+    "max_advertised_margin",
+    "age_aware_rule"
+  ],
+  "seeds": 10,
+  "period": 40.0,
+  "requests": 200,
+  "results": {
+    "0.0": {
+      "commit_dated_age": 18.306078758147752,
+      "true_age": 18.306078758147752,
+      "dissemination_share": 0.0,
+      "blocking": {
+        "advertised_shortest": 0.163,
+        "max_advertised_margin": 0.156,
+        "age_aware_rule": 0.15050000000000002
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.020583580665493772,
+        "max_advertised_margin": 0.013281325294172594,
+        "age_aware_rule": 0.013565886974236916
+      },
+      "all_commit_age": 18.306078758147752,
+      "all_true_age": 18.306078758147752,
+      "all_share": 0.0,
+      "post_commit_age": 18.673389122051777,
+      "post_true_age": 18.673389122051777,
+      "post_share": 0.0,
+      "post_bootstrap_frac": 0.9006092146231591
+    },
+    "5.0": {
+      "commit_dated_age": 18.90315162601204,
+      "true_age": 23.280859959345374,
+      "dissemination_share": 0.25829968075292026,
+      "blocking": {
+        "advertised_shortest": 0.181,
+        "max_advertised_margin": 0.16799999999999998,
+        "age_aware_rule": 0.16599999999999998
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.09288627480805439,
+        "max_advertised_margin": 0.08021840198617539,
+        "age_aware_rule": 0.08107510140811931
+      },
+      "all_commit_age": 18.90315162601204,
+      "all_true_age": 23.280859959345374,
+      "all_share": 0.25829968075292026,
+      "post_commit_age": 19.180189915105217,
+      "post_true_age": 24.180189915105217,
+      "post_share": 0.2949497597916289,
+      "post_bootstrap_frac": 0.8755416666666667
+    },
+    "10.0": {
+      "commit_dated_age": 19.11674544709486,
+      "true_age": 27.62174544709486,
+      "dissemination_share": 0.3614347663292527,
+      "blocking": {
+        "advertised_shortest": 0.183,
+        "max_advertised_margin": 0.18,
+        "age_aware_rule": 0.176
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.12989149898355923,
+        "max_advertised_margin": 0.10406874443684613,
+        "age_aware_rule": 0.11232923842402227
+      },
+      "all_commit_age": 19.11674544709486,
+      "all_true_age": 27.62174544709486,
+      "all_share": 0.3614347663292527,
+      "post_commit_age": 19.122675074806136,
+      "post_true_age": 29.122675074806136,
+      "post_share": 0.4248715001696617,
+      "post_bootstrap_frac": 0.8504999999999999
+    },
+    "25.0": {
+      "commit_dated_age": 20.42465027924028,
+      "true_age": 39.79235861257361,
+      "dissemination_share": 0.4796698042919042,
+      "blocking": {
+        "advertised_shortest": 0.18949999999999997,
+        "max_advertised_margin": 0.18249999999999997,
+        "age_aware_rule": 0.1905
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.1839037998012837,
+        "max_advertised_margin": 0.15980224505279916,
+        "age_aware_rule": 0.16635628742265718
+      },
+      "all_commit_age": 20.42465027924028,
+      "all_true_age": 39.79235861257361,
+      "all_share": 0.4796698042919042,
+      "post_commit_age": 18.924547214965784,
+      "post_true_age": 43.924547214965784,
+      "post_share": 0.6191673669372925,
+      "post_bootstrap_frac": 0.7747083333333333
+    },
+    "50.0": {
+      "commit_dated_age": 25.287933573322835,
+      "true_age": 57.73168357332283,
+      "dissemination_share": 0.48721654925122077,
+      "blocking": {
+        "advertised_shortest": 0.1995,
+        "max_advertised_margin": 0.19550000000000003,
+        "age_aware_rule": 0.194
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.19484054873148673,
+        "max_advertised_margin": 0.21403440621326109,
+        "age_aware_rule": 0.22354662325425734
+      },
+      "all_commit_age": 25.287933573322835,
+      "all_true_age": 57.73168357332283,
+      "all_share": 0.48721654925122077,
+      "post_commit_age": 18.846117372173868,
+      "post_true_age": 68.84611737217388,
+      "post_share": 0.7507826651219763,
+      "post_bootstrap_frac": 0.648875
+    },
+    "100.0": {
+      "commit_dated_age": 43.99187497166111,
+      "true_age": 84.19187497166111,
+      "dissemination_share": 0.3449067807157314,
+      "blocking": {
+        "advertised_shortest": 0.20750000000000002,
+        "max_advertised_margin": 0.1955,
+        "age_aware_rule": 0.202
+      },
+      "setup_failure": {
+        "advertised_shortest": 0.21361088821836063,
+        "max_advertised_margin": 0.22212783457465704,
+        "age_aware_rule": 0.22609156186838475
+      },
+      "all_commit_age": 43.99187497166111,
+      "all_true_age": 84.19187497166111,
+      "all_share": 0.3449067807157314,
+      "post_commit_age": 17.71489512240884,
+      "post_true_age": 117.71489512240882,
+      "post_share": 0.8585161117265196,
+      "post_bootstrap_frac": 0.40199999999999997
+    }
+  }
+}

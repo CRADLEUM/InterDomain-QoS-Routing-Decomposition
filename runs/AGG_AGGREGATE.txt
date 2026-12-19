@@ -1,0 +1,86 @@
+
+=== E5: blocking and setup failure against MEASURED age ===
+(age is measured at decision time, not the configured period)
+
+blocking = infeasible + declined + setup-exhausted, exactly; shares are over all offered requests
+
+ period method                       age    block  infeas  declin  setupX   setupF    att     level
+     40 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+     40 stale_oracle               12.93   0.1665  0.0395  0.1060  0.0210   0.0799   1.47      mesh
+     40 advertised_shortest        13.29   0.1720  0.0325  0.1055  0.0340   0.0781   1.12      mesh
+     40 max_advertised_margin      12.14   0.1520  0.0400  0.0880  0.0240   0.0459   1.07      mesh
+     40 age_discounted_widest      11.05   0.1585  0.0360  0.0880  0.0345   0.0577   1.09      mesh
+     40 age_aware_rule             11.54   0.1525  0.0265  0.1030  0.0230   0.0404   1.06      mesh
+     40 fewest_domains             12.26   0.1570  0.0240  0.0985  0.0345   0.0799   1.12      mesh
+     40 random_candidate           13.38   0.2455  0.0355  0.1490  0.0610   0.1842   1.27      mesh
+
+     40 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      node
+     40 stale_oracle               20.75   0.4015  0.0050  0.0180  0.3785   0.7094  13.74      node
+     40 advertised_shortest        21.02   0.5160  0.0035  0.0110  0.5015   0.6800   2.24      node
+     40 max_advertised_margin      21.50   0.5110  0.0005  0.0050  0.5055   0.6900   2.26      node
+     40 age_discounted_widest      19.35   0.5205  0.0035  0.0035  0.5135   0.7050   2.29      node
+     40 age_aware_rule             19.03   0.5180  0.0005  0.0090  0.5085   0.6935   2.26      node
+     40 fewest_domains             20.57   0.5025  0.0040  0.0075  0.4910   0.6577   2.18      node
+     40 random_candidate           23.26   0.6045  0.0045  0.0115  0.5885   0.8302   2.52      node
+
+     40 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00   pathlet
+     40 stale_oracle               11.23   0.1090  0.0575  0.0345  0.0170   0.0761   1.69   pathlet
+     40 advertised_shortest        11.50   0.1135  0.0475  0.0310  0.0350   0.0758   1.12   pathlet
+     40 max_advertised_margin      11.29   0.1055  0.0585  0.0220  0.0250   0.0466   1.08   pathlet
+     40 age_discounted_widest       9.75   0.1125  0.0430  0.0345  0.0350   0.0526   1.09   pathlet
+     40 age_aware_rule             10.05   0.1080  0.0540  0.0260  0.0280   0.0527   1.09   pathlet
+     40 fewest_domains             10.65   0.1110  0.0480  0.0285  0.0345   0.0762   1.12   pathlet
+     40 random_candidate           11.02   0.1555  0.0665  0.0445  0.0445   0.1717   1.25   pathlet
+
+     40 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      star
+     40 stale_oracle               17.90   0.4060  0.0110  0.0740  0.3210   0.6486   9.31      star
+     40 advertised_shortest        18.62   0.4870  0.0030  0.0510  0.4330   0.6303   2.10      star
+     40 max_advertised_margin      18.77   0.4845  0.0020  0.0375  0.4450   0.6402   2.14      star
+     40 age_discounted_widest      16.55   0.4725  0.0015  0.0360  0.4350   0.6537   2.17      star
+     40 age_aware_rule             16.69   0.4845  0.0030  0.0410  0.4405   0.6350   2.13      star
+     40 fewest_domains             17.91   0.4775  0.0030  0.0595  0.4150   0.5911   2.04      star
+     40 random_candidate           21.05   0.5625  0.0030  0.0375  0.5220   0.7900   2.41      star
+
+=== paired differences in blocking, per period ===
+negative favours the method; CI is a hierarchical bootstrap over seeds then requests
+
+-- mesh period 40 (measured age 13.29)
+   fresh_oracle             vs advertised_shortest  -0.0990 [-0.1265,-0.0710]   vs rule -0.0795 [-0.1035,-0.0565]
+   stale_oracle             vs advertised_shortest  -0.0055 [-0.0195,+0.0080]   vs rule +0.0140 [-0.0060,+0.0340]
+   max_advertised_margin    vs advertised_shortest  -0.0200 [-0.0390,-0.0005]   vs rule -0.0005 [-0.0160,+0.0160]
+   age_discounted_widest    vs advertised_shortest  -0.0135 [-0.0355,+0.0095]   vs rule +0.0060 [-0.0155,+0.0265]
+   age_aware_rule           vs advertised_shortest  -0.0195 [-0.0400,+0.0005]
+   fewest_domains           vs advertised_shortest  -0.0150 [-0.0330,+0.0030]   vs rule +0.0045 [-0.0145,+0.0230]
+   random_candidate         vs advertised_shortest  +0.0735 [+0.0410,+0.1065]   vs rule +0.0930 [+0.0655,+0.1215]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin', 'age_aware_rule']
+
+-- node period 40 (measured age 21.02)
+   fresh_oracle             vs advertised_shortest  -0.4430 [-0.5030,-0.3810]   vs rule -0.4450 [-0.5075,-0.3750]
+   stale_oracle             vs advertised_shortest  -0.1145 [-0.1555,-0.0740]   vs rule -0.1165 [-0.1555,-0.0785]
+   max_advertised_margin    vs advertised_shortest  -0.0050 [-0.0270,+0.0175]   vs rule -0.0070 [-0.0275,+0.0120]
+   age_discounted_widest    vs advertised_shortest  +0.0045 [-0.0175,+0.0260]   vs rule +0.0025 [-0.0220,+0.0275]
+   age_aware_rule           vs advertised_shortest  +0.0020 [-0.0250,+0.0290]
+   fewest_domains           vs advertised_shortest  -0.0135 [-0.0275,+0.0000]   vs rule -0.0155 [-0.0420,+0.0115]
+   random_candidate         vs advertised_shortest  +0.0885 [+0.0620,+0.1150]   vs rule +0.0865 [+0.0525,+0.1225]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'stale_oracle', 'random_candidate']
+
+-- pathlet period 40 (measured age 11.50)
+   fresh_oracle             vs advertised_shortest  -0.0405 [-0.0570,-0.0245]   vs rule -0.0350 [-0.0520,-0.0185]
+   stale_oracle             vs advertised_shortest  -0.0045 [-0.0190,+0.0100]   vs rule +0.0010 [-0.0165,+0.0180]
+   max_advertised_margin    vs advertised_shortest  -0.0080 [-0.0250,+0.0080]   vs rule -0.0025 [-0.0190,+0.0130]
+   age_discounted_widest    vs advertised_shortest  -0.0010 [-0.0185,+0.0160]   vs rule +0.0045 [-0.0110,+0.0190]
+   age_aware_rule           vs advertised_shortest  -0.0055 [-0.0195,+0.0095]
+   fewest_domains           vs advertised_shortest  -0.0025 [-0.0180,+0.0120]   vs rule +0.0030 [-0.0140,+0.0195]
+   random_candidate         vs advertised_shortest  +0.0420 [+0.0215,+0.0630]   vs rule +0.0475 [+0.0290,+0.0660]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate']
+
+-- star period 40 (measured age 18.62)
+   fresh_oracle             vs advertised_shortest  -0.4140 [-0.4720,-0.3505]   vs rule -0.4115 [-0.4730,-0.3465]
+   stale_oracle             vs advertised_shortest  -0.0810 [-0.1220,-0.0405]   vs rule -0.0785 [-0.1180,-0.0405]
+   max_advertised_margin    vs advertised_shortest  -0.0025 [-0.0225,+0.0180]   vs rule +0.0000 [-0.0180,+0.0175]
+   age_discounted_widest    vs advertised_shortest  -0.0145 [-0.0420,+0.0115]   vs rule -0.0120 [-0.0385,+0.0115]
+   age_aware_rule           vs advertised_shortest  -0.0025 [-0.0265,+0.0205]
+   fewest_domains           vs advertised_shortest  -0.0095 [-0.0265,+0.0065]   vs rule -0.0070 [-0.0300,+0.0165]
+   random_candidate         vs advertised_shortest  +0.0755 [+0.0480,+0.1030]   vs rule +0.0780 [+0.0470,+0.1100]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'stale_oracle', 'random_candidate']
+

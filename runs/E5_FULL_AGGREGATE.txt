@@ -1,0 +1,124 @@
+
+=== E5: blocking and setup failure against MEASURED age ===
+(age is measured at decision time, not the configured period)
+
+blocking = infeasible + declined + setup-exhausted, exactly; shares are over all offered requests
+
+ period method                       age    block  infeas  declin  setupX   setupF    att     level
+     10 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+     10 stale_oracle                5.24   0.1575  0.0400  0.0835  0.0340   0.0961   1.75      mesh
+     10 advertised_shortest         5.21   0.1700  0.0340  0.0860  0.0500   0.0971   1.15      mesh
+     10 max_advertised_margin       5.24   0.1455  0.0375  0.0715  0.0365   0.0622   1.10      mesh
+     10 age_discounted_widest       4.93   0.1460  0.0335  0.0740  0.0385   0.0609   1.10      mesh
+     10 age_aware_rule              5.06   0.1570  0.0325  0.0865  0.0380   0.0629   1.10      mesh
+     10 fewest_domains              5.07   0.1595  0.0365  0.0785  0.0445   0.0860   1.14      mesh
+     10 random_candidate            5.51   0.2340  0.0520  0.1115  0.0705   0.2051   1.31      mesh
+
+     20 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+     20 stale_oracle                8.42   0.1695  0.0455  0.0975  0.0265   0.0821   1.63      mesh
+     20 advertised_shortest         8.22   0.1650  0.0320  0.0945  0.0385   0.0856   1.13      mesh
+     20 max_advertised_margin       8.53   0.1540  0.0375  0.0835  0.0330   0.0597   1.09      mesh
+     20 age_discounted_widest       7.66   0.1575  0.0275  0.0930  0.0370   0.0565   1.09      mesh
+     20 age_aware_rule              7.94   0.1535  0.0295  0.0865  0.0375   0.0589   1.10      mesh
+     20 fewest_domains              8.02   0.1565  0.0315  0.0880  0.0370   0.0782   1.12      mesh
+     20 random_candidate            8.81   0.2340  0.0355  0.1330  0.0655   0.1957   1.29      mesh
+
+     40 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+     40 stale_oracle               12.93   0.1665  0.0395  0.1060  0.0210   0.0799   1.47      mesh
+     40 advertised_shortest        13.29   0.1720  0.0325  0.1055  0.0340   0.0781   1.12      mesh
+     40 max_advertised_margin      12.14   0.1520  0.0400  0.0880  0.0240   0.0459   1.07      mesh
+     40 age_discounted_widest      11.05   0.1585  0.0360  0.0880  0.0345   0.0577   1.09      mesh
+     40 age_aware_rule             11.54   0.1525  0.0265  0.1030  0.0230   0.0404   1.06      mesh
+     40 fewest_domains             12.26   0.1570  0.0240  0.0985  0.0345   0.0799   1.12      mesh
+     40 random_candidate           13.38   0.2455  0.0355  0.1490  0.0610   0.1842   1.27      mesh
+
+     80 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+     80 stale_oracle               18.29   0.1735  0.0300  0.1280  0.0155   0.0648   1.36      mesh
+     80 advertised_shortest        18.91   0.1805  0.0210  0.1275  0.0320   0.0676   1.11      mesh
+     80 max_advertised_margin      16.51   0.1590  0.0320  0.1035  0.0235   0.0438   1.07      mesh
+     80 age_discounted_widest      15.05   0.1720  0.0250  0.1175  0.0295   0.0492   1.08      mesh
+     80 age_aware_rule             15.73   0.1650  0.0230  0.1215  0.0205   0.0401   1.07      mesh
+     80 fewest_domains             17.60   0.1645  0.0170  0.1155  0.0320   0.0720   1.11      mesh
+     80 random_candidate           18.29   0.2510  0.0440  0.1540  0.0530   0.1740   1.25      mesh
+
+    160 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+    160 stale_oracle               23.82   0.1840  0.0225  0.1460  0.0155   0.0617   1.32      mesh
+    160 advertised_shortest        25.50   0.1925  0.0175  0.1420  0.0330   0.0690   1.11      mesh
+    160 max_advertised_margin      20.50   0.1610  0.0295  0.1110  0.0205   0.0421   1.06      mesh
+    160 age_discounted_widest      19.16   0.1855  0.0310  0.1290  0.0255   0.0479   1.08      mesh
+    160 age_aware_rule             21.54   0.1775  0.0270  0.1315  0.0190   0.0347   1.06      mesh
+    160 fewest_domains             22.60   0.1765  0.0160  0.1310  0.0295   0.0705   1.11      mesh
+    160 random_candidate           22.04   0.2505  0.0350  0.1670  0.0485   0.1767   1.25      mesh
+
+    320 fresh_oracle                0.00   0.0730  0.0730  0.0000  0.0000   0.0000   1.00      mesh
+    320 stale_oracle               25.13   0.1855  0.0225  0.1485  0.0145   0.0597   1.31      mesh
+    320 advertised_shortest        26.38   0.1925  0.0175  0.1430  0.0320   0.0679   1.11      mesh
+    320 max_advertised_margin      20.93   0.1620  0.0295  0.1110  0.0215   0.0433   1.07      mesh
+    320 age_discounted_widest      19.28   0.1910  0.0225  0.1445  0.0240   0.0417   1.07      mesh
+    320 age_aware_rule             21.84   0.1770  0.0300  0.1260  0.0210   0.0381   1.06      mesh
+    320 fewest_domains             23.54   0.1770  0.0160  0.1320  0.0290   0.0699   1.11      mesh
+    320 random_candidate           23.86   0.2540  0.0345  0.1720  0.0475   0.1714   1.24      mesh
+
+=== paired differences in blocking, per period ===
+negative favours the method; CI is a hierarchical bootstrap over seeds then requests
+
+-- mesh period 10 (measured age 5.21)
+   fresh_oracle             vs advertised_shortest  -0.0970 [-0.1210,-0.0730]   vs rule -0.0840 [-0.1070,-0.0615]
+   stale_oracle             vs advertised_shortest  -0.0125 [-0.0250,-0.0015]   vs rule +0.0005 [-0.0155,+0.0165]
+   max_advertised_margin    vs advertised_shortest  -0.0245 [-0.0410,-0.0085]   vs rule -0.0115 [-0.0245,+0.0015]
+   age_discounted_widest    vs advertised_shortest  -0.0240 [-0.0440,-0.0050]   vs rule -0.0110 [-0.0285,+0.0065]
+   age_aware_rule           vs advertised_shortest  -0.0130 [-0.0285,+0.0020]
+   fewest_domains           vs advertised_shortest  -0.0105 [-0.0280,+0.0070]   vs rule +0.0025 [-0.0155,+0.0195]
+   random_candidate         vs advertised_shortest  +0.0640 [+0.0320,+0.0975]   vs rule +0.0770 [+0.0465,+0.1085]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin', 'age_discounted_widest']
+
+-- mesh period 20 (measured age 8.22)
+   fresh_oracle             vs advertised_shortest  -0.0920 [-0.1200,-0.0655]   vs rule -0.0805 [-0.1085,-0.0540]
+   stale_oracle             vs advertised_shortest  +0.0045 [-0.0095,+0.0195]   vs rule +0.0160 [-0.0020,+0.0340]
+   max_advertised_margin    vs advertised_shortest  -0.0110 [-0.0295,+0.0075]   vs rule +0.0005 [-0.0135,+0.0140]
+   age_discounted_widest    vs advertised_shortest  -0.0075 [-0.0275,+0.0135]   vs rule +0.0040 [-0.0140,+0.0220]
+   age_aware_rule           vs advertised_shortest  -0.0115 [-0.0315,+0.0090]
+   fewest_domains           vs advertised_shortest  -0.0085 [-0.0285,+0.0120]   vs rule +0.0030 [-0.0165,+0.0235]
+   random_candidate         vs advertised_shortest  +0.0690 [+0.0380,+0.1010]   vs rule +0.0805 [+0.0530,+0.1085]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate']
+
+-- mesh period 40 (measured age 13.29)
+   fresh_oracle             vs advertised_shortest  -0.0990 [-0.1265,-0.0710]   vs rule -0.0795 [-0.1035,-0.0565]
+   stale_oracle             vs advertised_shortest  -0.0055 [-0.0195,+0.0080]   vs rule +0.0140 [-0.0060,+0.0340]
+   max_advertised_margin    vs advertised_shortest  -0.0200 [-0.0390,-0.0005]   vs rule -0.0005 [-0.0160,+0.0160]
+   age_discounted_widest    vs advertised_shortest  -0.0135 [-0.0355,+0.0095]   vs rule +0.0060 [-0.0155,+0.0265]
+   age_aware_rule           vs advertised_shortest  -0.0195 [-0.0400,+0.0005]
+   fewest_domains           vs advertised_shortest  -0.0150 [-0.0330,+0.0030]   vs rule +0.0045 [-0.0145,+0.0230]
+   random_candidate         vs advertised_shortest  +0.0735 [+0.0410,+0.1065]   vs rule +0.0930 [+0.0655,+0.1215]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin', 'age_aware_rule']
+
+-- mesh period 80 (measured age 18.91)
+   fresh_oracle             vs advertised_shortest  -0.1075 [-0.1375,-0.0785]   vs rule -0.0920 [-0.1240,-0.0600]
+   stale_oracle             vs advertised_shortest  -0.0070 [-0.0240,+0.0110]   vs rule +0.0085 [-0.0095,+0.0270]
+   max_advertised_margin    vs advertised_shortest  -0.0215 [-0.0425,-0.0010]   vs rule -0.0060 [-0.0245,+0.0115]
+   age_discounted_widest    vs advertised_shortest  -0.0085 [-0.0325,+0.0155]   vs rule +0.0070 [-0.0175,+0.0310]
+   age_aware_rule           vs advertised_shortest  -0.0155 [-0.0400,+0.0100]
+   fewest_domains           vs advertised_shortest  -0.0160 [-0.0380,+0.0100]   vs rule -0.0005 [-0.0175,+0.0170]
+   random_candidate         vs advertised_shortest  +0.0705 [+0.0345,+0.1075]   vs rule +0.0860 [+0.0605,+0.1125]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin']
+
+-- mesh period 160 (measured age 25.50)
+   fresh_oracle             vs advertised_shortest  -0.1195 [-0.1530,-0.0860]   vs rule -0.1045 [-0.1345,-0.0740]
+   stale_oracle             vs advertised_shortest  -0.0085 [-0.0210,+0.0030]   vs rule +0.0065 [-0.0185,+0.0340]
+   max_advertised_margin    vs advertised_shortest  -0.0315 [-0.0540,-0.0100]   vs rule -0.0165 [-0.0375,+0.0040]
+   age_discounted_widest    vs advertised_shortest  -0.0070 [-0.0320,+0.0210]   vs rule +0.0080 [-0.0175,+0.0335]
+   age_aware_rule           vs advertised_shortest  -0.0150 [-0.0415,+0.0120]
+   fewest_domains           vs advertised_shortest  -0.0160 [-0.0390,+0.0065]   vs rule -0.0010 [-0.0260,+0.0230]
+   random_candidate         vs advertised_shortest  +0.0580 [+0.0215,+0.0920]   vs rule +0.0730 [+0.0425,+0.1050]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin']
+
+-- mesh period 320 (measured age 26.38)
+   fresh_oracle             vs advertised_shortest  -0.1195 [-0.1525,-0.0860]   vs rule -0.1040 [-0.1350,-0.0720]
+   stale_oracle             vs advertised_shortest  -0.0070 [-0.0195,+0.0045]   vs rule +0.0085 [-0.0165,+0.0355]
+   max_advertised_margin    vs advertised_shortest  -0.0305 [-0.0540,-0.0080]   vs rule -0.0150 [-0.0355,+0.0050]
+   age_discounted_widest    vs advertised_shortest  -0.0015 [-0.0260,+0.0250]   vs rule +0.0140 [-0.0095,+0.0390]
+   age_aware_rule           vs advertised_shortest  -0.0155 [-0.0425,+0.0120]
+   fewest_domains           vs advertised_shortest  -0.0155 [-0.0390,+0.0080]   vs rule +0.0000 [-0.0240,+0.0235]
+   random_candidate         vs advertised_shortest  +0.0615 [+0.0230,+0.0990]   vs rule +0.0770 [+0.0450,+0.1095]
+   Holm-significant against advertised_shortest: ['fresh_oracle', 'random_candidate', 'max_advertised_margin']
+
