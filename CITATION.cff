@@ -3,6 +3,7 @@ message: "If you use this software or replication archive, please cite both this
 title: "Inter-Domain QoS Routing under Stale, Aggregated State: Simulator, Checkpoints, and Replication Archive"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25405093"
 date-released: "2026-12-18"
 authors:
   - family-names: "Uludag"

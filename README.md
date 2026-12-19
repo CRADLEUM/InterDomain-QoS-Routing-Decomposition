@@ -1,5 +1,7 @@
 # Inter-Domain QoS Routing under Stale, Aggregated State — Replication Archive
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25405093.svg)](https://doi.org/10.5281/zenodo.25405093)
+
 Code, configurations, trained 10-seed Double-DQN checkpoints, exact pure-NumPy
 checkpoint evaluator, and complete JSON logs behind every table and figure in:
 
@@ -9,6 +11,7 @@ checkpoint evaluator, and complete JSON logs behind every table and figure in:
 
 Companion single-domain study archive:
 [`CRADLEUM/Online-QoS-Routing-Decomposition`](https://github.com/CRADLEUM/Online-QoS-Routing-Decomposition)
+([DOI: 10.5281/zenodo.25405128](https://doi.org/10.5281/zenodo.25405128))
 
 ## Summary of Findings
 
