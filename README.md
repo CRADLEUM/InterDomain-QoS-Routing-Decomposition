@@ -6,8 +6,8 @@ Code, configurations, trained 10-seed Double-DQN checkpoints, exact pure-NumPy
 checkpoint evaluator, and complete JSON logs behind every table and figure in:
 
 > M. K. Uludag, M. Karakus, E. Guler, F. Ayaz, K. Nahrstedt, and S. Uludag,
-> **"How Much Does Learning Add to Inter-Domain QoS Routing under Stale,
-> Aggregated State? A Decomposition,"** 2026.
+> **"Inter-Domain QoS Routing under Stale, Aggregated Pathlet State: Decomposing
+> Topology Aggregation, Ledger Commit Delay, and Learned Selection,"** 2026.
 
 Companion single-domain study archive:
 [`CRADLEUM/Online-QoS-Routing-Decomposition`](https://github.com/CRADLEUM/Online-QoS-Routing-Decomposition)

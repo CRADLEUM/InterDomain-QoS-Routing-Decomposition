@@ -28,7 +28,7 @@ repository-code: "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposit
 license: MIT
 preferred-citation:
   type: article
-  title: "How Much Does Learning Add to Inter-Domain QoS Routing under Stale, Aggregated State? A Decomposition"
+  title: "Inter-Domain QoS Routing under Stale, Aggregated Pathlet State: Decomposing Topology Aggregation, Ledger Commit Delay, and Learned Selection"
   authors:
   - family-names: "Uludag"
     given-names: "Mehmed Kerem"
