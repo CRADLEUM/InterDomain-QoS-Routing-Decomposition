@@ -1,0 +1,50 @@
+{
+ "seed": 70013,
+ "counts": {
+  "offered": 1600,
+  "admitted": 1258,
+  "attempted": 1273,
+  "no_candidate": 327,
+  "setup_exhausted": 15,
+  "setup_failures": 93,
+  "attempts_total": 1388,
+  "crankback_installs": 78,
+  "empty_diff": 0,
+  "list_diff": 425,
+  "first_diff": 0,
+  "top3_diff": 143,
+  "shadow_admitted": 1256,
+  "shadow_attempts": 1390,
+  "r1_3Donly": 0,
+  "r1_2Donly": 0,
+  "r1_both": 1180,
+  "r1_neither": 420,
+  "r2_3Donly": 2,
+  "r2_2Donly": 0,
+  "r2_both": 1244,
+  "r2_neither": 354,
+  "r3_3Donly": 2,
+  "r3_2Donly": 0,
+  "r3_both": 1256,
+  "r3_neither": 342,
+  "3Donly_same_border_sequence_as_own_first": 2,
+  "3Donly_loser_first_delay_promise": 2,
+  "pub_bytes": 2658432
+ },
+ "events": [
+  {
+   "request_index": 922,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1506,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  }
+ ]
+}

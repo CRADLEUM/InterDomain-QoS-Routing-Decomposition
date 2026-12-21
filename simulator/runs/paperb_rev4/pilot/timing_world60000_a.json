@@ -1,0 +1,125 @@
+{
+ "world": 60000,
+ "sha256": {
+  "configs/base.yaml": "30803fd6b5e04d1584c99d0655c3e350bcad368cba416148dcb8044db0938f8d",
+  "gtnq/graph.py": "6860b3fe6de431aa5dfac7af52d982b2a33ccc79b16f9a16059f620cad2058a9",
+  "gtnq/interdomain/__init__.py": "e12d44d80a816425f2a726c516107bd562a92c7433caa17801fc0f9c85bbe245",
+  "gtnq/interdomain/agent.py": "95fcffa3839069599a9ebabaa5ac1986b858cbe47d8c00988a43cdcec4187227",
+  "gtnq/interdomain/baselines.py": "893011399c8357a0b678d610e5df4827fce5a38a88b291df68a86d67caa59305",
+  "gtnq/interdomain/experiment.py": "f8906c13898ec903aa1bc80a9aa4750ebe4c352f6221c8b96e0cd218446f09ee",
+  "gtnq/interdomain/install.py": "c0880f3fc841a961e16a11a00fa7990230b3e51619e50abe098232138aef86e1",
+  "gtnq/interdomain/internetwork.py": "21aa290afc59aef044f62957396589ef76841d05fad6f055e51011f0c720333d",
+  "gtnq/interdomain/ledger.py": "309181c34eca8d3dceb84d157b507d7ca8b76ab3f79dfe0123922a3c51a4a4e8",
+  "gtnq/interdomain/pathlet.py": "a8a2677c07d13c06864e7666f9c5868b4e36f8fb8f700af9bbbb58e0ef2e6ff3",
+  "gtnq/interdomain/reward.py": "ea20c8ee8163e4ac78f12199e4db5879fa352b61b0fe6fd07e5a488962c44ab2",
+  "gtnq/interdomain/routing.py": "803e8cf923763787b05bdf73161ae66ad6433de1c015797b05d3bef2f2ecf07b",
+  "gtnq/interdomain/train.py": "59d89dd4ca23ab62a2a42e6cfddd673a30e1fad1c6386ac948a6d71d1cd29ebe",
+  "gtnq/interdomain/trust.py": "017d73d75de253b99d8481ff2f844c0dc619c92ba365aa0ba160c6ad9ef8b0ef",
+  "gtnq/oracle.py": "f0c71ee4be71d7b1f8c3ca392fa491b0e50dc24d8600ec520830a911361dc45a",
+  "gtnq/qos.py": "7ed7b0caf02382151db9586618c99a93c4e60579e65c3faf098b97fbcb25d844",
+  "scripts/run_paperb_rev2.py": "6ee5f8889c2fb4263e0aeeba54946a03b0919ad05308ac48acbcc02fe4ada65b",
+  "scripts/run_paperb_rev4.py": "3fd3cec02ebeeea4d4745c08290cae923fa2302b731485585c54481829088881"
+ },
+ "arms": {
+  "legacy_s2_mesh_baseline": {
+   "seconds": 47.26405685895588,
+   "blocking": 0.234375,
+   "offered": 1600
+  },
+  "s2_mesh_aware": {
+   "seconds": 47.59255447704345,
+   "blocking": 0.234375,
+   "offered": 1600
+  },
+  "s2_pathlet3_aware": {
+   "seconds": 75.46096137096174,
+   "blocking": 0.0425,
+   "offered": 1600
+  },
+  "s2_pathlet5_aware": {
+   "seconds": 84.399928955012,
+   "blocking": 0.04375,
+   "offered": 1600
+  },
+  "s2_fastwide_aware": {
+   "seconds": 84.44922659697477,
+   "blocking": 0.036875,
+   "offered": 1600
+  },
+  "s5_horizon2x_pathlet3_aware": {
+   "seconds": 120.05999351502396,
+   "blocking": 0.0446875,
+   "offered": 3200
+  },
+  "c1_band_p10_elig": {
+   "seconds": 47.43905014905613,
+   "blocking": 0.175,
+   "offered": 1600
+  },
+  "c1_symmetric_p10_pathlet3": {
+   "seconds": 75.2552095480496,
+   "blocking": 0.09125,
+   "offered": 1600
+  },
+  "c2_advertised_path_pathlet3": {
+   "seconds": 71.59109612798784,
+   "blocking": 0.04625,
+   "offered": 1600
+  },
+  "c2_end_to_end_pathlet3": {
+   "seconds": 70.06021193601191,
+   "blocking": 0.03125,
+   "offered": 1600
+  },
+  "c5_fresh_mesh": {
+   "seconds": 61.34719887794927,
+   "blocking": 0.20625,
+   "offered": 1600
+  },
+  "c5_fresh_pathlet5": {
+   "seconds": 134.53984978795052,
+   "blocking": 0.03125,
+   "offered": 1600
+  },
+  "c6_net12_mesh": {
+   "seconds": 46.732147427042946,
+   "blocking": 0.234375,
+   "offered": 1600
+  },
+  "c6_net12_pathlet3": {
+   "seconds": 74.06219994497951,
+   "blocking": 0.0425,
+   "offered": 1600
+  },
+  "c6_net24_mesh": {
+   "seconds": 75.8969407909317,
+   "blocking": 0.131875,
+   "offered": 1600
+  },
+  "c6_net24_pathlet3": {
+   "seconds": 130.3984837780008,
+   "blocking": 0.1175,
+   "offered": 1600
+  },
+  "c6_net48_mesh": {
+   "seconds": 145.09960575704463,
+   "blocking": 0.024375,
+   "offered": 1600
+  },
+  "c6_net48_pathlet3": {
+   "seconds": 235.88311021297704,
+   "blocking": 0.020625,
+   "offered": 1600
+  },
+  "c6_usnet24_mesh": {
+   "seconds": 77.48188898491208,
+   "blocking": 0.124375,
+   "offered": 1600
+  },
+  "c6_usnet24_pathlet3": {
+   "seconds": 129.75958329904824,
+   "blocking": 0.065,
+   "offered": 1600
+  }
+ }
+}

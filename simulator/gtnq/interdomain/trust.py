@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 @dataclass
 class FixedMisreporter:
 
-
     domains: set[int]
     factor: float = 2.0
 
@@ -23,7 +22,6 @@ class FixedMisreporter:
 
 @dataclass
 class AdaptiveMisreporter:
-
 
     domains: set[int]
     factor: float = 2.0
@@ -56,7 +54,6 @@ class AdaptiveMisreporter:
 @dataclass
 class Reputation:
 
-
     tried: dict[int, int] = field(default_factory=dict)
     failed: dict[int, int] = field(default_factory=dict)
     strength: float = 4.0
@@ -72,7 +69,6 @@ class Reputation:
         self.failed[domain] = self.failed.get(domain, 0) + 1
 
     def base_rate(self) -> float:
-
         t = sum(self.tried.values())
         f = sum(self.failed.values())
         return (f / t) if t > 0 else self.fallback
@@ -84,7 +80,6 @@ class Reputation:
         return (f + self.strength * base) / (t + self.strength)
 
     def route_penalty(self, route) -> float:
-
         rates = [self.failure_rate(d) for d in route.transit_domains]
         return max(rates) if rates else self.failure_rate(-1)
 

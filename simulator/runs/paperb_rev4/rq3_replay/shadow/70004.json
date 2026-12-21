@@ -1,0 +1,297 @@
+{
+ "seed": 70004,
+ "counts": {
+  "offered": 1600,
+  "admitted": 1290,
+  "attempted": 1323,
+  "no_candidate": 277,
+  "setup_exhausted": 33,
+  "setup_failures": 146,
+  "attempts_total": 1506,
+  "crankback_installs": 113,
+  "empty_diff": 0,
+  "list_diff": 697,
+  "first_diff": 0,
+  "top3_diff": 453,
+  "shadow_admitted": 1255,
+  "shadow_attempts": 1489,
+  "r1_3Donly": 0,
+  "r1_2Donly": 0,
+  "r1_both": 1177,
+  "r1_neither": 423,
+  "r2_3Donly": 23,
+  "r2_2Donly": 0,
+  "r2_both": 1240,
+  "r2_neither": 337,
+  "r3_3Donly": 36,
+  "r3_2Donly": 1,
+  "r3_both": 1254,
+  "r3_neither": 309,
+  "3Donly_same_border_sequence_as_own_first": 34,
+  "3Donly_loser_first_delay_promise": 36,
+  "2Donly_same_border_sequence_as_own_first": 0,
+  "2Donly_loser_first_delay_promise": 1,
+  "pub_bytes": 3279264
+ },
+ "events": [
+  {
+   "request_index": 412,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 422,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 458,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 507,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": false,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 534,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 579,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 612,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 881,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 885,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 920,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1056,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1057,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1058,
+   "only": "2D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": false,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1194,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1216,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1231,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1245,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1255,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1301,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1302,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1317,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1335,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1353,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1413,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1479,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1645,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1673,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1682,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1739,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1748,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1764,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1766,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1845,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": false,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1856,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1872,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1881,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1972,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  }
+ ]
+}

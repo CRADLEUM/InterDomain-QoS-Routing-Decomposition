@@ -10,7 +10,6 @@ from ..agent.encoder import EncoderConfig, GraphEncoder
 from ..qos import loss_to_cost
 from .pathlet import AGGREGATION_LEVELS
 
-
 NODE_DIM = 4
 EDGE_DIM = 7 + len(AGGREGATION_LEVELS)
 ROUTE_DIM = 9
@@ -39,7 +38,6 @@ class AgentConfig:
 
 
 def _slacks(route, req):
-
     d = ((req.d_max - route.advertised_delay) / req.d_max
          if req.d_max > 0 else 0.0)
     b = ((route.advertised_bandwidth - req.bandwidth) / req.bandwidth
@@ -59,7 +57,6 @@ class GraphTensors:
 
 
 def build_graph_tensors(view_graph, ctx, levels) -> GraphTensors:
-
     nodes: dict[int, int] = {}
     rows_u, rows_v, attrs = [], [], []
     edge_row: dict = {}
@@ -119,7 +116,6 @@ def build_graph_tensors(view_graph, ctx, levels) -> GraphTensors:
 
 
 def route_features(route, ctx) -> list[float]:
-
     req = ctx.request
     d, b, c = _slacks(route, req)
     ages = [ctx.ages.get(dom, 0.0) for dom in route.transit_domains]
@@ -157,7 +153,6 @@ def _mlp(sizes, dropout=0.0):
 
 class InterdomainQNet(nn.Module):
 
-
     def __init__(self, cfg: AgentConfig):
         super().__init__()
         self.cfg = cfg
@@ -170,7 +165,6 @@ class InterdomainQNet(nn.Module):
             self.reject[-1].bias.fill_(cfg.reject_bias)
 
     def forward(self, gt: GraphTensors, route_rows, route_feats, demand):
-
         if gt.edge_attr.shape[0] == 0:
             gvec = torch.zeros(self.cfg.width)
             edge_emb = torch.zeros((0, self.cfg.width))
@@ -200,7 +194,6 @@ def parameter_count(model: nn.Module) -> int:
 
 class InterdomainAgent:
 
-
     def __init__(self, cfg: AgentConfig | None = None, checkpoint: str | None = None):
         self.cfg = cfg or AgentConfig()
         self.net = InterdomainQNet(self.cfg)
@@ -208,7 +201,6 @@ class InterdomainAgent:
         self._levels: dict = {}
         if checkpoint:
             self.load(checkpoint)
-
 
     def save(self, path: str) -> None:
         torch.save({"cfg": self.cfg.__dict__,
@@ -222,10 +214,8 @@ class InterdomainAgent:
         self.net.eval()
 
     def set_view(self, view_graph, levels) -> None:
-
         self._view_graph = view_graph
         self._levels = levels
-
 
     def tensors(self, routes, ctx):
         gt = build_graph_tensors(self._view_graph, ctx, self._levels)
@@ -250,7 +240,6 @@ class InterdomainAgent:
         return q_cand, q_rej
 
     def order(self, routes, ctx) -> list[int]:
-
         if not routes:
             return []
         q_cand, _q_rej = self.q_values(routes, ctx)

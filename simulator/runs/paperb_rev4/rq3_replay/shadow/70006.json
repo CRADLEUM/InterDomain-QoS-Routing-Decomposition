@@ -1,0 +1,92 @@
+{
+ "seed": 70006,
+ "counts": {
+  "offered": 1600,
+  "admitted": 1189,
+  "attempted": 1252,
+  "no_candidate": 348,
+  "setup_exhausted": 63,
+  "setup_failures": 134,
+  "attempts_total": 1437,
+  "crankback_installs": 71,
+  "empty_diff": 0,
+  "list_diff": 573,
+  "first_diff": 0,
+  "top3_diff": 311,
+  "shadow_admitted": 1181,
+  "shadow_attempts": 1441,
+  "r1_3Donly": 0,
+  "r1_2Donly": 0,
+  "r1_both": 1118,
+  "r1_neither": 482,
+  "r2_3Donly": 5,
+  "r2_2Donly": 0,
+  "r2_both": 1172,
+  "r2_neither": 423,
+  "r3_3Donly": 8,
+  "r3_2Donly": 0,
+  "r3_both": 1181,
+  "r3_neither": 411,
+  "3Donly_same_border_sequence_as_own_first": 8,
+  "3Donly_loser_first_delay_promise": 8,
+  "pub_bytes": 2929184
+ },
+ "events": [
+  {
+   "request_index": 986,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1107,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1242,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1243,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1664,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1737,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1740,
+   "only": "3D",
+   "successful_attempt": 3,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1772,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  }
+ ]
+}

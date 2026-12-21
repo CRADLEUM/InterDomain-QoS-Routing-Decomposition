@@ -1,0 +1,4466 @@
+{
+ "sources": {
+  "configs/base.yaml": "30803fd6b5e04d1584c99d0655c3e350bcad368cba416148dcb8044db0938f8d",
+  "gtnq/graph.py": "6860b3fe6de431aa5dfac7af52d982b2a33ccc79b16f9a16059f620cad2058a9",
+  "gtnq/interdomain/__init__.py": "e12d44d80a816425f2a726c516107bd562a92c7433caa17801fc0f9c85bbe245",
+  "gtnq/interdomain/agent.py": "95fcffa3839069599a9ebabaa5ac1986b858cbe47d8c00988a43cdcec4187227",
+  "gtnq/interdomain/baselines.py": "893011399c8357a0b678d610e5df4827fce5a38a88b291df68a86d67caa59305",
+  "gtnq/interdomain/experiment.py": "8a1122b60f09aee979c3f9f09ecd629c74c1586ca71aa445c23513e895fe16aa",
+  "gtnq/interdomain/install.py": "c0880f3fc841a961e16a11a00fa7990230b3e51619e50abe098232138aef86e1",
+  "gtnq/interdomain/internetwork.py": "21aa290afc59aef044f62957396589ef76841d05fad6f055e51011f0c720333d",
+  "gtnq/interdomain/ledger.py": "309181c34eca8d3dceb84d157b507d7ca8b76ab3f79dfe0123922a3c51a4a4e8",
+  "gtnq/interdomain/pathlet.py": "a8a2677c07d13c06864e7666f9c5868b4e36f8fb8f700af9bbbb58e0ef2e6ff3",
+  "gtnq/interdomain/reward.py": "ea20c8ee8163e4ac78f12199e4db5879fa352b61b0fe6fd07e5a488962c44ab2",
+  "gtnq/interdomain/routing.py": "803e8cf923763787b05bdf73161ae66ad6433de1c015797b05d3bef2f2ecf07b",
+  "gtnq/interdomain/train.py": "59d89dd4ca23ab62a2a42e6cfddd673a30e1fad1c6386ac948a6d71d1cd29ebe",
+  "gtnq/interdomain/trust.py": "017d73d75de253b99d8481ff2f844c0dc619c92ba365aa0ba160c6ad9ef8b0ef",
+  "gtnq/oracle.py": "f0c71ee4be71d7b1f8c3ca392fa491b0e50dc24d8600ec520830a911361dc45a",
+  "gtnq/qos.py": "7ed7b0caf02382151db9586618c99a93c4e60579e65c3faf098b97fbcb25d844",
+  "scripts/run_paperb_rev2.py": "6ee5f8889c2fb4263e0aeeba54946a03b0919ad05308ac48acbcc02fe4ada65b",
+  "scripts/run_paperb_rev4.py": "79511e5c614870099fcbd8718bfba136948a1bf78df980820c56bba43d7b6b5f"
+ },
+ "tasks": [
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70000,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70000,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70000,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70001,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70001,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70001,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70002,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70002,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70002,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70003,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70003,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70003,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70004,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70004,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70004,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70005,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70005,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70005,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70006,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70006,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70006,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70007,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70007,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70007,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70008,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70008,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70008,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70009,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70009,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70009,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70010,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70010,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70010,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70011,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70011,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70011,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70012,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70012,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70012,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70013,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70013,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70013,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70014,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70014,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70014,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70015,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70015,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70015,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70016,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70016,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70016,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70017,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70017,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70017,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70018,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70018,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70018,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_3D",
+   "method": "advertised_shortest",
+   "seed": 70019,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "pathlet3_2D",
+   "method": "advertised_shortest",
+   "seed": 70019,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "pathlet",
+    "q": 3,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": false,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  },
+  {
+   "key": "mesh_widest_3D",
+   "method": "advertised_shortest",
+   "seed": 70019,
+   "link_cfg": {
+    "delay_ms": [
+     1.0,
+     20.0
+    ],
+    "capacities": [
+     100.0,
+     400.0,
+     1000.0
+    ],
+    "loss": [
+     0.0,
+     0.003
+    ]
+   },
+   "spec": {
+    "domains": 12,
+    "interior": {
+     "kind": "waxman",
+     "n": 30,
+     "beta": 0.25
+    },
+    "border": 4,
+    "peering": "random",
+    "extra_links": 8,
+    "aggregation": "mesh",
+    "name": "rev2_net12"
+   },
+   "policy": {
+    "period": 40.0,
+    "trigger": 0.25,
+    "trigger_mode": "drift_symmetric",
+    "commit_latency": 2.0,
+    "level": "mesh_widest",
+    "q": 1,
+    "stagger": true,
+    "period_spread": 0.3,
+    "drift_delay": null,
+    "drift_loss": null,
+    "band_edges": [
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ],
+    "beta": 20.0
+   },
+   "run_cfg": {
+    "n_requests": 2000,
+    "warmup_requests": 400,
+    "k": 8,
+    "k_oracle": 64,
+    "max_attempts": 1,
+    "arrival_rate": 1.0,
+    "mean_duration": 60.0,
+    "bandwidth": 20.0,
+    "d_max": 300.0,
+    "demand_choices": null,
+    "demand_range": null,
+    "min_transit": 0,
+    "simple_routes": true,
+    "decouple_oracle": true,
+    "no_ledger": false,
+    "bandwidth_dominance": true,
+    "installer": "per_domain_promise",
+    "fresh_view": false,
+    "max_domains": 6
+   },
+   "collect": false
+  }
+ ],
+ "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+ "numpy": "2.3.5"
+}

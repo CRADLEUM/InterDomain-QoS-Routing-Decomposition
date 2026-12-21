@@ -12,7 +12,6 @@ TOL = 1e-9
 
 
 def loss_to_cost(loss: float) -> float:
-
     return -math.log(max(1.0 - loss, EPS))
 
 
@@ -22,7 +21,6 @@ def cost_to_loss(cost: float) -> float:
 
 @dataclass(frozen=True)
 class QoSClass:
-
 
     name: str
     d_max: float
@@ -37,7 +35,6 @@ class QoSClass:
 
 @dataclass(frozen=True)
 class Request:
-
 
     idx: int
     src: int
@@ -63,7 +60,6 @@ class Request:
 @dataclass
 class PathEval:
 
-
     path: list[int]
     rows: list[int]
     delay: float
@@ -77,13 +73,11 @@ class PathEval:
 
     @property
     def satisfied(self) -> bool:
-
         return self.feasible_delay and self.feasible_bw and self.feasible_loss
 
 
 def evaluate_path(graph: SparseGraph, path, request: Request,
                   residual: bool = True) -> PathEval:
-
     if path is None or len(path) < 2:
         raise ValueError("path must contain at least two nodes")
     if int(path[0]) != request.src or int(path[-1]) != request.dst:
@@ -123,7 +117,6 @@ def sample_requests(graph: SparseGraph, classes: list[QoSClass], count: int,
                     rng: np.random.Generator, bandwidth_range=(0.0, 0.0),
                     start_idx: int = 0, poisson_load: float | None = None,
                     mean_duration: float = 60.0) -> list[Request]:
-
     weights = np.asarray([c.weight for c in classes], dtype=float)
     weights = weights / weights.sum()
     out: list[Request] = []

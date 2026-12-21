@@ -1,0 +1,29 @@
+{
+ "seed": 70013,
+ "tag": "pathlet3",
+ "3D": {
+  "offered": 1600,
+  "admitted": 1225,
+  "blocked": 375,
+  "attempted": 1325,
+  "no_candidate": 275,
+  "setup_exhausted": 100,
+  "setup_failures": 100,
+  "attempts_total": 1325,
+  "crankback_installs": 0,
+  "pub_bytes": 2612896
+ },
+ "first_changed_index_including_warmup": null,
+ "2D": {
+  "offered": 1600,
+  "admitted": 1225,
+  "blocked": 375,
+  "attempted": 1325,
+  "no_candidate": 275,
+  "setup_exhausted": 100,
+  "setup_failures": 100,
+  "attempts_total": 1325,
+  "crankback_installs": 0,
+  "pub_bytes": 2612896
+ }
+}

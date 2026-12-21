@@ -30,7 +30,6 @@ class EncoderConfig:
 
 def segment_softmax(logits: torch.Tensor, index: torch.Tensor,
                     num_segments: int) -> torch.Tensor:
-
     heads = logits.shape[1]
     peak = torch.full((num_segments, heads), float("-inf"), device=logits.device,
                       dtype=logits.dtype)
@@ -46,7 +45,6 @@ def segment_softmax(logits: torch.Tensor, index: torch.Tensor,
 
 class EdgeAwareAttentionLayer(nn.Module):
 
-
     def __init__(self, cfg: EncoderConfig):
         super().__init__()
         self.cfg = cfg
@@ -58,11 +56,8 @@ class EdgeAwareAttentionLayer(nn.Module):
         self.v = nn.Linear(d, d, bias=False)
         self.o = nn.Linear(d, d)
         if cfg.use_edge_bias:
-
             self.edge_bias = nn.Linear(d, h, bias=False)
         if cfg.attention_kind == "gatv2":
-
-
             self.gatv2_lin = nn.Linear(3 * d, d, bias=True)
             self.gatv2_att = nn.Linear(self.dk, 1, bias=False)
 
@@ -109,7 +104,6 @@ class EdgeAwareAttentionLayer(nn.Module):
 
 class GlobalAttentionBlock(nn.Module):
 
-
     def __init__(self, cfg: EncoderConfig):
         super().__init__()
         self.cfg = cfg
@@ -136,7 +130,6 @@ class GlobalAttentionBlock(nn.Module):
 
 
 class GraphEncoder(nn.Module):
-
 
     def __init__(self, cfg: EncoderConfig):
         super().__init__()

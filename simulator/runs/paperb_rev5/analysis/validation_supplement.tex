@@ -1,0 +1,423 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=17mm,top=20mm,bottom=19mm,headheight=20pt,headsep=17pt,footskip=24pt]{geometry}
+\usepackage{newtxtext,newtxmath,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing},pdfsubject={Supplementary tables for Experiments A, B and C},pdfauthor={}}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\definecolor{ink}{HTML}{193B50}
+\definecolor{muted}{HTML}{435965}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{muted}\footnotesize\scshape When Do More Pathlets Help?}
+\fancyhead[R]{\color{muted}\footnotesize Numerical supplement}
+\fancyfoot[L]{\color{muted}\footnotesize Inter-domain QoS routing}
+\fancyfoot[R]{\color{ink}\footnotesize S\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height\headrulewidth\hfill}}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#1. #2}{#1}\par{\color{ink}\fontsize{15}{17}\selectfont\bfseries #1.\enspace #2\par}\vspace{5pt}}
+\newcommand{\subhead}[1]{\par\vspace{7pt}{\color{ink}\fontsize{11}{13}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\note}[1]{\par\vspace{5pt}{\fontsize{9.25}{11.4}\selectfont #1\par}}
+\newcommand{\divider}{\specialrule{0.3pt}{2pt}{2pt}}
+\newcommand{\tightdivider}{\specialrule{0.25pt}{1.5pt}{1.5pt}}
+\newcommand{\topline}[1]{{\color{ink}\bfseries #1}}
+\begin{document}
+{\fontsize{15}{17}\selectfont\color{ink}\bfseries When Do More Pathlets Help?\\
+Search, Retries and Stale State in Inter-Domain QoS Routing\par}
+\vspace{5pt}
+\pdfbookmark[1]{S1. Search and reservation attempts}{S1}
+\subhead{S1. Experiment A \enspace Search and reservation attempts}
+All 16 configurations use the same 40 new worlds, with 400 warm-up and 1,600 scored offers per world.
+Each offer requests 20 units with a 300\,ms delay bound. Search compares delay and loss (2D) or also
+retains width (3D). $M$ limits the candidate list and $R$ limits attempts. P3 denotes \textsc{pathlet}(3).
+\vspace{5pt}\par
+
+\begingroup\fontsize{8.9}{9.9}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrlrrrrrrrr@{}}\toprule $M$ & Search & $R$ & Summary & Block (\%) & Blocked & No cand. & Exhausted & Attempts & Per offer & $F_c$ (\%) & KiB \\\midrule
+8 & 3D & 1 & WIDE-1 & 18.11 & 11,593 & 9,615 & 1,978 & 54,385 & 0.850 & 3.58 & 399.3 \\
+8 & 3D & 1 & P3 & 20.47 & 13,102 & 8,512 & 4,590 & 55,488 & 0.867 & 8.12 & 2,786.4 \\
+8 & 3D & 3 & WIDE-1 & 17.37 & 11,114 & 9,995 & 1,119 & 56,228 & 0.879 & 3.83 & 406.4 \\
+8 & 3D & 3 & P3 & 17.31 & 11,076 & 9,390 & 1,686 & 61,034 & 0.954 & 8.88 & 2,924.0 \\
+\tightdivider
+8 & 2D & 1 & WIDE-1 & 18.11 & 11,593 & 9,615 & 1,978 & 54,385 & 0.850 & 3.58 & 399.3 \\
+8 & 2D & 1 & P3 & 20.48 & 13,105 & 8,509 & 4,596 & 55,491 & 0.867 & 8.13 & 2,786.4 \\
+8 & 2D & 3 & WIDE-1 & 17.40 & 11,139 & 10,018 & 1,121 & 56,192 & 0.878 & 3.83 & 406.2 \\
+8 & 2D & 3 & P3 & 18.12 & 11,596 & 9,311 & 2,285 & 61,027 & 0.954 & 8.79 & 2,914.0 \\
+\tightdivider
+64 & 3D & 1 & WIDE-1 & 18.11 & 11,593 & 9,615 & 1,978 & 54,385 & 0.850 & 3.58 & 399.3 \\
+64 & 3D & 1 & P3 & 20.49 & 13,116 & 8,524 & 4,592 & 55,476 & 0.867 & 8.13 & 2,789.1 \\
+64 & 3D & 3 & WIDE-1 & 17.37 & 11,114 & 9,995 & 1,119 & 56,228 & 0.879 & 3.83 & 406.4 \\
+64 & 3D & 3 & P3 & 17.34 & 11,095 & 9,399 & 1,696 & 61,020 & 0.953 & 8.91 & 2,923.4 \\
+\tightdivider
+64 & 2D & 1 & WIDE-1 & 18.11 & 11,593 & 9,615 & 1,978 & 54,385 & 0.850 & 3.58 & 399.3 \\
+64 & 2D & 1 & P3 & 20.49 & 13,116 & 8,524 & 4,592 & 55,476 & 0.867 & 8.13 & 2,789.1 \\
+64 & 2D & 3 & WIDE-1 & 17.40 & 11,139 & 10,018 & 1,121 & 56,192 & 0.878 & 3.83 & 406.2 \\
+64 & 2D & 3 & P3 & 18.14 & 11,610 & 9,338 & 2,272 & 60,960 & 0.952 & 8.78 & 2,914.9 \\
+\bottomrule\end{tabular*}\par\endgroup
+\note{Counts cover 64,000 offers per row. Blocking combines offers with no advertised candidate
+(No cand.) and offers with all available attempts exhausted. Attempts include retries. $F_c$ is the percentage of
+first attempts that fail among offers reaching setup. Rates, attempts per offer and publication KiB are means across worlds.}
+\subhead{Paired differences in blocking}
+At $R=r$, $g_r$ is P3 minus WIDE-1 blocking with 3D search and $s_r$ is 2D minus 3D blocking with P3.
+The contrasts $g_1-g_3$ and $s_3-s_1$ measure the effect of retries on those gaps in percentage points (pp).
+\par\vspace{5pt}
+\begingroup\fontsize{9}{9.9}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrr@{}}\toprule $M$ & Contrast & Mean & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ & $p$ \\\midrule
+8 & $g_1$ & $2.358$ & $[1.709,\ 3.070]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & --- \\
+8 & $g_3$ & $-0.059$ & $[-0.427,\ 0.270]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & --- \\
+8 & $g_1-g_3$ & $2.417$ & $[1.753,\ 3.083]$ & $-2.000$ & $7.125$ & 34 & 0 & 6 & 0.000005 \\
+8 & $s_1$ & $0.005$ & $[-0.048,\ 0.081]$ & $-0.625$ & $0.938$ & 3 & 35 & 2 & --- \\
+8 & $s_3$ & $0.812$ & $[0.539,\ 1.145]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
+8 & $s_3-s_1$ & $0.808$ & $[0.520,\ 1.153]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & 0.000010 \\
+\tightdivider
+64 & $g_1$ & $2.380$ & $[1.730,\ 3.108]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & --- \\
+64 & $g_3$ & $-0.030$ & $[-0.384,\ 0.284]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & --- \\
+64 & $g_1-g_3$ & $2.409$ & $[1.747,\ 3.089]$ & $-2.000$ & $7.125$ & 34 & 0 & 6 & --- \\
+64 & $s_1$ & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 & --- \\
+64 & $s_3$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
+64 & $s_3-s_1$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
+\bottomrule\end{tabular*}\par\endgroup
+\note{Signs count worlds. At $M=8$ we tested $g_1-g_3$, then $s_3-s_1$ after the first test passed at 0.05.
+Each two-sided sign-flip test uses 199,999 random assignments plus the observed one. Dashes denote descriptive contrasts.}
+\subhead{Effect of increasing the candidate limit from 8 to 64}
+
+\begingroup\fontsize{9}{9.9}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule Summary & Search & $R$ & Mean (pp) & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ \\\midrule
+WIDE-1 & 3D & 1 & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 \\
+WIDE-1 & 3D & 3 & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 \\
+WIDE-1 & 2D & 1 & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 \\
+WIDE-1 & 2D & 3 & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 \\
+\tightdivider
+P3 & 3D & 1 & $0.022$ & $[-0.036,\ 0.108]$ & $-0.625$ & $0.938$ & 4 & 33 & 3 \\
+P3 & 3D & 3 & $0.030$ & $[-0.006,\ 0.141]$ & $-0.125$ & $1.062$ & 3 & 33 & 4 \\
+P3 & 2D & 1 & $0.017$ & $[-0.023,\ 0.127]$ & $-0.438$ & $1.188$ & 1 & 37 & 2 \\
+P3 & 2D & 3 & $0.022$ & $[-0.003,\ 0.119]$ & $-0.062$ & $0.938$ & 2 & 36 & 2 \\
+\bottomrule\end{tabular*}\par\endgroup
+\note{Positive means indicate more blocking at $M=64$. All marginal 95\% intervals use 200,000 paired world resamples
+with bias correction and acceleration (BCa). Constant differences have no bootstrap variation.}
+\newpage
+\heading{S2}{Experiment B \enspace Uniform demand}
+Every offer requests 20 bandwidth units.
+The 20 new worlds each contribute 1,600 scored offers after 400 warm-up arrivals. All policies
+use 3D search with $M=8$ and $R=3$. $D$ is the delay bound in milliseconds. The cap limits
+publication payload in KiB per world. WIDE-1 reports the widest crossing and ELIG-1 the fastest
+one with positive capacity. P2 and P3 advertise up to two and three pathlets. FASTWIDE combines
+a fast crossing for 20 units with the widest crossing when distinct.
+\par\vspace{8pt}
+\begingroup\fontsize{9.15}{12.0}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrrrr@{}}\toprule Cap & $D$ & Summary & Block & None & Exh. & Denied & Tries & $F_c$ & KiB & Updates & Deferred \\\midrule
+600 & 100 & WIDE-1 & 38.96 & 38.74 & 0.22 & 38.82 & 0.615 & 0.50 & 245.7 & 604.8 & 305.6 \\
+ &  & ELIG-1 & 30.72 & 28.40 & 2.32 & 30.77 & 0.733 & 4.56 & 486.3 & 1,197.0 & 3,819.5 \\
+ &  & P2 & 30.06 & 28.69 & 1.37 & 30.04 & 0.751 & 5.70 & 569.4 & 882.0 & 8,323.4 \\
+ &  & FASTWIDE & 30.48 & 28.89 & 1.59 & 30.38 & 0.739 & 4.97 & 559.0 & 877.3 & 7,491.6 \\
+ &  & P3 & 29.99 & 28.77 & 1.22 & 29.82 & 0.754 & 5.89 & 580.3 & 774.5 & 10,385.5 \\
+\divider
+ & 150 & WIDE-1 & 22.45 & 21.74 & 0.70 & 22.37 & 0.793 & 1.60 & 271.2 & 667.5 & 685.8 \\
+ &  & ELIG-1 & 20.62 & 15.31 & 5.31 & 20.15 & 0.924 & 10.60 & 525.7 & 1,294.2 & 5,501.6 \\
+ &  & P2 & 19.16 & 15.66 & 3.50 & 18.75 & 0.961 & 12.27 & 578.4 & 891.0 & 9,822.1 \\
+ &  & FASTWIDE & 18.71 & 15.60 & 3.10 & 18.42 & 0.948 & 11.29 & 571.3 & 898.8 & 9,033.0 \\
+ &  & P3 & 18.50 & 15.38 & 3.12 & 18.23 & 0.971 & 12.63 & 585.3 & 768.6 & 11,588.5 \\
+\divider
+ & 200 & WIDE-1 & 17.50 & 16.37 & 1.14 & 17.22 & 0.858 & 2.70 & 281.4 & 692.8 & 833.3 \\
+ &  & ELIG-1 & 19.17 & 12.65 & 6.52 & 19.15 & 0.988 & 13.01 & 532.7 & 1,311.2 & 5,946.1 \\
+ &  & P2 & 17.31 & 12.83 & 4.48 & 17.18 & 1.026 & 14.34 & 579.3 & 890.4 & 10,096.3 \\
+ &  & FASTWIDE & 16.55 & 13.05 & 3.50 & 16.68 & 1.007 & 13.13 & 573.2 & 902.5 & 9,324.5 \\
+ &  & P3 & 17.18 & 13.01 & 4.17 & 16.87 & 1.037 & 14.86 & 585.9 & 768.1 & 11,840.8 \\
+\divider
+ & 300 & WIDE-1 & 16.25 & 14.83 & 1.43 & 16.13 & 0.882 & 3.37 & 283.4 & 697.5 & 887.6 \\
+ &  & ELIG-1 & 18.98 & 12.27 & 6.72 & 18.98 & 0.994 & 13.28 & 532.0 & 1,309.5 & 5,939.2 \\
+ &  & P2 & 17.20 & 12.81 & 4.39 & 17.25 & 1.028 & 14.31 & 579.4 & 890.5 & 10,129.5 \\
+ &  & FASTWIDE & 16.61 & 12.90 & 3.71 & 16.56 & 1.018 & 13.59 & 573.1 & 901.5 & 9,313.3 \\
+ &  & P3 & 17.01 & 13.06 & 3.95 & 16.89 & 1.038 & 14.84 & 585.5 & 768.4 & 11,837.4 \\
+\midrule
+1,800 & 100 & WIDE-1 & 39.00 & 38.89 & 0.12 & 38.86 & 0.613 & 0.33 & 265.6 & 653.8 & 2.9 \\
+ &  & ELIG-1 & 30.32 & 28.81 & 1.50 & 30.45 & 0.723 & 2.98 & 771.9 & 1,900.1 & 178.9 \\
+ &  & P2 & 29.53 & 28.65 & 0.88 & 29.77 & 0.739 & 3.79 & 1,221.1 & 1,858.8 & 2,355.3 \\
+ &  & FASTWIDE & 29.86 & 28.72 & 1.13 & 29.92 & 0.733 & 3.53 & 1,150.5 & 1,778.3 & 1,903.0 \\
+ &  & P3 & 29.59 & 28.72 & 0.87 & 29.61 & 0.744 & 4.24 & 1,364.0 & 1,754.3 & 4,140.7 \\
+\divider
+ & 150 & WIDE-1 & 22.50 & 21.99 & 0.51 & 22.28 & 0.788 & 1.21 & 321.1 & 790.4 & 15.2 \\
+ &  & ELIG-1 & 19.30 & 15.84 & 3.46 & 18.86 & 0.896 & 7.55 & 1,004.9 & 2,473.5 & 600.5 \\
+ &  & P2 & 18.49 & 16.07 & 2.42 & 18.12 & 0.926 & 9.19 & 1,379.5 & 2,098.1 & 3,623.6 \\
+ &  & FASTWIDE & 18.10 & 15.96 & 2.14 & 17.97 & 0.920 & 8.65 & 1,331.3 & 2,067.8 & 3,080.3 \\
+ &  & P3 & 17.93 & 15.87 & 2.06 & 17.72 & 0.935 & 9.63 & 1,486.0 & 1,897.8 & 5,564.6 \\
+\divider
+ & 200 & WIDE-1 & 17.33 & 16.44 & 0.89 & 17.14 & 0.851 & 1.95 & 346.9 & 854.0 & 24.4 \\
+ &  & ELIG-1 & 17.69 & 13.44 & 4.25 & 17.67 & 0.943 & 9.03 & 1,051.8 & 2,588.9 & 706.1 \\
+ &  & P2 & 16.88 & 13.84 & 3.05 & 16.87 & 0.973 & 10.89 & 1,402.3 & 2,134.8 & 3,924.4 \\
+ &  & FASTWIDE & 16.43 & 13.64 & 2.80 & 16.29 & 0.969 & 10.53 & 1,358.5 & 2,115.7 & 3,268.3 \\
+ &  & P3 & 16.48 & 13.81 & 2.68 & 16.28 & 0.985 & 11.36 & 1,513.6 & 1,936.2 & 5,913.1 \\
+\divider
+ & 300 & WIDE-1 & 16.15 & 15.11 & 1.04 & 15.96 & 0.871 & 2.49 & 356.1 & 876.5 & 29.6 \\
+ &  & ELIG-1 & 17.73 & 13.37 & 4.37 & 17.81 & 0.947 & 9.47 & 1,050.9 & 2,586.9 & 693.5 \\
+ &  & P2 & 16.65 & 13.49 & 3.15 & 16.51 & 0.979 & 10.99 & 1,405.4 & 2,137.7 & 3,938.0 \\
+ &  & FASTWIDE & 16.06 & 13.42 & 2.64 & 15.98 & 0.977 & 10.71 & 1,365.1 & 2,125.2 & 3,324.2 \\
+ &  & P3 & 16.35 & 13.66 & 2.69 & 16.12 & 0.989 & 11.50 & 1,514.8 & 1,937.2 & 5,917.6 \\
+\bottomrule\end{tabular*}\par\endgroup
+
+\subhead{Reading the columns}
+\textbf{Block}, \textbf{None} and \textbf{Exh.} are percentages of all offers. Blocking equals the share
+with no candidate plus the share exhausting setup, up to rounding. \textbf{Denied} is the percentage of requested
+bandwidth-time lost to blocking, weighting each request by its bandwidth times requested duration.
+\textbf{Tries} counts reservation attempts per offer. $F_c$ is conditional first-attempt failure in percent.
+\note{\textbf{KiB} gives realised publication payload. \textbf{Updates} counts paid publications.
+\textbf{Deferred} counts unpaid timer and drift checks, including repeated checks of the same outstanding update.
+All entries are world means. A common cap allows different realised payloads.}
+\newpage
+\heading{S3}{Experiment B \enspace Mixed demand}
+Offers request 10, 20 or 40 units with probabilities 0.4, 0.4 and 0.2. Expected demand is 20 units.
+The 20 new worlds each contribute 1,600 scored offers after 400 warm-up arrivals. All policies
+use 3D search with $M=8$ and $R=3$. $D$ is the delay bound in milliseconds. The cap limits
+publication payload in KiB per world. WIDE-1 reports the widest crossing and ELIG-1 the fastest
+one with positive capacity. P2 and P3 advertise up to two and three pathlets. FASTWIDE combines
+a fast crossing for 20 units with the widest crossing when distinct.
+\par\vspace{8pt}
+\begingroup\fontsize{9.15}{12.0}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrrrr@{}}\toprule Cap & $D$ & Summary & Block & None & Exh. & Denied & Tries & $F_c$ & KiB & Updates & Deferred \\\midrule
+600 & 100 & WIDE-1 & 38.45 & 38.27 & 0.18 & 41.04 & 0.619 & 0.37 & 243.1 & 598.5 & 225.2 \\
+ &  & ELIG-1 & 30.47 & 29.00 & 1.47 & 35.81 & 0.722 & 3.02 & 467.5 & 1,150.8 & 2,878.0 \\
+ &  & P2 & 28.52 & 27.49 & 1.03 & 32.76 & 0.753 & 4.13 & 567.2 & 874.0 & 7,789.8 \\
+ &  & FASTWIDE & 28.91 & 27.86 & 1.05 & 33.11 & 0.743 & 3.64 & 557.1 & 870.9 & 6,564.6 \\
+ &  & P3 & 28.44 & 27.37 & 1.07 & 32.38 & 0.761 & 4.77 & 579.8 & 764.9 & 10,028.5 \\
+\divider
+ & 150 & WIDE-1 & 20.20 & 19.72 & 0.49 & 24.76 & 0.811 & 1.21 & 272.0 & 669.6 & 630.6 \\
+ &  & ELIG-1 & 20.15 & 17.03 & 3.12 & 27.86 & 0.877 & 6.93 & 514.1 & 1,265.5 & 4,937.4 \\
+ &  & P2 & 16.37 & 13.87 & 2.50 & 22.01 & 0.953 & 9.15 & 577.3 & 883.1 & 9,711.0 \\
+ &  & FASTWIDE & 15.72 & 13.89 & 1.83 & 21.05 & 0.933 & 7.50 & 571.3 & 893.0 & 8,553.4 \\
+ &  & P3 & 15.85 & 13.55 & 2.31 & 20.77 & 0.966 & 9.63 & 585.2 & 759.6 & 11,705.0 \\
+\divider
+ & 200 & WIDE-1 & 14.88 & 14.11 & 0.77 & 19.65 & 0.874 & 1.91 & 282.6 & 695.7 & 857.1 \\
+ &  & ELIG-1 & 18.89 & 15.43 & 3.47 & 26.51 & 0.909 & 8.02 & 519.4 & 1,278.5 & 5,322.9 \\
+ &  & P2 & 14.93 & 11.83 & 3.10 & 20.48 & 1.000 & 10.76 & 580.9 & 888.7 & 10,085.8 \\
+ &  & FASTWIDE & 13.83 & 11.55 & 2.28 & 18.64 & 0.986 & 9.40 & 574.5 & 898.4 & 8,918.4 \\
+ &  & P3 & 14.37 & 11.40 & 2.97 & 19.29 & 1.022 & 11.92 & 585.7 & 758.8 & 11,993.6 \\
+\divider
+ & 300 & WIDE-1 & 13.42 & 12.63 & 0.80 & 18.61 & 0.894 & 2.13 & 286.3 & 704.8 & 925.4 \\
+ &  & ELIG-1 & 18.90 & 15.40 & 3.50 & 26.72 & 0.913 & 8.29 & 519.9 & 1,279.8 & 5,367.1 \\
+ &  & P2 & 15.18 & 11.81 & 3.37 & 20.47 & 1.005 & 11.07 & 580.2 & 887.4 & 10,121.3 \\
+ &  & FASTWIDE & 14.06 & 11.71 & 2.35 & 18.68 & 0.988 & 9.62 & 575.1 & 900.5 & 8,976.6 \\
+ &  & P3 & 14.13 & 11.16 & 2.97 & 19.19 & 1.026 & 11.88 & 585.6 & 759.0 & 11,953.2 \\
+\midrule
+1,800 & 100 & WIDE-1 & 38.38 & 38.26 & 0.12 & 40.96 & 0.619 & 0.30 & 255.8 & 629.8 & 0.3 \\
+ &  & ELIG-1 & 30.00 & 28.97 & 1.03 & 35.12 & 0.718 & 2.06 & 656.4 & 1,615.8 & 83.5 \\
+ &  & P2 & 28.38 & 27.81 & 0.58 & 32.41 & 0.739 & 2.55 & 1,136.8 & 1,719.3 & 1,884.2 \\
+ &  & FASTWIDE & 28.66 & 28.06 & 0.60 & 32.82 & 0.732 & 2.09 & 1,035.4 & 1,591.7 & 1,231.8 \\
+ &  & P3 & 28.06 & 27.45 & 0.61 & 32.15 & 0.746 & 2.90 & 1,307.0 & 1,655.4 & 3,660.1 \\
+\divider
+ & 150 & WIDE-1 & 20.20 & 19.83 & 0.36 & 24.58 & 0.807 & 0.84 & 314.5 & 774.2 & 10.9 \\
+ &  & ELIG-1 & 18.87 & 16.93 & 1.94 & 26.45 & 0.861 & 4.51 & 891.7 & 2,195.0 & 318.1 \\
+ &  & P2 & 15.89 & 14.30 & 1.59 & 21.42 & 0.918 & 6.36 & 1,336.0 & 2,020.1 & 3,303.3 \\
+ &  & FASTWIDE & 15.38 & 14.10 & 1.28 & 20.71 & 0.907 & 5.17 & 1,246.5 & 1,929.1 & 2,315.1 \\
+ &  & P3 & 15.31 & 13.91 & 1.40 & 20.21 & 0.930 & 6.69 & 1,470.3 & 1,855.7 & 5,346.6 \\
+\divider
+ & 200 & WIDE-1 & 14.84 & 14.35 & 0.49 & 19.72 & 0.868 & 1.34 & 343.6 & 845.9 & 22.0 \\
+ &  & ELIG-1 & 17.81 & 15.60 & 2.21 & 25.40 & 0.885 & 5.24 & 928.8 & 2,286.2 & 387.9 \\
+ &  & P2 & 14.53 & 12.67 & 1.87 & 19.57 & 0.953 & 7.58 & 1,368.5 & 2,068.2 & 3,648.3 \\
+ &  & FASTWIDE & 13.58 & 12.07 & 1.51 & 18.43 & 0.945 & 6.36 & 1,285.2 & 1,993.4 & 2,580.7 \\
+ &  & P3 & 13.71 & 11.83 & 1.88 & 18.52 & 0.975 & 8.27 & 1,495.0 & 1,886.2 & 5,750.3 \\
+\divider
+ & 300 & WIDE-1 & 13.60 & 12.90 & 0.70 & 18.76 & 0.885 & 1.62 & 351.8 & 865.9 & 21.4 \\
+ &  & ELIG-1 & 17.81 & 15.50 & 2.31 & 25.37 & 0.888 & 5.45 & 931.8 & 2,293.6 & 393.2 \\
+ &  & P2 & 14.27 & 12.43 & 1.84 & 19.42 & 0.956 & 7.53 & 1,373.6 & 2,077.8 & 3,655.1 \\
+ &  & FASTWIDE & 13.51 & 11.93 & 1.58 & 18.30 & 0.949 & 6.45 & 1,290.9 & 2,002.2 & 2,639.1 \\
+ &  & P3 & 13.57 & 11.68 & 1.89 & 18.45 & 0.980 & 8.60 & 1,494.7 & 1,883.2 & 5,725.1 \\
+\bottomrule\end{tabular*}\par\endgroup
+
+\subhead{Reading the columns}
+\textbf{Block}, \textbf{None} and \textbf{Exh.} are percentages of all offers. Blocking equals the share
+with no candidate plus the share exhausting setup, up to rounding. \textbf{Denied} is the percentage of requested
+bandwidth-time lost to blocking, weighting each request by its bandwidth times requested duration.
+\textbf{Tries} counts reservation attempts per offer. $F_c$ is conditional first-attempt failure in percent.
+\note{\textbf{KiB} gives realised publication payload. \textbf{Updates} counts paid publications.
+\textbf{Deferred} counts unpaid timer and drift checks, including repeated checks of the same outstanding update.
+All entries are world means. A common cap allows different realised payloads.}
+\newpage
+\heading{S4}{Experiment B \enspace Outcomes by requested bandwidth}
+Each row reports three demand classes within the same mixed traffic stream. Across the 20 worlds,
+the 10-, 20- and 40-unit classes contain 
+12,945, 12,760 and 6,295 offers, respectively.
+The same class assignments apply at every delay bound and publication cap. Cap is in KiB and $D$ in milliseconds.
+Rates are calculated within each world and class before averaging over worlds.
+\par\vspace{8pt}
+\begingroup\fontsize{8.55}{12}\selectfont\setlength{\tabcolsep}{1.4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrrrrrrrrrr@{}}\toprule  &  &  & \multicolumn{5}{c}{10 units} & \multicolumn{5}{c}{20 units} & \multicolumn{5}{c}{40 units} \\\cmidrule(lr){4-8}\cmidrule(lr){9-13}\cmidrule(lr){14-18}Cap & $D$ & Summary & $B$ & $N$ & $E$ & $L$ & $A$ & $B$ & $N$ & $E$ & $L$ & $A$ & $B$ & $N$ & $E$ & $L$ & $A$ \\\midrule
+600 & 100 & WIDE-1 & 33.69 & 33.55 & 0.14 & 33.27 & 0.67 & 38.21 & 38.01 & 0.20 & 38.26 & 0.62 & 48.73 & 48.49 & 0.24 & 47.90 & 0.52 \\
+ &  & ELIG-1 & 21.26 & 20.21 & 1.04 & 21.20 & 0.81 & 30.62 & 29.03 & 1.59 & 30.44 & 0.72 & 49.12 & 47.00 & 2.12 & 48.81 & 0.54 \\
+ &  & P2 & 21.20 & 20.46 & 0.75 & 21.00 & 0.82 & 28.63 & 27.51 & 1.12 & 28.93 & 0.76 & 43.28 & 41.86 & 1.41 & 42.70 & 0.61 \\
+ &  & FASTWIDE & 21.60 & 21.00 & 0.60 & 21.24 & 0.80 & 28.72 & 27.30 & 1.42 & 28.92 & 0.76 & 44.32 & 43.10 & 1.22 & 43.50 & 0.59 \\
+ &  & P3 & 21.43 & 20.70 & 0.72 & 21.17 & 0.82 & 28.50 & 27.14 & 1.36 & 28.65 & 0.77 & 42.73 & 41.50 & 1.23 & 41.96 & 0.62 \\
+\divider
+ & 150 & WIDE-1 & 12.32 & 12.02 & 0.31 & 11.72 & 0.89 & 20.05 & 19.49 & 0.56 & 20.37 & 0.82 & 36.74 & 36.01 & 0.72 & 36.02 & 0.65 \\
+ &  & ELIG-1 & 6.83 & 4.99 & 1.83 & 6.72 & 1.00 & 20.50 & 16.62 & 3.88 & 20.30 & 0.89 & 46.79 & 42.53 & 4.27 & 46.44 & 0.60 \\
+ &  & P2 & 6.73 & 5.32 & 1.42 & 6.31 & 1.03 & 16.35 & 13.56 & 2.79 & 16.52 & 0.97 & 36.17 & 31.99 & 4.18 & 35.61 & 0.77 \\
+ &  & FASTWIDE & 7.07 & 6.05 & 1.02 & 6.73 & 0.99 & 15.41 & 13.01 & 2.41 & 15.55 & 0.96 & 34.07 & 31.71 & 2.36 & 34.09 & 0.76 \\
+ &  & P3 & 7.36 & 5.89 & 1.47 & 7.09 & 1.02 & 15.89 & 13.12 & 2.77 & 16.16 & 0.99 & 33.20 & 30.10 & 3.10 & 32.58 & 0.81 \\
+\divider
+ & 200 & WIDE-1 & 6.58 & 6.21 & 0.37 & 6.42 & 0.95 & 15.07 & 14.15 & 0.92 & 14.81 & 0.88 & 31.53 & 30.22 & 1.32 & 31.46 & 0.71 \\
+ &  & ELIG-1 & 5.45 & 3.49 & 1.96 & 5.34 & 1.03 & 19.00 & 14.52 & 4.47 & 18.83 & 0.93 & 46.26 & 41.69 & 4.57 & 45.22 & 0.61 \\
+ &  & P2 & 5.70 & 3.89 & 1.81 & 5.22 & 1.06 & 15.14 & 11.43 & 3.71 & 15.40 & 1.03 & 33.39 & 28.83 & 4.55 & 33.51 & 0.83 \\
+ &  & FASTWIDE & 5.40 & 4.13 & 1.27 & 4.92 & 1.03 & 14.12 & 11.22 & 2.90 & 14.13 & 1.02 & 30.50 & 27.34 & 3.15 & 30.36 & 0.84 \\
+ &  & P3 & 5.91 & 4.05 & 1.87 & 5.76 & 1.07 & 14.80 & 11.44 & 3.36 & 15.26 & 1.04 & 30.77 & 26.30 & 4.47 & 30.40 & 0.89 \\
+\divider
+ & 300 & WIDE-1 & 5.13 & 4.84 & 0.30 & 5.11 & 0.97 & 13.66 & 12.67 & 0.99 & 14.04 & 0.90 & 29.87 & 28.41 & 1.46 & 30.20 & 0.74 \\
+ &  & ELIG-1 & 5.34 & 3.35 & 1.99 & 5.20 & 1.04 & 18.84 & 14.42 & 4.43 & 18.45 & 0.94 & 46.80 & 42.07 & 4.73 & 46.23 & 0.61 \\
+ &  & P2 & 5.98 & 4.13 & 1.85 & 5.66 & 1.06 & 15.21 & 11.09 & 4.12 & 15.33 & 1.04 & 33.91 & 28.91 & 5.00 & 33.33 & 0.83 \\
+ &  & FASTWIDE & 5.58 & 4.25 & 1.32 & 5.25 & 1.03 & 14.58 & 11.47 & 3.10 & 14.31 & 1.02 & 30.36 & 27.39 & 2.96 & 30.06 & 0.84 \\
+ &  & P3 & 5.69 & 3.82 & 1.87 & 5.70 & 1.07 & 14.63 & 11.16 & 3.47 & 14.99 & 1.05 & 30.39 & 26.10 & 4.29 & 30.48 & 0.89 \\
+\midrule
+1,800 & 100 & WIDE-1 & 33.58 & 33.50 & 0.08 & 33.15 & 0.67 & 38.19 & 38.09 & 0.10 & 38.20 & 0.62 & 48.65 & 48.41 & 0.24 & 47.82 & 0.52 \\
+ &  & ELIG-1 & 20.86 & 20.15 & 0.71 & 20.73 & 0.80 & 30.16 & 28.99 & 1.17 & 30.19 & 0.72 & 48.47 & 47.06 & 1.40 & 47.57 & 0.53 \\
+ &  & P2 & 21.24 & 20.84 & 0.40 & 20.89 & 0.81 & 28.45 & 27.84 & 0.61 & 28.57 & 0.74 & 42.94 & 42.06 & 0.88 & 42.29 & 0.59 \\
+ &  & FASTWIDE & 21.65 & 21.32 & 0.32 & 21.15 & 0.79 & 28.14 & 27.35 & 0.79 & 28.25 & 0.74 & 44.14 & 43.33 & 0.81 & 43.53 & 0.58 \\
+ &  & P3 & 20.79 & 20.37 & 0.42 & 20.22 & 0.81 & 28.20 & 27.57 & 0.63 & 28.27 & 0.75 & 42.69 & 41.73 & 0.96 & 42.25 & 0.61 \\
+\divider
+ & 150 & WIDE-1 & 12.50 & 12.30 & 0.20 & 12.00 & 0.88 & 19.84 & 19.44 & 0.39 & 19.80 & 0.81 & 36.75 & 36.10 & 0.64 & 35.96 & 0.65 \\
+ &  & ELIG-1 & 6.36 & 5.13 & 1.23 & 6.03 & 0.98 & 18.56 & 16.29 & 2.27 & 18.61 & 0.87 & 45.13 & 42.37 & 2.76 & 44.89 & 0.59 \\
+ &  & P2 & 6.36 & 5.50 & 0.86 & 6.29 & 1.00 & 16.01 & 14.05 & 1.96 & 16.15 & 0.93 & 35.15 & 32.80 & 2.35 & 34.58 & 0.72 \\
+ &  & FASTWIDE & 6.50 & 5.94 & 0.56 & 6.25 & 0.97 & 15.28 & 13.50 & 1.78 & 15.37 & 0.93 & 33.83 & 32.05 & 1.78 & 33.64 & 0.73 \\
+ &  & P3 & 6.73 & 5.93 & 0.81 & 6.63 & 1.00 & 15.30 & 13.53 & 1.77 & 15.24 & 0.95 & 32.94 & 31.02 & 1.92 & 32.31 & 0.76 \\
+\divider
+ & 200 & WIDE-1 & 6.44 & 6.25 & 0.20 & 6.30 & 0.95 & 14.97 & 14.38 & 0.59 & 14.92 & 0.87 & 31.74 & 30.82 & 0.92 & 31.48 & 0.70 \\
+ &  & ELIG-1 & 4.68 & 3.30 & 1.38 & 4.35 & 1.01 & 18.03 & 15.28 & 2.75 & 17.78 & 0.90 & 44.23 & 41.39 & 2.84 & 44.01 & 0.61 \\
+ &  & P2 & 5.41 & 4.46 & 0.96 & 5.22 & 1.02 & 14.85 & 12.50 & 2.35 & 15.11 & 0.97 & 32.57 & 29.78 & 2.79 & 31.53 & 0.78 \\
+ &  & FASTWIDE & 5.33 & 4.60 & 0.73 & 5.01 & 1.00 & 13.55 & 11.63 & 1.92 & 13.67 & 0.97 & 30.49 & 28.21 & 2.27 & 30.17 & 0.79 \\
+ &  & P3 & 5.45 & 4.25 & 1.20 & 5.23 & 1.04 & 14.10 & 11.85 & 2.25 & 14.57 & 0.99 & 29.83 & 27.30 & 2.52 & 29.43 & 0.82 \\
+\divider
+ & 300 & WIDE-1 & 5.24 & 4.97 & 0.27 & 4.89 & 0.96 & 13.68 & 12.81 & 0.87 & 13.99 & 0.89 & 30.49 & 29.25 & 1.24 & 30.73 & 0.72 \\
+ &  & ELIG-1 & 4.59 & 3.23 & 1.37 & 4.36 & 1.01 & 17.92 & 14.97 & 2.95 & 17.60 & 0.90 & 44.63 & 41.66 & 2.97 & 44.11 & 0.61 \\
+ &  & P2 & 5.21 & 4.17 & 1.04 & 5.27 & 1.02 & 14.49 & 12.17 & 2.33 & 14.52 & 0.98 & 32.34 & 29.81 & 2.52 & 31.69 & 0.78 \\
+ &  & FASTWIDE & 5.03 & 4.26 & 0.77 & 4.82 & 1.00 & 13.88 & 11.81 & 2.07 & 13.94 & 0.97 & 30.11 & 27.84 & 2.27 & 29.71 & 0.80 \\
+ &  & P3 & 5.24 & 4.02 & 1.22 & 5.02 & 1.04 & 14.04 & 11.72 & 2.32 & 14.30 & 1.00 & 29.70 & 27.26 & 2.44 & 29.64 & 0.82 \\
+\bottomrule\end{tabular*}\par\endgroup
+
+\subhead{Class-specific denominators}
+$B$ is the percentage of class offers blocked, $N$ the percentage without a candidate and $E$ the
+percentage exhausting setup. Thus $B=N+E$ before rounding. $L$ is the percentage of requested
+bandwidth-time denied within the class. Because the requested bandwidth is fixed within a class, $L$
+weights requests by holding time. $A$ is the mean number of reservation attempts per offer, including
+offers that never reach setup.
+\note{Class sizes vary by world. The aggregate results in S3 use each world's actual traffic composition.
+Uniform traffic has one class and its full results appear in S2. Publication costs apply to a policy's
+entire stream and cannot be attributed to individual classes from these data.}
+\newpage
+\heading{S5}{Experiment B \enspace Paired comparisons with P3}
+Each row compares the listed one-entry summary with P3 at the same publication ceiling and delay
+bound. The mean is comparator blocking minus P3 blocking in percentage points. A positive difference
+favours P3. The sign columns count how many of the 20 paired worlds have positive, zero or negative
+differences. Cap is in KiB and $D$ in milliseconds.
+\par\vspace{9pt}
+\begingroup\fontsize{9.2}{14}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrrrrrr@{}}\toprule Demand & Cap & $D$ & Comparator & Mean & 95\% BCa interval & $+$ & $0$ & $-$ & Raw $p$ & Holm $p$ \\\midrule
+Uniform & 600 & 100 & WIDE-1 & $8.972$ & $[7.469,\ 10.656]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+ &  &  & ELIG-1 & $0.728$ & $[0.275,\ 1.284]$ & 14 & 0 & 6 & $0.01056$ & $0.06354$ \\
+\addlinespace[2.5pt]
+ &  & 150 & WIDE-1 & $3.944$ & $[2.837,\ 5.403]$ & 19 & 0 & 1 & $5.72\times10^{-6}$ & \boldmath$1.14\times10^{-4}$ \\
+ &  &  & ELIG-1 & $2.112$ & $[1.497,\ 2.794]$ & 19 & 0 & 1 & $9.54\times10^{-6}$ & \boldmath$1.53\times10^{-4}$ \\
+\addlinespace[2.5pt]
+ &  & 200 & WIDE-1 & $0.325$ & $[-0.253,\ 0.991]$ & 13 & 1 & 6 & $0.34210$ & $1.00000$ \\
+ &  &  & ELIG-1 & $1.988$ & $[1.303,\ 2.644]$ & 17 & 0 & 3 & $4.77\times10^{-5}$ & \boldmath$6.20\times10^{-4}$ \\
+\addlinespace[2.5pt]
+ &  & 300 & WIDE-1 & $-0.753$ & $[-1.275,\ -0.275]$ & 5 & 0 & 15 & $0.00908$ & $0.06354$ \\
+ &  &  & ELIG-1 & $1.978$ & $[1.312,\ 2.706]$ & 18 & 0 & 2 & $3.62\times10^{-5}$ & \boldmath$5.07\times10^{-4}$ \\
+\midrule
+Uniform & 1,800 & 100 & WIDE-1 & $9.412$ & $[7.897,\ 11.103]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+ &  &  & ELIG-1 & $0.725$ & $[0.394,\ 1.103]$ & 15 & 0 & 5 & $7.86\times10^{-4}$ & \boldmath$0.00943$ \\
+\addlinespace[2.5pt]
+ &  & 150 & WIDE-1 & $4.572$ & $[3.472,\ 5.897]$ & 19 & 1 & 0 & $3.81\times10^{-6}$ & \boldmath$9.16\times10^{-5}$ \\
+ &  &  & ELIG-1 & $1.369$ & $[1.059,\ 1.725]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+\addlinespace[2.5pt]
+ &  & 200 & WIDE-1 & $0.844$ & $[0.159,\ 1.850]$ & 13 & 0 & 7 & $0.06316$ & $0.31580$ \\
+ &  &  & ELIG-1 & $1.209$ & $[0.509,\ 1.959]$ & 13 & 0 & 7 & $0.00548$ & \boldmath$0.04385$ \\
+\addlinespace[2.5pt]
+ &  & 300 & WIDE-1 & $-0.203$ & $[-0.656,\ 0.291]$ & 7 & 1 & 12 & $0.42658$ & $1.00000$ \\
+ &  &  & ELIG-1 & $1.381$ & $[0.684,\ 2.091]$ & 16 & 1 & 3 & $0.00174$ & \boldmath$0.01918$ \\
+\midrule
+Mixed & 600 & 100 & WIDE-1 & $10.009$ & $[8.697,\ 11.672]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+ &  &  & ELIG-1 & $2.031$ & $[1.397,\ 2.812]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+\addlinespace[2.5pt]
+ &  & 150 & WIDE-1 & $4.350$ & $[3.234,\ 5.669]$ & 19 & 0 & 1 & $3.81\times10^{-6}$ & \boldmath$9.16\times10^{-5}$ \\
+ &  &  & ELIG-1 & $4.297$ & $[3.300,\ 5.406]$ & 19 & 0 & 1 & $3.81\times10^{-6}$ & \boldmath$9.16\times10^{-5}$ \\
+\addlinespace[2.5pt]
+ &  & 200 & WIDE-1 & $0.516$ & $[-0.147,\ 1.200]$ & 11 & 0 & 9 & $0.16261$ & $0.65046$ \\
+ &  &  & ELIG-1 & $4.528$ & $[3.234,\ 5.809]$ & 19 & 0 & 1 & $9.54\times10^{-6}$ & \boldmath$1.53\times10^{-4}$ \\
+\addlinespace[2.5pt]
+ &  & 300 & WIDE-1 & $-0.709$ & $[-1.034,\ -0.312]$ & 4 & 1 & 15 & $0.00212$ & \boldmath$0.02117$ \\
+ &  &  & ELIG-1 & $4.769$ & $[3.475,\ 6.022]$ & 19 & 0 & 1 & $7.63\times10^{-6}$ & \boldmath$1.37\times10^{-4}$ \\
+\midrule
+Mixed & 1,800 & 100 & WIDE-1 & $10.322$ & $[8.931,\ 12.012]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+ &  &  & ELIG-1 & $1.944$ & $[1.375,\ 2.659]$ & 19 & 0 & 1 & $7.63\times10^{-6}$ & \boldmath$1.37\times10^{-4}$ \\
+\addlinespace[2.5pt]
+ &  & 150 & WIDE-1 & $4.888$ & $[3.709,\ 6.453]$ & 19 & 1 & 0 & $3.81\times10^{-6}$ & \boldmath$9.16\times10^{-5}$ \\
+ &  &  & ELIG-1 & $3.562$ & $[2.678,\ 4.516]$ & 19 & 0 & 1 & $5.72\times10^{-6}$ & \boldmath$1.14\times10^{-4}$ \\
+\addlinespace[2.5pt]
+ &  & 200 & WIDE-1 & $1.131$ & $[0.544,\ 1.881]$ & 17 & 0 & 3 & $0.00280$ & \boldmath$0.02523$ \\
+ &  &  & ELIG-1 & $4.100$ & $[3.022,\ 5.322]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+\addlinespace[2.5pt]
+ &  & 300 & WIDE-1 & $0.025$ & $[-0.253,\ 0.372]$ & 10 & 2 & 8 & $0.89463$ & $1.00000$ \\
+ &  &  & ELIG-1 & $4.234$ & $[3.194,\ 5.425]$ & 20 & 0 & 0 & $1.91\times10^{-6}$ & \boldmath$6.10\times10^{-5}$ \\
+\bottomrule\end{tabular*}\par\endgroup
+
+\subhead{Inference across settings}
+The two-sided sign-flip test enumerates all $2^{20}$ sign assignments to paired world differences,
+including ties in the tail. It assumes symmetry under the null. Holm adjustment covers all 32 comparisons
+as one family. \textbf{Bold} marks adjusted $p<0.05$. The marginal BCa intervals describe individual
+comparisons, so an interval excluding zero need not imply significance after adjustment.
+\note{A sign change across two tested delay bounds locates a change in the observed ranking.
+The four sampled delay bounds do not identify a continuous threshold. P2 and FASTWIDE comparisons
+in S2--S4 are descriptive.}
+
+\newpage
+\heading{S6}{Experiment C \enspace Commit delay and the retry effect}
+All 16 configurations use the same 40 new worlds, disjoint from those of Experiments A and B, with 400
+warm-up and 1,600 scored offers per world. Each offer requests 20 units with a 300\,ms delay bound.
+Search is 3D with $M=8$. A record submitted at time $s$ is used at arrivals $\tau\ge s+L_c$.
+\par\vspace{7pt}
+\begingroup\fontsize{8.9}{10.4}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrrr@{}}\toprule $L_c$ & $R$ & Summary & Block (\%) & Blocked & No cand. & Exhausted & Attempts & Per offer & $F_c$ (\%) & KiB \\\midrule
+0 & 1 & WIDE-1 & 14.87 & 9,517 & 8,961 & 556 & 55,039 & 0.860 & 0.98 & 369.7 \\
+0 & 1 & P3 & 14.24 & 9,112 & 9,057 & 55 & 54,943 & 0.858 & 0.10 & 2,994.4 \\
+0 & 3 & WIDE-1 & 14.37 & 9,196 & 9,064 & 132 & 55,384 & 0.865 & 0.80 & 373.2 \\
+0 & 3 & P3 & 14.13 & 9,045 & 9,028 & 17 & 55,037 & 0.860 & 0.09 & 3,000.9 \\
+\tightdivider
+0.5 & 1 & WIDE-1 & 15.50 & 9,918 & 8,592 & 1,326 & 55,408 & 0.866 & 2.40 & 365.9 \\
+0.5 & 1 & P3 & 17.00 & 10,879 & 7,972 & 2,907 & 56,028 & 0.875 & 5.15 & 2,866.6 \\
+0.5 & 3 & WIDE-1 & 14.45 & 9,248 & 8,769 & 479 & 56,648 & 0.885 & 2.40 & 369.4 \\
+0.5 & 3 & P3 & 14.50 & 9,278 & 8,478 & 800 & 59,287 & 0.926 & 5.40 & 2,965.6 \\
+\tightdivider
+2 & 1 & WIDE-1 & 15.70 & 10,046 & 8,267 & 1,779 & 55,733 & 0.871 & 3.20 & 361.8 \\
+2 & 1 & P3 & 18.45 & 11,811 & 7,415 & 4,396 & 56,585 & 0.884 & 7.71 & 2,803.5 \\
+2 & 3 & WIDE-1 & 14.53 & 9,302 & 8,583 & 719 & 57,312 & 0.895 & 3.32 & 367.1 \\
+2 & 3 & P3 & 14.84 & 9,498 & 8,217 & 1,281 & 61,787 & 0.965 & 8.37 & 2,966.8 \\
+\tightdivider
+10 & 1 & WIDE-1 & 16.55 & 10,590 & 7,708 & 2,882 & 56,292 & 0.880 & 5.14 & 348.6 \\
+10 & 1 & P3 & 21.87 & 13,997 & 6,343 & 7,654 & 57,657 & 0.901 & 13.14 & 2,646.4 \\
+10 & 3 & WIDE-1 & 14.77 & 9,453 & 8,102 & 1,351 & 59,088 & 0.923 & 5.43 & 360.3 \\
+10 & 3 & P3 & 15.65 & 10,017 & 7,376 & 2,641 & 67,914 & 1.061 & 15.01 & 2,914.4 \\
+\bottomrule\end{tabular*}\par\endgroup
+\note{Counts cover 64,000 offers per row. Columns are defined as in S1. Rates, attempts per offer
+and publication KiB are means across worlds.}
+\subhead{Paired differences in blocking}
+At commit delay $L_c$ and $R=r$, $g_r$ is P3 minus WIDE-1 blocking and $I=g_1-g_3$, in percentage points (pp).
+\par\vspace{5pt}
+\begingroup\fontsize{9}{10.4}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrl@{}}\toprule Contrast & $L_c$ & Mean & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ & $p$ & Role \\\midrule
+$g_1$ & 0 & $-0.633$ & $[-0.959,\ -0.286]$ & $-2.875$ & $1.875$ & 8 & 1 & 31 & --- & Descriptive \\
+$g_3$ & 0 & $-0.236$ & $[-0.523,\ 0.181]$ & $-1.812$ & $3.625$ & 8 & 2 & 30 & --- & Descriptive \\
+$I$ & 0 & $-0.397$ & $[-0.691,\ -0.131]$ & $-2.562$ & $1.688$ & 12 & 7 & 21 & --- & Descriptive \\
+\tightdivider
+$g_1$ & 0.5 & $1.502$ & $[1.012,\ 2.000]$ & $-1.562$ & $5.812$ & 33 & 0 & 7 & --- & Descriptive \\
+$g_3$ & 0.5 & $0.047$ & $[-0.261,\ 0.370]$ & $-2.500$ & $2.375$ & 19 & 1 & 20 & --- & Descriptive \\
+$I$ & 0.5 & $1.455$ & $[0.958,\ 1.947]$ & $-1.812$ & $5.562$ & 31 & 1 & 8 & --- & Descriptive \\
+\tightdivider
+$g_1$ & 2 & $2.758$ & $[2.122,\ 3.445]$ & $-0.875$ & $7.875$ & 36 & 1 & 3 & --- & Descriptive \\
+$g_3$ & 2 & $0.306$ & $[0.028,\ 0.608]$ & $-1.750$ & $2.688$ & 25 & 0 & 15 & --- & Descriptive \\
+$I$ & 2 & $2.452$ & $[1.891,\ 3.059]$ & $-0.500$ & $6.438$ & 36 & 0 & 4 & --- & Descriptive \\
+\tightdivider
+$g_1$ & 10 & $5.323$ & $[4.347,\ 6.410]$ & $0.125$ & $13.438$ & 40 & 0 & 0 & --- & Descriptive \\
+$g_3$ & 10 & $0.881$ & $[0.547,\ 1.211]$ & $-1.125$ & $3.438$ & 31 & 1 & 8 & --- & Descriptive \\
+$I$ & 10 & $4.442$ & $[3.562,\ 5.341]$ & $-1.500$ & $10.000$ & 36 & 0 & 4 & --- & Descriptive \\
+\tightdivider
+$I(2)-I(0)$ & --- & $2.848$ & $[2.188,\ 3.497]$ & $-1.312$ & $6.875$ & 36 & 0 & 4 & 0.000005 & Primary \\
+$I(0.5)-I(0)$ & --- & $1.852$ & $[1.380,\ 2.391]$ & $-0.562$ & $5.812$ & 34 & 0 & 6 & 0.000005 & Second in fixed sequence \\
+$I(10)-I(2)$ & --- & $1.991$ & $[1.411,\ 2.605]$ & $-1.812$ & $6.188$ & 35 & 0 & 5 & --- & Descriptive \\
+\bottomrule\end{tabular*}\par\endgroup
+\note{Signs count worlds. The protocol tests $I(2)-I(0)$ first and $I(0.5)-I(0)$ only if the first
+test passes at 0.05. Each two-sided sign-flip test uses 199,999 random assignments plus the observed one.
+All other rows are descriptive. Intervals are marginal, with 200,000 paired world resamples. The four sampled
+commit delays do not identify a continuous or monotone response.}
+\end{document}

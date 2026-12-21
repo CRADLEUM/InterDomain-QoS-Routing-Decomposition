@@ -1,0 +1,33 @@
+{
+ "seed": 70014,
+ "counts": {
+  "offered": 1600,
+  "admitted": 1565,
+  "attempted": 1579,
+  "no_candidate": 21,
+  "setup_exhausted": 14,
+  "setup_failures": 99,
+  "attempts_total": 1705,
+  "crankback_installs": 85,
+  "empty_diff": 0,
+  "list_diff": 588,
+  "first_diff": 0,
+  "top3_diff": 288,
+  "shadow_admitted": 1565,
+  "shadow_attempts": 1705,
+  "r1_3Donly": 0,
+  "r1_2Donly": 0,
+  "r1_both": 1480,
+  "r1_neither": 120,
+  "r2_3Donly": 0,
+  "r2_2Donly": 0,
+  "r2_both": 1550,
+  "r2_neither": 50,
+  "r3_3Donly": 0,
+  "r3_2Donly": 0,
+  "r3_both": 1565,
+  "r3_neither": 35,
+  "pub_bytes": 2964128
+ },
+ "events": []
+}

@@ -1,0 +1,16 @@
+{
+ "seed": 70002,
+ "tag": "mesh_widest",
+ "3D": {
+  "offered": 1600,
+  "admitted": 993,
+  "blocked": 607,
+  "attempted": 1173,
+  "no_candidate": 427,
+  "setup_exhausted": 180,
+  "setup_failures": 180,
+  "attempts_total": 1173,
+  "crankback_installs": 0,
+  "pub_bytes": 521664
+ }
+}

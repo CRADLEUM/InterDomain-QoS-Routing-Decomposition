@@ -5,7 +5,6 @@ from dataclasses import dataclass
 
 import numpy as np
 
-
 A_DELAY, A_BW_CAP, A_LOSS, A_BW_FREE = 0, 1, 2, 3
 ATTR_NAMES = ("delay_ms", "bw_capacity", "loss", "bw_free")
 
@@ -13,17 +12,14 @@ ATTR_NAMES = ("delay_ms", "bw_capacity", "loss", "bw_free")
 @dataclass
 class SparseGraph:
 
-
     n: int
     edge_index: np.ndarray
     edge_attr: np.ndarray
     link_id: np.ndarray
     name: str = "graph"
 
-
     @classmethod
     def from_links(cls, n: int, links, name: str = "graph") -> "SparseGraph":
-
         links = list(links)
         src, dst, attr, lid = [], [], [], []
         for k, (u, v, delay, cap, loss) in enumerate(links):
@@ -39,7 +35,6 @@ class SparseGraph:
             name=name,
         )
 
-
     @property
     def num_edges(self) -> int:
         return int(self.edge_index.shape[1])
@@ -53,7 +48,6 @@ class SparseGraph:
                            self.link_id.copy(), self.name)
 
     def adjacency(self, residual: bool = True):
-
         col = A_BW_FREE if residual else A_BW_CAP
         adj: list[list[tuple]] = [[] for _ in range(self.n)]
         ei, ea = self.edge_index, self.edge_attr
@@ -64,7 +58,6 @@ class SparseGraph:
         return adj
 
     def rows_for_path(self, path) -> list[int]:
-
         index = {}
         ei = self.edge_index
         for j in range(self.num_edges):
@@ -77,9 +70,7 @@ class SparseGraph:
             rows.append(j)
         return rows
 
-
     def reserve(self, rows, amount: float) -> None:
-
         for lid in {int(self.link_id[j]) for j in rows}:
             mask = self.link_id == lid
             self.edge_attr[mask, A_BW_FREE] -= amount
@@ -91,7 +82,6 @@ class SparseGraph:
         self.edge_attr[:, A_BW_FREE] = self.edge_attr[:, A_BW_CAP]
 
     def fail_links(self, link_ids) -> None:
-
         for lid in link_ids:
             self.edge_attr[self.link_id == int(lid), A_BW_FREE] = 0.0
 
@@ -104,7 +94,6 @@ NSFNET_LINKS = [
     (5, 9), (6, 7), (7, 8), (8, 9), (8, 11), (8, 12), (9, 13), (10, 11), (10, 13),
     (11, 12), (12, 13),
 ]
-
 
 USNET_LINKS = [
     (0, 1), (0, 5), (1, 2), (1, 5), (2, 3), (2, 6), (3, 4), (3, 6), (4, 11), (5, 6),
@@ -123,7 +112,6 @@ def _attributes(rng, link_count, cfg) -> list[tuple[float, float, float]]:
 
 
 def named_topology(name: str, rng: np.random.Generator, cfg: dict) -> SparseGraph:
-
     table = {"nsfnet": (14, NSFNET_LINKS), "usnet": (24, USNET_LINKS)}
     key = name.lower()
     if key not in table:
@@ -136,7 +124,6 @@ def named_topology(name: str, rng: np.random.Generator, cfg: dict) -> SparseGrap
 
 def waxman(n: int, rng: np.random.Generator, cfg: dict,
            alpha: float = 0.4, beta: float = 0.15, name: str | None = None) -> SparseGraph:
-
     pos = rng.random((n, 2))
     scale = math.sqrt(2.0)
     pairs: list[tuple[int, int]] = []
@@ -145,7 +132,6 @@ def waxman(n: int, rng: np.random.Generator, cfg: dict,
             dist = float(np.hypot(*(pos[u] - pos[v])))
             if rng.random() < beta * math.exp(-dist / (alpha * scale)):
                 pairs.append((u, v))
-
 
     parent = list(range(n))
 
@@ -177,7 +163,6 @@ def waxman(n: int, rng: np.random.Generator, cfg: dict,
 
 def barabasi_albert(n: int, rng: np.random.Generator, cfg: dict, m: int = 2,
                     name: str | None = None) -> SparseGraph:
-
     if n <= m:
         raise ValueError("n must exceed m")
     targets = list(range(m))
@@ -201,13 +186,10 @@ GENERATORS = {"waxman": waxman, "barabasi_albert": barabasi_albert}
 
 
 def build(spec: dict, rng: np.random.Generator, link_cfg: dict) -> SparseGraph:
-
     kind = spec["kind"]
     if kind == "named":
         return named_topology(spec["name"], rng, link_cfg)
     if kind == "zoo":
-
-
         from .zoo import zoo_topology
         kwargs = {k: v for k, v in spec.items() if k not in ("kind", "name")}
         return zoo_topology(spec["name"], rng, link_cfg, **kwargs)

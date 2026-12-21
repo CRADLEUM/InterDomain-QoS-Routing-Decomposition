@@ -10,7 +10,6 @@ from ..graph import A_BW_FREE, SparseGraph, build as build_graph
 @dataclass
 class Domain:
 
-
     index: int
     graph: SparseGraph
     border: list[int]
@@ -31,13 +30,11 @@ class Domain:
         return self.graph.n
 
     def border_pairs(self) -> list[tuple[int, int]]:
-
         return [(u, v) for u in self.border for v in self.border if u != v]
 
 
 @dataclass
 class InterDomainLink:
-
 
     a_domain: int
     a_node: int
@@ -55,7 +52,6 @@ class InterDomainLink:
 
 @dataclass
 class Internetwork:
-
 
     domains: list[Domain]
     links: list[InterDomainLink]
@@ -79,7 +75,6 @@ class Internetwork:
         raise ValueError(f"global node {global_id} is in no domain")
 
     def domain_graph(self) -> dict[int, set[int]]:
-
         adj: dict[int, set[int]] = {d.index: set() for d in self.domains}
         for l in self.links:
             adj[l.a_domain].add(l.b_domain)
@@ -97,21 +92,18 @@ class Internetwork:
         return len(seen) == self.n_domains
 
     def reset(self) -> None:
-
         for d in self.domains:
             d.graph.reset_reservations()
         for l in self.links:
             l.free = l.capacity
 
     def total_free(self) -> float:
-
         intra = sum(float(d.graph.edge_attr[:, A_BW_FREE].sum()) / 2.0
                     for d in self.domains)
         return intra + sum(l.free for l in self.links)
 
 
 def _pick_border(graph: SparseGraph, count: int, rng) -> list[int]:
-
     deg = np.zeros(graph.n, dtype=np.float64)
     for u in graph.edge_index[0]:
         deg[u] += 1.0
@@ -127,7 +119,6 @@ def _pick_border(graph: SparseGraph, count: int, rng) -> list[int]:
 
 
 def build_internetwork(spec: dict, rng, link_cfg: dict) -> Internetwork:
-
     dspec = spec.get("domains", 6)
     interior = spec.get("interior", {"kind": "waxman", "n": 40})
     n_border = int(spec.get("border", 4))
@@ -147,7 +138,6 @@ def build_internetwork(spec: dict, rng, link_cfg: dict) -> Internetwork:
         domains.append(Domain(index=i, graph=g, border=border, offset=offset,
                               aggregation=s.get("aggregation", aggregation)))
         offset += g.n
-
 
     def attrs():
         caps = link_cfg.get("capacities", [100.0, 400.0, 1000.0])
@@ -170,6 +160,22 @@ def build_internetwork(spec: dict, rng, link_cfg: dict) -> Internetwork:
         links.append(InterDomainLink(i, u, j, v, d, c, l))
 
     m = len(domains)
+    if peering == "named":
+        from ..graph import NSFNET_LINKS, USNET_LINKS
+        table = {"nsfnet": (14, NSFNET_LINKS), "usnet": (24, USNET_LINKS)}
+        name = str(spec.get("peering_name", "")).lower()
+        if name not in table:
+            raise KeyError(f"unknown peering graph {name!r}; have {sorted(table)}")
+        n_named, pairs = table[name]
+        if m != n_named:
+            raise ValueError(f"peering graph {name} needs {n_named} domains, got {m}")
+        for i, j in pairs:
+            join(int(i), int(j))
+        net = Internetwork(domains=domains, links=links,
+                           name=spec.get("name", "internetwork"))
+        if not net.connected():
+            raise RuntimeError(f"{net.name}: domain graph is not connected")
+        return net
     for i in range(m):
         join(i, (i + 1) % m)
     if peering == "random" and extra > 0 and m > 3:

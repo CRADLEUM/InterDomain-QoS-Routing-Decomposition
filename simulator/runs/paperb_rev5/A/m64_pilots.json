@@ -1,0 +1,38 @@
+[
+ {
+  "M": 64,
+  "R": 3,
+  "events_sha256": "9dcd8b90654d7daea6cd4e3504a2ff3a1d0af562bd3794fbcdc2eb2e08fa1409",
+  "inputs": {
+   "bandwidth": "01f35e18c0f6a0ae9cf3d1474fe5e2805942f0a644af4dff5cb4a3b9ad33cee4",
+   "timer": "bdab6639d857a36bb395eb152d84f4bc9e5ee0827acd1be8a51403739bd9bf23",
+   "topology": "50053f000ac7ee2f77de5e34d720710b772e9801928d4f4d66b97d32ad8519ee",
+   "traffic": "addc9b37f2fa4853c3cd81bcc2a73ba102599bfe59e3afd9992f1972c0bcb37e"
+  },
+  "matched": 1600,
+  "pilot": 0,
+  "pub_bytes": 2357248,
+  "pub_period_updates": 95,
+  "pub_trigger_updates": 2819,
+  "search": "3D",
+  "summary": "p3"
+ },
+ {
+  "M": 64,
+  "R": 1,
+  "events_sha256": "b276d6a5f70f13f830444e68ce8856eccf91921bff2cfad2bb7bfd7efa69c5d4",
+  "inputs": {
+   "bandwidth": "01f35e18c0f6a0ae9cf3d1474fe5e2805942f0a644af4dff5cb4a3b9ad33cee4",
+   "timer": "39e4fc3c0c765451b06c019e26165f8bef745f251afd85c19fa69c004d22d40d",
+   "topology": "35a1d7d0a427298205408823e524214fcc641c82fa7b62ca426d2f58c35e976d",
+   "traffic": "17c7502b1a452a2c789638b8bad4bcb2e61b5a88b17b21d9a9b4ff9253146e3a"
+  },
+  "matched": 1600,
+  "pilot": 1,
+  "pub_bytes": 446784,
+  "pub_period_updates": 299,
+  "pub_trigger_updates": 775,
+  "search": "2D",
+  "summary": "wide"
+ }
+]

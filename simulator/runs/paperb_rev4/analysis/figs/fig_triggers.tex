@@ -1,0 +1,111 @@
+\documentclass[border=4pt]{standalone}
+\pdftrailerid{}\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.0cm},
+  width=7.9cm, height=5.9cm,
+  grid=major, grid style={dashed, gray!30},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\small\bfseries},
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, text opacity=1},
+]
+\nextgroupplot[
+  title={(a) \textsc{mesh}, uniform demand},
+  xlabel={Refresh period $T_{\mathrm{adv}}$ (log scale)},
+  ylabel={Conditional first-attempt failure $F_c$ (\%)},
+  xmode=log, log ticks with fixed point, xtick={10,20,40,80,160,320},
+  ymin=0, ymax=30, legend pos=north west,
+]
+\addplot+[color=blue!75!black, mark=square*, mark options={solid,fill=blue!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+    (10,14.6107) += (0,1.8582) -= (0,1.8180)
+    (20,17.4247) += (0,2.1671) -= (0,2.2404)
+    (40,19.7917) += (0,2.4197) -= (0,2.3556)
+    (80,21.3213) += (0,2.6258) -= (0,2.4513)
+    (160,22.6196) += (0,2.7430) -= (0,2.6721)
+    (320,23.8218) += (0,2.7733) -= (0,2.8670)
+};
+\addlegendentry{Timer only}
+\addplot+[color=teal!75!black, mark=*, mark options={solid,fill=teal!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+    (10,8.3418) += (0,1.1565) -= (0,1.1597)
+    (20,8.3418) += (0,1.1565) -= (0,1.1597)
+    (40,8.3418) += (0,1.1565) -= (0,1.1597)
+    (80,8.3418) += (0,1.1565) -= (0,1.1597)
+    (160,8.3418) += (0,1.1565) -= (0,1.1597)
+    (320,8.3418) += (0,1.1565) -= (0,1.1597)
+};
+\addlegendentry{Symmetric drift}
+\addplot+[color=red!75!black, mark=triangle*, mark options={solid,fill=red!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+    (10,7.0470) += (0,0.8933) -= (0,0.9068)
+    (20,6.0044) += (0,0.7955) -= (0,0.7187)
+    (40,5.1623) += (0,0.5426) -= (0,0.6038)
+    (80,4.0455) += (0,0.5403) -= (0,0.5742)
+    (160,3.4138) += (0,0.5873) -= (0,0.5013)
+    (320,2.9712) += (0,0.4961) -= (0,0.4480)
+};
+\addlegendentry{No zero recovery}
+
+\nextgroupplot[
+  title={(b) \textsc{elig-1}, mixed demand},
+  xlabel={Publication volume (KiB per 1{,}600 offers, log scale)},
+  ylabel={Blocking (\%)},
+  xmode=log, log ticks with fixed point, xtick={30,100,300,1000},
+  ymin=20.5, ymax=26.5, legend pos=south west,
+]
+\addplot+[color=blue!75!black, mark=square*, mark options={solid,fill=blue!75!black}, thick] coordinates {
+    (747.4,23.134)
+    (393.2,24.312)
+    (201.6,24.522)
+    (102.5,25.138)
+    (51.5,25.419)
+    (25.8,25.228)
+};
+\addlegendentry{Timer only}
+\addplot+[color=teal!75!black, mark=*, mark options={solid,fill=teal!75!black}, thick] coordinates {
+    (1299.6,21.728)
+    (1053.5,21.816)
+    (963.7,21.878)
+    (938.0,21.875)
+    (930.8,21.875)
+    (928.7,21.875)
+};
+\addlegendentry{Symmetric drift}
+\addplot+[only marks, color=teal!75!black, mark=o, mark options={solid,fill=white}, thick, mark size=2.4pt, forget plot] coordinates {
+    (1394.8,21.875)
+    (529.1,21.706)
+    (346.6,22.175)
+};
+\addplot+[color=violet!80!black, mark=diamond*, mark options={solid,fill=violet!80!black}, thick] coordinates {
+    (1261.6,21.894)
+    (1003.7,21.950)
+    (906.4,21.834)
+    (872.8,21.934)
+    (863.8,21.928)
+    (860.7,21.928)
+};
+\addlegendentry{Utilisation band}
+\addplot+[color=red!75!black, mark=triangle*, mark options={solid,fill=red!75!black}, thick] coordinates {
+    (1284.0,21.834)
+    (1033.4,22.003)
+    (930.6,22.119)
+    (899.9,22.356)
+    (882.8,22.672)
+    (875.0,22.625)
+};
+\addlegendentry{No zero recovery}
+\addplot+[only marks, color=red!75!black, mark=triangle, mark options={solid,fill=white}, thick, mark size=2.4pt, forget plot] coordinates {
+    (1364.7,22.097)
+    (480.8,22.856)
+    (307.0,23.319)
+};
+\draw[->,semithick,black!80] (rel axis cs:0.78,0.92)
+  node[right,fill=white,font=\scriptsize] {$T=10$}
+  -- (rel axis cs:0.55,0.92) node[left,fill=white,font=\scriptsize] {$T=320$};
+\node[above, yshift=2pt, font=\tiny, text=teal!65!black] at (axis cs:346.6,22.175) {$\theta=0.75$};
+\node[below, yshift=-2pt, font=\tiny, text=teal!65!black] at (axis cs:529.1,21.706) {$\theta=0.50$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

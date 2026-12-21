@@ -1,7 +1,8 @@
 {
-  "title": "Inter-Domain QoS Routing under Stale, Aggregated State: Simulator, Checkpoints, and Replication Archive",
+  "title": "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing: Replication Archive",
   "upload_type": "software",
-  "description": "Replication archive for 'Inter-Domain QoS Routing under Stale, Aggregated Pathlet State: Decomposing Topology Aggregation, Ledger Commit Delay, and Learned Selection' (Uludag et al., 2026). Includes the 12-domain pathlet and simulated permissioned-ledger routing simulator, stateless age/margin/reputation baselines, 10 independently trained 115,042-parameter edge-aware graph-attention Double-DQN checkpoints, a PyTorch-free pure-NumPy exact checkpoint evaluator, complete JSON logs for E5 (6 refresh periods), aggregation fidelity (node/star/mesh/pathlet), feature & no-ledger ablations, modelled commit-latency sweeps, E7 fixed/adaptive misreporter sweeps across 4 offered loads, single-core timing benchmarks, and figure-generation scripts. Supported in part by TUBITAK project 120E448.",
+  "version": "2.0.0",
+  "description": "Replication archive for the article 'When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing' (Uludag et al., 2026). It contains the inter-domain pathlet simulator with a modelled ledger commit delay, the protocols of three planned experiments (A, B and C) on new simulated internetworks, the records of 15,860 earlier trajectories, per-offer outcome codes for 2,880 validation trajectories, exploratory installer and ranking runs, the native C++ validation driver, the analysis and table sources, and a standalone verifier that recomputes the reported numbers. Version 1.0.0 holds earlier experiments that the article does not use. Supported in part by TUBITAK project 120E448.",
   "creators": [
     {
       "name": "Uludag, Mehmed Kerem",
@@ -35,8 +36,15 @@
     "topology aggregation",
     "stale link state",
     "pathlet routing",
-    "permissioned blockchain",
-    "deep reinforcement learning",
-    "reproducibility"
+    "reproducibility",
+    "ledger commit delay",
+    "update triggers"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposition/tree/v2.0.0",
+      "scheme": "url"
+    }
   ]
 }

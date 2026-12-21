@@ -9,7 +9,6 @@ from ..qos import loss_to_cost
 
 class ChoiceContext:
 
-
     __slots__ = ("ages", "volatility", "request", "now", "reputation")
 
     def __init__(self, ages, volatility, request, now, reputation=None):
@@ -17,12 +16,9 @@ class ChoiceContext:
         self.volatility = volatility
         self.request = request
         self.now = now
-
-
         self.reputation = reputation
 
     def route_age(self, route) -> float:
-
         return route.max_age(self.ages)
 
     def route_volatility(self, route) -> float:
@@ -31,24 +27,20 @@ class ChoiceContext:
 
 
 def advertised_shortest(routes, ctx):
-
     return sorted(range(len(routes)), key=lambda i: routes[i].advertised_delay)
 
 
 def yen_filter(routes, ctx):
-
     return advertised_shortest(routes, ctx)
 
 
 def max_advertised_margin(routes, ctx):
-
     req = ctx.request
     return sorted(range(len(routes)),
                   key=lambda i: -_margin(routes[i], req))
 
 
 def age_discounted_widest(routes, ctx, half_life: float = 30.0):
-
     def key(i):
         r = routes[i]
         a = ctx.route_age(r)
@@ -59,7 +51,6 @@ def age_discounted_widest(routes, ctx, half_life: float = 30.0):
 
 def age_aware_rule(routes, ctx, half_life: float = 30.0,
                    vol_weight: float = 1.0):
-
     req = ctx.request
 
     def key(i):
@@ -75,7 +66,6 @@ def age_aware_rule(routes, ctx, half_life: float = 30.0,
 
 def reputation_rule(routes, ctx, half_life: float = 30.0,
                     vol_weight: float = 1.0, rep_weight: float = 4.0):
-
     req = ctx.request
     rep = ctx.reputation
 
@@ -93,14 +83,12 @@ def reputation_rule(routes, ctx, half_life: float = 30.0,
 
 
 def fewest_domains(routes, ctx):
-
     return sorted(range(len(routes)),
                   key=lambda i: (len(routes[i].transit_domains),
                                  routes[i].advertised_delay))
 
 
 def random_candidate(routes, ctx, rng=None):
-
     idx = list(range(len(routes)))
     if rng is not None:
         rng.shuffle(idx)
@@ -108,7 +96,6 @@ def random_candidate(routes, ctx, rng=None):
 
 
 def _margin(route, req) -> float:
-
     d_slack = ((req.d_max - route.advertised_delay) / req.d_max
                if req.d_max > 0 else 0.0)
     b_slack = ((route.advertised_bandwidth - req.bandwidth) / req.bandwidth
@@ -131,7 +118,6 @@ CHOOSERS = {
 
 
 def true_global_adjacency(net):
-
     adj = [[] for _ in range(net.n_nodes)]
     edge_map = {}
     for d in net.domains:
@@ -153,17 +139,13 @@ def true_global_adjacency(net):
 
 
 def fresh_oracle(net, req):
-
     adj, edge_map = true_global_adjacency(net)
-
-
     res = oracle_mod.solve(adj, req.src, req.dst, req.d_max, req.b_min,
                            req.l_max)
     return res, edge_map
 
 
 def reserve_true_path(net, path, edge_map, amount):
-
     done = []
     for u, v in zip(path, path[1:]):
         kind = edge_map.get((u, v))

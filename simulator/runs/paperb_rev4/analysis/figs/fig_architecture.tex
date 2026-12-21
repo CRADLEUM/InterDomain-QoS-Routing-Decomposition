@@ -1,0 +1,58 @@
+\documentclass[border=4pt]{standalone}
+\pdftrailerid{}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=14mm and 7mm,
+  box/.style={draw=blue!65!black, rounded corners=2.5pt, fill=blue!5, align=center,
+              minimum height=15mm, inner sep=3.5pt, text width=26mm},
+  ctrl/.style={draw=teal!70!black, rounded corners=2.5pt, fill=teal!6, align=center,
+               minimum height=15mm, inner sep=3.5pt, text width=26mm},
+  probe/.style={draw=orange!75!black, dashed, rounded corners=2.5pt, fill=orange!7,
+                align=center, minimum height=10mm, inner sep=4pt, text width=58mm},
+  rq/.style={font=\scriptsize\bfseries, text=blue!70!black, fill=white, inner sep=1.5pt},
+  rqc/.style={font=\scriptsize\bfseries, text=teal!70!black, fill=white, inner sep=1.5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
+  darr/.style={-{Stealth[length=2mm]}, thick, dashed, draw=orange!75!black},
+]
+\node[box] (dom) {\textbf{Domain Interiors}\\Private residual\\links ($D_0,\dots,D_{m-1}$)};
+\node[box, right=of dom] (sum) {\textbf{Summary Design}\\9 rules for\\advertising\\crossings};
+\node[box, right=of sum] (trig) {\textbf{Update Trigger}\\Timer, drift,\\utilisation band};
+\node[box, right=of trig] (led) {\textbf{Shared Ledger}\\Commit delay $L_c$\\($c_i = s_i + L_c$)};
+
+\node[ctrl, below=of dom] (inst) {\textbf{Installer}\\3 contracts, cap $R$\\rollback on refusal};
+\node[ctrl, below=of sum] (rank) {\textbf{Ranker}\\6 fixed rules\\(margin, age, etc.)};
+\node[ctrl, below=of trig] (search) {\textbf{Route Search}\\2D vs.\ 3D $(D,\Phi,B)$\\dominance, cap $M$};
+\node[ctrl, below=of led] (view) {\textbf{Border View}\\Transit summaries,\\current endpoints\\and peer links};
+
+\node[probe, below=10mm of $(rank.south)!0.5!(search.south)$] (probe)
+  {\textbf{Offline Full-Graph Probe}\\Read-only, outside the controller\\
+   Tests physical feasibility before setup};
+
+\draw[arr] (dom) -- (sum);
+\draw[arr] (sum) -- (trig);
+\draw[arr] (trig) -- (led);
+\draw[arr] (led.south) -- node[right, font=\scriptsize] {at $\tau \ge c_i$} (view.north);
+\draw[arr] (view) -- (search);
+\draw[arr] (search) -- (rank);
+\draw[arr] (rank) -- (inst);
+\draw[arr] (inst.north) -- node[right, font=\scriptsize, align=left] {reserve /\\expire} (dom.south);
+
+\draw[darr] (dom.west) -- ++(-5mm,0) |- node[pos=0.75, below, font=\scriptsize, text=orange!75!black] {pre-decision true state} (probe.west);
+\draw[darr] (inst.south) |- node[pos=0.75, above, font=\scriptsize, text=orange!75!black] {outcome audit} ([yshift=2mm]probe.west);
+
+\node[rq, above=1.5mm of sum] {RQ1, RQ2};
+\node[rq, above=1.5mm of trig] {RQ4};
+\node[rq, above=1.5mm of led] {RQ5};
+\node[rqc, below=1.5mm of search] {RQ3 (dominance, $M$)};
+\node[rqc, below=1.5mm of inst.south east, anchor=north west, xshift=-9mm] {RQ3 ($R$) + Controls};
+
+\begin{scope}[on background layer]
+  \node[draw=blue!25, fill=blue!2, rounded corners=3pt, fit=(dom)(sum)(trig)(led),
+        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=blue!60!black, anchor=west]north west:Dissemination Plane}] {};
+  \node[draw=teal!30, fill=teal!2, rounded corners=3pt, fit=(inst)(rank)(search)(view),
+        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=teal!70!black, anchor=center, fill=white]north:Routing \& Reservation Plane}] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software or replication archive, please cite both this archive and the associated manuscript."
-title: "Inter-Domain QoS Routing under Stale, Aggregated State: Simulator, Checkpoints, and Replication Archive"
+message: "If you use this replication archive, please cite the archive and the associated article."
+title: "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing: Replication Archive"
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.25405093"
-date-released: "2026-12-18"
+version: "2.0.0"
+doi: "10.5281/zenodo.25505863"
+date-released: "2026-12-21"
 authors:
   - family-names: "Uludag"
     given-names: "Mehmed Kerem"
@@ -28,7 +28,7 @@ repository-code: "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposit
 license: MIT
 preferred-citation:
   type: article
-  title: "Inter-Domain QoS Routing under Stale, Aggregated Pathlet State: Decomposing Topology Aggregation, Ledger Commit Delay, and Learned Selection"
+  title: "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing"
   authors:
   - family-names: "Uludag"
     given-names: "Mehmed Kerem"
@@ -49,4 +49,4 @@ preferred-citation:
     given-names: "Suleyman"
     affiliation: "Department of Computer Science, University of Michigan-Flint"
   year: 2026
-  notes: "Preprint / submitted manuscript; update venue and DOI upon publication."
+  notes: "Manuscript in preparation. Update the venue and DOI upon publication."

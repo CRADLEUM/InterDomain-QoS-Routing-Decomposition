@@ -1,0 +1,9 @@
+2D: later, wider option removed [(2.5, 20.0, [(10, 0)])]
+3D: wider alternative survives [(2.5, 20.0, [(10, 0)]), (3.5, 40.0, [(10, 1)])]
+3D: incoming bottleneck erases width benefit [(2.5, 20.0, [(10, 0)])]
+3D: M=1 stops before a second completion [(2.5, 20.0, [(10, 0)])]
+2D: equal delay and loss, wide enqueued first [(2.5, 40.0, [(10, 0)])]
+2D: equal delay and loss, narrow enqueued first [(2.5, 20.0, [(10, 0)])]
+3D: one entry per pair, unchanged eligibility, before [(2.0, 80.0, [(10, 0)]), (3.0, 100.0, [(12, 0)])]
+3D: one entry per pair, unchanged eligibility, after [(2.0, 100.0, [(10, 0)])]
+Eight visible-graph checks passed.

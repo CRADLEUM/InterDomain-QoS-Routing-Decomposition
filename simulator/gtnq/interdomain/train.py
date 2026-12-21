@@ -35,10 +35,9 @@ class TrainConfig:
     eps_decay_episodes: int = 300
     target_period: int = 200
     update_every: int = 4
-
-
     val_every: int = 50
-    val_seeds: tuple = (900, 901, 902)
+    val_seeds: tuple = (90000, 90001, 90002)
+    train_seed_offset: int = 100_000
     grad_clip: float = 5.0
 
 
@@ -58,7 +57,8 @@ class Replay:
 
 def _world(spec, graph_cfg, policy, seed, n_requests):
     cfg = RunConfig(spec=spec, graph_cfg=graph_cfg, policy=policy,
-                    n_requests=n_requests, k=8, min_transit=1)
+                    n_requests=n_requests, k=8, min_transit=0,
+                    simple_routes=True, decouple_oracle=True)
     net = build_internetwork(cfg.spec, np.random.default_rng(seed), cfg.graph_cfg)
     pub = Publisher(net, cfg.policy, rng=np.random.default_rng(seed + 30_000))
     pub.bootstrap(0.0)
@@ -67,7 +67,6 @@ def _world(spec, graph_cfg, policy, seed, n_requests):
 
 
 def _decisions(cfg, net, pub, reqs, agent, choose, rspec, collect=None):
-
     doms = [d.index for d in net.domains]
     reputation = Reputation()
     live: list = []
@@ -85,15 +84,12 @@ def _decisions(cfg, net, pub, reqs, agent, choose, rspec, collect=None):
         live = still
         pub.step(now)
 
-        truth, _ = bl.fresh_oracle(net, req)
         offered += 1
-        if not truth.feasible:
-            continue
-
         view = pub.ledger.view(now, doms)
         vg = ViewGraph(net, view)
-        routes = [r for r in enumerate_routes(net, vg, req, k=cfg.k)
-                  if len(r.transit_domains) >= cfg.min_transit]
+        routes = enumerate_routes(net, vg, req, k=cfg.k,
+                                  min_transit=cfg.min_transit,
+                                  simple_routes=cfg.simple_routes)
         if not routes:
             continue
 
@@ -107,8 +103,6 @@ def _decisions(cfg, net, pub, reqs, agent, choose, rspec, collect=None):
         a = choose(q_cand, q_rej, len(routes))
 
         if a == len(routes):
-
-
             servable = any(probe_honourable(net, r, req) for r in routes)
             r_imm = reward_for_outcome(rspec, False, 0, servable=servable)
             state = (gt, rows, rf, dem, a, r_imm)
@@ -120,8 +114,6 @@ def _decisions(cfg, net, pub, reqs, agent, choose, rspec, collect=None):
             out = inst.serve(net, ordered, req, max_attempts=cfg.max_attempts)
             for failed_domain, _reason in out.failures:
                 reputation.record_failure(failed_domain)
-
-
             if out.admitted:
                 r_imm = rspec.w_class - rspec.lam_attempt * out.attempts
             else:
@@ -144,7 +136,6 @@ def _decisions(cfg, net, pub, reqs, agent, choose, rspec, collect=None):
 
 
 def _target_q(net_t, net_o, tr_next, gamma):
-
     gt, rows, rf, dem = tr_next
     with torch.no_grad():
         q_o_c, q_o_r = net_o(gt, rows, rf, dem)
@@ -170,6 +161,9 @@ def train(spec, graph_cfg, policy, seed: int, acfg: AgentConfig,
     steps = 0
     history = []
 
+    best_val_block = float("inf")
+    best_state = copy.deepcopy(agent.net.state_dict())
+
     for ep in range(tcfg.episodes):
         frac = min(1.0, ep / max(1, tcfg.eps_decay_episodes))
         eps = tcfg.eps_start + frac * (tcfg.eps_end - tcfg.eps_start)
@@ -181,7 +175,7 @@ def train(spec, graph_cfg, policy, seed: int, acfg: AgentConfig,
             return int(torch.argmax(q))
 
         cfg, net_w, pub, reqs = _world(spec, graph_cfg, policy,
-                                       seed * 1000 + ep,
+                                       tcfg.train_seed_offset + seed * 1000 + ep,
                                        tcfg.requests_per_episode)
         for tr in _decisions(cfg, net_w, pub, reqs, agent, choose, rspec):
             buf.add(tr)
@@ -210,17 +204,20 @@ def train(spec, graph_cfg, policy, seed: int, acfg: AgentConfig,
         if (ep + 1) % tcfg.val_every == 0 or ep == tcfg.episodes - 1:
             v = validate(spec, graph_cfg, policy, agent, tcfg, rspec)
             history.append({"episode": ep + 1, "eps": eps, **v})
+            if v["blocking"] < best_val_block:
+                best_val_block = v["blocking"]
+                best_state = copy.deepcopy(agent.net.state_dict())
             log(f"ep {ep+1:4d}  eps {eps:.3f}  "
                 f"block {v['blocking']:.4f}  "
                 f"setupF {v['setup_failure']:.4f}  "
                 f"Qc {v['q_cand_max']:+.3f}  Qr {v['q_reject']:+.3f}  "
                 f"rej {v['reject_share']:.2f}  buf {len(buf)}")
+    agent.net.load_state_dict(best_state)
     agent.net.eval()
     return agent, history
 
 
 def validate(spec, graph_cfg, policy, agent, tcfg, rspec):
-
     agent.net.eval()
     adm = off = 0
     fails = attempts_n = 0
@@ -230,8 +227,6 @@ def validate(spec, graph_cfg, policy, agent, tcfg, rspec):
                                        tcfg.requests_per_episode)
         rows: list = []
         def greedy(q_cand, q_rej, n):
-
-
             qstat["cand"].append(float(q_cand.max()))
             qstat["rej"].append(float(q_rej))
             qstat["reject_chosen"].append(bool(float(q_rej) > float(q_cand.max())))

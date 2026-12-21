@@ -17,7 +17,6 @@ class OracleResult:
 
 def solve(adj, src: int, dst: int, d_max: float, b_min: float,
           l_max: float) -> OracleResult:
-
     c_max = loss_to_cost(l_max)
     labels: dict[int, list[tuple[float, float]]] = {}
     heap: list[tuple[float, float, int, tuple[int, ...]]] = [(0.0, 0.0, src, (src,))]
@@ -48,6 +47,5 @@ def solve_request(graph: SparseGraph, request: Request, adj=None,
 
 
 def feasibility_table(graph: SparseGraph, requests, residual: bool = True) -> dict:
-
     adj = graph.adjacency(residual=residual)
     return {r.idx: solve_request(graph, r, adj=adj) for r in requests}

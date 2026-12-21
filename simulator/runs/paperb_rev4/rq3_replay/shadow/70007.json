@@ -1,0 +1,52 @@
+{
+ "seed": 70007,
+ "counts": {
+  "offered": 1600,
+  "admitted": 1103,
+  "attempted": 1104,
+  "no_candidate": 496,
+  "setup_exhausted": 1,
+  "setup_failures": 32,
+  "attempts_total": 1142,
+  "crankback_installs": 31,
+  "empty_diff": 0,
+  "list_diff": 645,
+  "first_diff": 0,
+  "top3_diff": 267,
+  "shadow_admitted": 1103,
+  "shadow_attempts": 1144,
+  "r1_3Donly": 0,
+  "r1_2Donly": 0,
+  "r1_both": 1072,
+  "r1_neither": 528,
+  "r2_3Donly": 3,
+  "r2_2Donly": 1,
+  "r2_both": 1095,
+  "r2_neither": 501,
+  "r3_3Donly": 1,
+  "r3_2Donly": 1,
+  "r3_both": 1102,
+  "r3_neither": 496,
+  "2Donly_same_border_sequence_as_own_first": 0,
+  "2Donly_loser_first_delay_promise": 1,
+  "3Donly_same_border_sequence_as_own_first": 1,
+  "3Donly_loser_first_delay_promise": 1,
+  "pub_bytes": 2578272
+ },
+ "events": [
+  {
+   "request_index": 1059,
+   "only": "2D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": false,
+   "loser_first": "delay_promise"
+  },
+  {
+   "request_index": 1461,
+   "only": "3D",
+   "successful_attempt": 2,
+   "same_border_sequence_as_own_first": true,
+   "loser_first": "delay_promise"
+  }
+ ]
+}
