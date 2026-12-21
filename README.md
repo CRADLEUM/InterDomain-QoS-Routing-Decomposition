@@ -1,9 +1,11 @@
 # When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing
 
-Replication archive, version 2.0.0 (21 December 2026), for the article of
+Replication archive, version 2.0.1 (21 December 2026), for the article of
 this title by M. K. Uludag, M. Karakus, E. Guler, F. Ayaz, K. Nahrstedt
-and S. Uludag. The DOI of this version is 10.5281/zenodo.25505863. The DOI
-of all versions is 10.5281/zenodo.25405092. Version 1.0.0 holds earlier
+and S. Uludag. The DOI of this version is 10.5281/zenodo.25506305. The DOI
+of all versions is 10.5281/zenodo.25405092. Version 2.0.1 corrects one
+statement of this guide about `provenance/original-SHA256SUMS`. Its
+programs and data are those of version 2.0.0. Version 1.0.0 holds earlier
 experiments that the article does not use.
 
 The archive contains the original experiment records, exploratory retry
@@ -183,8 +185,15 @@ machine logs, binaries, editorial files and private workflow annotations.
   must compile to the same program, byte for byte. The YAML
   configuration must parse to the same content and the two shell scripts
   to the same tokens. The executed code is therefore unchanged. The
-  digests of the files as they were run are in
+  digests of the files before export are in
   `provenance/original-SHA256SUMS`.
+- In four files under `gtnq/interdomain/` (`__init__.py`, `agent.py`,
+  `baselines.py` and `reward.py`) comments were reworded after the
+  earlier runs and before export. For these four the digests as run are
+  the plan digests in `runs/paperb_rev4/SOURCE_EDITS.tsv`. The exporter
+  rebuilds the earlier form of each file, checks its digest against the
+  plan and checks that it has the same syntax tree, docstrings aside,
+  as the file before export.
 - `runs/paperb_rev4/SOURCE_EDITS.tsv` lists the 18 source files of the
   earlier plan with two digests: the one in the plan and in every
   output's `meta.sha256`, and the one of the distributed file. The

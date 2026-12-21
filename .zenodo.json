@@ -1,7 +1,7 @@
 {
   "title": "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing: Replication Archive",
   "upload_type": "software",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Replication archive for the article 'When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing' (Uludag et al., 2026). It contains the inter-domain pathlet simulator with a modelled ledger commit delay, the protocols of three planned experiments (A, B and C) on new simulated internetworks, the records of 15,860 earlier trajectories, per-offer outcome codes for 2,880 validation trajectories, exploratory installer and ranking runs, the native C++ validation driver, the analysis and table sources, and a standalone verifier that recomputes the reported numbers. Version 1.0.0 holds earlier experiments that the article does not use. Supported in part by TUBITAK project 120E448.",
   "creators": [
     {
@@ -43,7 +43,7 @@
   "related_identifiers": [
     {
       "relation": "isSupplementTo",
-      "identifier": "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposition/tree/v2.0.0",
+      "identifier": "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposition/tree/v2.0.1",
       "scheme": "url"
     }
   ]

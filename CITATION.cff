@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this replication archive, please cite the archive and the associated article."
 title: "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing: Replication Archive"
 type: software
-version: "2.0.0"
-doi: "10.5281/zenodo.25505863"
+version: "2.0.1"
+doi: "10.5281/zenodo.25506305"
 date-released: "2026-12-21"
 authors:
   - family-names: "Uludag"
