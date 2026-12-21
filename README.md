@@ -9,10 +9,6 @@ checkpoint evaluator, and complete JSON logs behind every table and figure in:
 > **"Inter-Domain QoS Routing under Stale, Aggregated Pathlet State: Decomposing
 > Topology Aggregation, Ledger Commit Delay, and Learned Selection,"** 2026.
 
-Companion single-domain study archive:
-[`CRADLEUM/Online-QoS-Routing-Decomposition`](https://github.com/CRADLEUM/Online-QoS-Routing-Decomposition)
-([DOI: 10.5281/zenodo.25405128](https://doi.org/10.5281/zenodo.25405128))
-
 ## Summary of Findings
 
 1. **Staleness channel inversion (E5):** Under `mesh` aggregation across 12
