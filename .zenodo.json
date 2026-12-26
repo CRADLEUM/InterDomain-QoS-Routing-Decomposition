@@ -6,27 +6,33 @@
   "creators": [
     {
       "name": "Uludag, Mehmed Kerem",
-      "affiliation": "Global Data Insights & Analytics, Ford Motor Company"
+      "affiliation": "MONET Lab, Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign",
+      "orcid": "0009-0005-4025-566X"
     },
     {
       "name": "Karakus, Murat",
-      "affiliation": "Department of Software Engineering, Ankara University"
+      "affiliation": "Department of Software Engineering, Ankara University",
+      "orcid": "0000-0002-8893-7345"
     },
     {
       "name": "Guler, Evrim",
-      "affiliation": "Department of Computer Engineering, Bartin University"
+      "affiliation": "Department of Computer Engineering, Bartin University",
+      "orcid": "0000-0002-7226-4748"
     },
     {
       "name": "Ayaz, Furkan",
-      "affiliation": "Department of Computer Engineering, Bartin University"
+      "affiliation": "Department of Computer Engineering, Bartin University",
+      "orcid": "0000-0002-8982-4406"
     },
     {
       "name": "Nahrstedt, Klara",
-      "affiliation": "Siebel School of Computing and Data Science, University of Illinois at Urbana-Champaign"
+      "affiliation": "Siebel School of Computing and Data Science, University of Illinois at Urbana-Champaign",
+      "orcid": "0000-0001-6813-3043"
     },
     {
       "name": "Uludag, Suleyman",
-      "affiliation": "Department of Computer Science, University of Michigan-Flint"
+      "affiliation": "Department of Computer Science, University of Michigan-Flint",
+      "orcid": "0000-0002-7207-6683"
     }
   ],
   "license": "MIT",
