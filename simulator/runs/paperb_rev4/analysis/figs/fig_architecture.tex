@@ -18,7 +18,7 @@
 ]
 \node[box] (dom) {\textbf{Domain Interiors}\\Private residual\\links ($D_0,\dots,D_{m-1}$)};
 \node[box, right=of dom] (sum) {\textbf{Summary Design}\\9 rules for\\advertising\\crossings};
-\node[box, right=of sum] (trig) {\textbf{Update Trigger}\\Timer, drift,\\utilisation band};
+\node[box, right=of sum] (trig) {\textbf{Update Trigger}\\Timer, drift,\\utilization band};
 \node[box, right=of trig] (led) {\textbf{Shared Ledger}\\Commit delay $L_c$\\($c_i = s_i + L_c$)};
 
 \node[ctrl, below=of dom] (inst) {\textbf{Installer}\\3 contracts, cap $R$\\rollback on refusal};
@@ -50,7 +50,7 @@
 
 \begin{scope}[on background layer]
   \node[draw=blue!25, fill=blue!2, rounded corners=3pt, fit=(dom)(sum)(trig)(led),
-        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=blue!60!black, anchor=west]north west:Dissemination Plane}] {};
+        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=blue!60!black, anchor=west, fill=white, inner sep=1.5pt, xshift=2mm]north west:Dissemination Plane}] {};
   \node[draw=teal!30, fill=teal!2, rounded corners=3pt, fit=(inst)(rank)(search)(view),
         inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=teal!70!black, anchor=center, fill=white]north:Routing \& Reservation Plane}] {};
 \end{scope}

@@ -115,7 +115,7 @@ def t_search():
 
 
 C1_MODES = [("timer_only", "Timer only"), ("drift_symmetric", "Symmetric drift"),
-            ("band", "Utilisation band"), ("drift_drop_only", "No zero recovery")]
+            ("band", "Utilization band"), ("drift_drop_only", "No zero recovery")]
 
 
 def t_triggers_mixed():

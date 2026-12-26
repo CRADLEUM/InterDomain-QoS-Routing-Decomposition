@@ -118,9 +118,9 @@ def claims(res):
     need("d", f"the one-attempt penalty on the original worlds was {pp(m['g1'])} against {pp(s['g1'])}, "
               f"and the retry effect was {both}")
     need("d", f"the retry effect was {pp(m['I'])} under max-margin ranking against {pp(s['I'])}")
-    need("i", f"It was also smaller under max-margin ranking ({both} on the original worlds)")
+    need("i", f"It was also smaller under max-margin ranking ({both} on the original internetworks)")
     need("c", f"It was also smaller under max-margin ranking, {pp(m['I'])} against {pp(s['I'])}")
-    need("abstract", "end-to-end delay check and smaller under max-margin ranking")
+    need("abstract", "and max-margin ranking reduced it (exploratory)")
     need("letter", "It was also smaller under max-margin ranking")
     return len(done)
 

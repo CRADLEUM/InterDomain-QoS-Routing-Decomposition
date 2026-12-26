@@ -170,6 +170,21 @@ def triggers():
     need(sec, f"changes blocking by {sgn(con(hi, lo))}")
     need(sec, f"it blocks {P(D.pct(c(E, 'drift_drop_only', 320)))} of offers on \\elig{{}}, against {P(D.pct(lo))} under symmetric drift")
 
+    rise = lambda tag, trig: con(c(tag, trig, 320), c(tag, trig, 10))["est"]
+    timer = [rise(t, "timer_only") for t in (E, Q)]
+    event = [rise(t, k) for t in (E, Q) for k in ("drift_symmetric", "band")]
+    need("01-introduction", f"a period of 320 instead of 10 time units raised blocking by ${min(timer):.2f}$ to ${max(timer):.2f}$~pp")
+    need("01-introduction", f"With them the change was at most ${max(map(abs, event)):.2f}$~pp")
+    at = [(t, p) for t in (E, Q) for p in D.PERIODS]
+    fact("event triggers use more bytes than the timer at every period",
+         all(min(kibm(c(t, k, p)) for k in ("drift_symmetric", "band")) > kibm(c(t, "timer_only", p)) for t, p in at))
+    fact("the band uses fewer bytes than drift at every period, with blocking within 0.2 pp",
+         all(kibm(c(t, "band", p)) < kibm(c(t, "drift_symmetric", p))
+             and abs(D.pct(c(t, "band", p)) - D.pct(c(t, "drift_symmetric", p))) < 0.2 for t, p in at))
+    fact("faulty trigger: a longer period lowers F_c and raises blocking on both summaries",
+         all(D.pct(c(t, "drift_drop_only", 320), "setup_failure_rate") < D.pct(c(t, "drift_drop_only", 10), "setup_failure_rate")
+             and rise(t, "drift_drop_only") > 0 for t in (E, Q)))
+
 
 def summaries():
     sec = "06-results"
@@ -196,6 +211,7 @@ def summaries():
     dr = [D.s2rows(t, trig="drift_drop_only") for t in ["mesh", "mesh_eligible", "pathlet3"]]
     need(sec, f"the three summaries block {P(D.pct(dr[0]))}, {P(D.pct(dr[1]))} and {P(D.pct(dr[2]))}")
     need(sec, f"and \\elig{{}} recovers ${D.recovery_ratio(*dr)['est']:.1f}\\%$ of the gain")
+    need(sec, f"Under symmetric drift the same summaries block {P(D.pct(m))}, {P(D.pct(e))} and {P(D.pct(q))}")
 
     need(sec, f"\\wide{{}} blocks {P(D.pct(w))} of offers and \\pathlet{{3}} {P(D.pct(q))}")
     need(sec, f"Their paired difference is {sgn(con(w, q))}")
@@ -295,7 +311,11 @@ def robust(cal):
 
     tp = lambda topo, tag: D.cell("c6topo", f"c6|{topo}|{tag}|{S}")
     gains = [D.pct(tp(x, "mesh")) - D.pct(tp(x, "pathlet3")) for x in ("net24", "net48", "usnet24")]
-    fact("PTH3 gain about 11 pp at every scale", all(10.5 <= g <= 12.0 for g in gains))
+    need(sec, f"\\pathlet{{3}} reduces blocking by ${min(gains):.1f}$ to ${max(gains):.1f}$~pp relative to \\mesh{{}}")
+    code = (D.ROOT / "scripts" / "run_paperb_rev4.py").read_text()
+    fact("the scale runs keep the default delay bound of 300 ms",
+         "d_max" not in code[code.index("def study_topologies("):code.index("STUDIES = {")]
+         and 'rc.get("d_max", 300.0)' in code)
     rr = [D.recovery_ratio(tp(x, "mesh"), tp(x, "mesh_eligible"), tp(x, "pathlet3"))["est"]
           for x in ("net24", "net48", "usnet24")]
     need(sec, f"\\elig{{}} recovers ${rr[0]:.1f}\\%$, ${rr[1]:.1f}\\%$ and ${rr[2]:.1f}\\%$ of that gain")
@@ -311,16 +331,16 @@ def search():
     a = lambda t, reg=None: D.s2rows(t) if reg is None else D.s5rows(reg, t)
     need(sec, f"\\wide{{}} blocks {mag(con(b('pathlet3'), b('mesh_widest')))} fewer offers than \\pathlet{{3}} in the primary setting")
     base = {r: con(b("mesh_widest", r), b("pathlet3", r)) for r in D.STRESS}
-    fact("baseline: five of eight settings favour WIDE", sum(c["hi"] < 0 for c in base.values()) == 5)
+    fact("baseline: five of eight settings favor WIDE", sum(c["hi"] < 0 for c in base.values()) == 5)
     need(sec, f"lowers \\pathlet{{3}} blocking by {mag(con(b('pathlet3'), a('pathlet3')))} in the primary setting")
     dl = [D.pct(b("pathlet3", r)) - D.pct(a("pathlet3", r)) for r in D.STRESS]
     need(sec, f"and by ${min(dl):.2f}$ to ${max(dl):.2f}$~pp in the stress settings")
     fact("MESH, ELIG and WIDE: four equal primary counts under the two searches",
          all(same(a(t), b(t)) for t in ["mesh", "mesh_eligible", "mesh_widest"]))
     aw = {r: con(a("mesh_widest", r), a("pathlet3", r)) for r in D.STRESS}
-    fact("aware: only tight delay and USNET favour PTH3",
+    fact("aware: only tight delay and USNET favor PTH3",
          {r for r, c in aw.items() if c["lo"] > 0} == {"tight_delay", "usnet_interior"})
-    fact("aware: two settings favour WIDE",
+    fact("aware: two settings favor WIDE",
          {r for r, c in aw.items() if c["hi"] < 0} == {"mixed_continuous", "ba_interior"})
 
     em = lambda rows: D.mean(rows, "enum_ms_per_offer")
@@ -403,6 +423,10 @@ def ledger():
     fact("both rise in all 20 worlds", fc["pos"] == 20 and bl["pos"] == 20)
     f2c = con(L(E, 2), L(E, 0), "setup_failure_rate")
     need(sec, f"adds {mag(f2c)} to $F_c$, which is ${100 * f2c['est'] / fc['est']:.1f}\\%$ of the full increase")
+    fact("more than a third of the rise in F_c comes at the default delay", f2c["est"] / fc["est"] > 1 / 3)
+    eta = [100 * D.mean(L(E, lag), "dom_eta_mean_post") for lag in (2, 100)]
+    need("01-introduction", f"omitted on average ${eta[0]:.1f}\\%$ of the record's age at the default delay and ${eta[1]:.1f}\\%$ at the longest delay we studied")
+    need("06-results", f"omit on average ${eta[0]:.1f}\\%$ of the record's age at $L_c=2$ and ${eta[1]:.1f}\\%$ at $L_c=100$")
     need(sec, f"On \\mesh{{}} the full sweep raises $F_c$ by {mag(con(L('mesh', 100), L('mesh', 0), 'setup_failure_rate'))} and blocking by {mag(con(L('mesh', 100), L('mesh', 0)))}")
     fact("immediate visibility equals zero delay in every world",
          all(same(L(t, lag, k, "no_ledger"), L(t, 0, k)) for t in ["mesh", E] for lag in (2, 25) for k in (S, M, A)))
@@ -417,6 +441,19 @@ def front():
     fact("one wide entry is about an eighth of PTH3 bytes", 0.11 <= kibm(w) / kibm(q) <= 0.14)
     need("07-discussion",f"reduced blocking by ${f2(tight['est'])}$~pp")
     need("01-introduction", f"12 domains and ${n_(1600)}$ scored requests")
+    p2, fw = D.s2rows("pathlet2"), D.s2rows("fastwide")
+    one, third = con(m, w)["est"], con(p2, q)["est"]
+    more = f"for ${100 * (kibm(q) / kibm(p2) - 1):.1f}\\%$ more bytes"
+    need("01-introduction", f"the widest crossing blocked ${one:.2f}$ percentage points (pp) fewer offers than the fastest one")
+    need("01-introduction", f"reduced blocking by ${third:.2f}$~pp {more}")
+    need("01-introduction", f"the widest crossing alone blocked {P(D.pct(w))} of the offers, against {P(D.pct(q))} for up to three pathlets. It used {share} of their bytes")
+    need("01-introduction", f"it blocked ${con(fw, q)['est']:.2f}$~pp more offers than up to three pathlets, with ${100 * (1 - kibm(fw) / kibm(q)):.1f}\\%$ fewer bytes")
+    need("06-results", f"the widest crossing blocks ${one:.2f}$~pp fewer offers than the fastest one")
+    need("06-results", f"about as many offers as up to three pathlets, with {share} of the bytes. A third pathlet saves ${third:.2f}$~pp {more}")
+    need("08-conclusion", f"the widest crossing blocked ${one:.2f}$~pp fewer offers than the fastest one")
+    fact("a cap of five changes blocking by less than 0.05 pp", abs(con(q, D.s2rows("pathlet5"))["est"]) < 0.05)
+    fact("the two aggregates publish fewer bytes than the widest entry",
+         all(kibm(D.s2rows(t)) < kibm(w) for t in ("node", "star")))
 
     te, tq = D.s5rows("tight_delay", "mesh_eligible"), D.s5rows("tight_delay", "pathlet3")
     need("07-discussion", f"\\elig{{}} came within ${f2(con(te, tq)['est'])}$~pp of \\pathlet{{3}} at ${100 * kibm(te) / kibm(tq):.0f}\\%$ of its bytes")
@@ -427,6 +464,8 @@ def front():
 
     need("06-results",f"recovers ${D.recovery_ratio(m,e,q)['est']:.1f}\\%$")
     big = con(n48("mesh_widest"), n48("pathlet3"))
+    need("06-results", f"With 48 domains and the same bound, up to three pathlets blocked ${f2(big['est'])}$~pp fewer offers than the widest crossing")
+    need("07-discussion", f"With 48 domains and the same bound of 300\\,ms, a fast and a wide pathlet blocked ${f2(con(n48('mesh_widest'), n48('fastwide'))['est'])}$~pp fewer offers than the widest one alone")
     need("07-discussion",f"led \\wide{{}} by ${f2(big['est'])}$~pp")
     base = [con(D.s5rows(r, "mesh_widest", search="baseline"), D.s5rows(r, "pathlet3", search="baseline")) for r in D.STRESS]
     prim = con(D.s2rows("mesh_widest", search="baseline"), D.s2rows("pathlet3", search="baseline"))
@@ -492,7 +531,9 @@ def retry_results():
     need('07-discussion',f"Blocking was {P(x['WIDE_3D_R3']['block_pct'])} vs.\\ {P(a['block_pct'])}")
     need('08-conclusion',f"{same} of {win} successes unique to bandwidth-aware search")
     need('letter',f"Of {win} requests admitted only by bandwidth-aware search, {same} succeeded")
-    need('highlights',f"In {same} of {win} gains")
+    need('highlights',f"{same} of {win} gains kept the same borders")
+    need('01-introduction',f"the two searches admitted the same offers on the first attempt. Of the {win} offers that only the bandwidth-aware search admitted, {same} succeeded on a retry through the same border routers")
+    need(sec,f"Of the {win} admissions unique to the bandwidth-aware search, {same} came from a retry through the same border routers")
     need('07-discussion', f"the {same} successful same-border retries in Section")
     need('07-discussion', f"by ${D.pct(D.s5rows('tight_delay','mesh_widest'))-D.pct(D.s5rows('tight_delay','pathlet3')):.2f}$~pp vs.\\ \\wide{{}} and ${D.pct(D.s5rows('tight_delay','mesh_eligible'))-D.pct(D.s5rows('tight_delay','pathlet3')):.2f}$~pp vs.\\ \\elig{{}}")
     big = lambda tag: D.cell('c6topo',f'c6|net48|{tag}|{S}')

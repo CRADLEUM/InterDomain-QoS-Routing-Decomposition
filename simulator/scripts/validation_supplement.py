@@ -157,9 +157,10 @@ The contrasts $g_1-g_3$ and $s_3-s_1$ measure the effect of retries on those gap
         value = "$" + fmt(r["mean_pp"],3) + "$"
         items.append(row(m, "$"+labels[key]+"$", value,bounds(r),
                          "$"+fmt(r["min_pp"],3)+"$", "$"+fmt(r["max_pp"],3)+"$",
-                         *counts(r), fmt(r["p"],6) if r["p"] else "---"))
+                         *counts(r), fmt(r["p"],6) if r["p"] else "n/a"))
     items += [END, r"""\note{Signs count worlds. At $M=8$ we tested $g_1-g_3$, then $s_3-s_1$ after the first test passed at 0.05.
-Each two-sided sign-flip test uses 199,999 random assignments plus the observed one. Dashes denote descriptive contrasts.}
+Each two-sided sign-flip test uses 199,999 random assignments plus the observed one. For descriptive contrasts we give no
+$p$-value (n/a).}
 \subhead{Effect of increasing the candidate limit from 8 to 64}
 """, table("llrrrrrrrr",row("Summary","Search","$R$","Mean (pp)","95\\% BCa interval",
                   "Min.","Max.","$+$","$0$","$-$"),size=9, leading=9.9)]
@@ -206,9 +207,9 @@ a fast crossing for 20 units with the widest crossing when distinct.
 with no candidate plus the share exhausting setup, up to rounding. \textbf{Denied} is the percentage of requested
 bandwidth-time lost to blocking, weighting each request by its bandwidth times requested duration.
 \textbf{Tries} counts reservation attempts per offer. $F_c$ is conditional first-attempt failure in percent.
-\note{\textbf{KiB} gives realised publication payload. \textbf{Updates} counts paid publications.
+\note{\textbf{KiB} gives realized publication payload. \textbf{Updates} counts paid publications.
 \textbf{Deferred} counts unpaid timer and drift checks, including repeated checks of the same outstanding update.
-All entries are world means. A common cap allows different realised payloads.}"""]
+All entries are world means. A common cap allows different realized payloads.}"""]
     return "\n".join(items)
 
 
@@ -269,7 +270,7 @@ def page_tests(cb):
 \heading{S5}{Experiment B \enspace Paired comparisons with P3}
 Each row compares the listed one-entry summary with P3 at the same publication ceiling and delay
 bound. The mean is comparator blocking minus P3 blocking in percentage points. A positive difference
-favours P3. The sign columns count how many of the 20 paired worlds have positive, zero or negative
+favors P3. The sign columns count how many of the 20 paired worlds have positive, zero or negative
 differences. Cap is in KiB and $D$ in milliseconds.
 \par\vspace{9pt}""",
              table("lrrlrrrrrrr",row("Demand","Cap","$D$","Comparator","Mean","95\\% BCa interval",
@@ -342,12 +343,12 @@ At commit delay $L_c$ and $R=r$, $g_r$ is P3 minus WIDE-1 blocking and $I=g_1-g_
     for i, ((name, d), r) in enumerate(cc.items()):
         if i and i % 3 == 0:
             items.append(r"\tightdivider")
-        items.append(row(labels[name], d if d else "---", "$" + fmt(r["mean_pp"], 3) + "$", bounds(r),
+        items.append(row(labels[name], d if d else "n/a", "$" + fmt(r["mean_pp"], 3) + "$", bounds(r),
                          "$" + fmt(r["min_pp"], 3) + "$", "$" + fmt(r["max_pp"], 3) + "$",
-                         *counts(r), fmt(r["p"], 6) if r["p"] else "---", r["role"].capitalize()))
+                         *counts(r), fmt(r["p"], 6) if r["p"] else "n/a", r["role"].capitalize()))
     items += [END, r"""\note{Signs count worlds. The protocol tests $I(2)-I(0)$ first and $I(0.5)-I(0)$ only if the first
 test passes at 0.05. Each two-sided sign-flip test uses 199,999 random assignments plus the observed one.
-All other rows are descriptive. Intervals are marginal, with 200,000 paired world resamples. The four sampled
+All other rows are descriptive and have no $p$-value (n/a). Intervals are marginal, with 200,000 paired world resamples. The four sampled
 commit delays do not identify a continuous or monotone response.}
 \end{document}
 """]

@@ -121,16 +121,21 @@ def claims():
     require('d','still blocked $'+f(g['g3','10']['mean_pp'])+r'$~pp more than \wide{}')
     assert float(g['g3','10']['low'])>0
     require('d','The default delay is $'+f'{100*2/HOLD:.1f}'+r'\%$ of the mean holding time')
-    for k in ('abstract','letter'):
-        require(k,'$'+f(g['I','0']['mean_pp'])+'$ points when updates were visible at once and $'
-                +f(g['I','10']['mean_pp'])+'$ points at the longest commit delay tested')
-    require('h','from '+f(g['I','0']['mean_pp'])+' to '+f(g['I','10']['mean_pp'])+' points')
+    require('letter','$'+f(g['I','0']['mean_pp'])+'$ points when updates were visible at once and $'
+            +f(g['I','10']['mean_pp'])+'$ points at the longest commit delay tested')
+    require('abstract','With later updates, retries favored extra pathlets more, from $'+f(g['I','0']['mean_pp'])
+            +'$ points without delay to $'+f(g['I','10']['mean_pp'])+'$ at the longest tested')
+    require('h',f(g['I','0']['mean_pp'])+' to '+f(g['I','10']['mean_pp'])+' points')
+    require('i','when updates were visible at once ('+one('0')+')')
+    require('i','as the commit delay grew, by '+one('10')+' at the longest delay in that experiment')
+    require('r','It was '+one('0')+' when updates were visible at once and '+one('10')+' at $L_c=10$')
     assert all(float(g['I',x]['mean_pp'])<float(g['I',y]['mean_pp']) for x,y in (('0','0.5'),('0.5','2'),('2','10')))
     require('c','it was '+one('0')+' when records were visible at once and '+one('10')+' at the longest commit delay tested')
     print('Verified',len(checks),'Experiment C statements in the article.')
 
 TEXTS={'e':'sections/06e-validation-c.tex','m':'sections/05-evaluation-setup.tex',
        'd':'sections/07-discussion.tex','c':'sections/08-conclusion.tex',
+       'i':'sections/01-introduction.tex','r':'sections/06-results.tex',
        'abstract':'Elsevier-CompElecEng_InterDomain-QoS-Routing-Decomposition.tex',
        'letter':'cover_letter_Computers_Electrical_Engineering.tex','h':'highlights.txt'}
 

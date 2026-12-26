@@ -73,7 +73,7 @@ def validate_claims():
     import json
     text={key:' '.join((PAPER/(fn+'.tex')).read_text().split()) for key,fn in
           [('a','06c-validation-a'),('b','06d-validation-b'),('d','07-discussion'),
-           ('c','08-conclusion'),('m','05-evaluation-setup')]}
+           ('c','08-conclusion'),('m','05-evaluation-setup'),('i','01-introduction'),('r','06-results')]}
     for k,f in [('abstract','Elsevier-CompElecEng_InterDomain-QoS-Routing-Decomposition.tex'),
                 ('letter','cover_letter_Computers_Electrical_Engineering.tex'),('h','highlights.txt')]:
         text[k]=' '.join((PAPER.parent/f).read_text().split())
@@ -93,14 +93,20 @@ def validate_claims():
     mech=g['8','s3-s1']
     w,p,v=(a[x,j,'8','3'] for x,j in [('wide','3D'),('p3','3D'),('p3','2D')])
     share=f"{100*float(w['mean_KiB'])/float(p['mean_KiB']):.1f}"
-    for k in ('abstract','letter','c','d'):
+    for k in ('abstract','letter','c','d','i'):
         require(k,'$'+share+r'\%$')
-    for k in ('abstract','letter','h','c'):
-        require(k,f(primary['mean_pp']))
+    require('i','They reduced blocking by $'+f(primary['mean_pp'])+'$~pp more for up to three pathlets')
+    require('letter','reduced blocking by $'+f(primary['mean_pp'])+'$ percentage points more for up to three pathlets than for the widest crossing alone')
+    require('c','reduced blocking by $'+f(primary['mean_pp'])+r'$~pp more for \pathlet{3} than for \wide{}')
     require('letter', '$['+f(primary['low'])+','+f(primary['high'])+']$')
     assert float(g['8','g1']['low'])>0 and float(g['8','g3']['low'])<0<float(g['8','g3']['high'])
-    require('abstract','up to three pathlets blocked more requests than the widest alone with one attempt, and about as many with three')
-    require('abstract','Retries reduced blocking by $'+f(primary['mean_pp'])+'$ points more for three pathlets')
+    require('abstract','At a loose delay bound, the widest pathlet alone blocked fewer requests than up to three pathlets with one attempt, '
+            'and about as many with three attempts, for $'+share+r'\%$ of the bytes')
+    require('d','It blocked fewer offers than extra pathlets with one attempt and about as many with three, and it published far fewer bytes')
+    assert float(g['8','s1']['low'])<0<float(g['8','s1']['high']) and float(g['8','s3']['low'])>0
+    require('abstract','Bandwidth-aware search helped mainly on retries')
+    require('r',f"the advantage of this search grew from ${float(g['8','s1']['mean_pp']):.3f}$~pp with one attempt to ${f(g['8','s3']['mean_pp'])}$~pp with three")
+    require('r','With one attempt they blocked $'+f(g['8','g1']['mean_pp'])+'$~pp more offers than the widest crossing alone')
     for k in ('g1','g3','g1-g3','s3-s1'): require('a',rng(g['8',k]))
     for q in (primary,mech):
         assert float(q['p'])<.001 and float(q['mean_pp'])>0
@@ -127,6 +133,13 @@ def validate_claims():
         vals=[float(q['mean_pp']) for (d,z,j,s),q in c.items() if s==t and j==h]
         require('b','$'+f(min(vals))+'$ to $'+f(max(vals))+'$')
     assert sum(float(q['p_holm'])<.05 and float(q['mean_pp'])>0 for (*_,s),q in c.items() if s=='elig')==15
+    near=[float(q['mean_pp']) for (d,z,j,s),q in c.items() if s=='wide' and j in ('100','150')]
+    far=[float(q['mean_pp']) for (d,z,j,s),q in c.items() if s=='wide' and j=='300']
+    assert min(near)>0 and sum(x<0 for x in far)==3
+    require('r','blocked $'+f(min(near))+'$ to $'+f(max(near))+r'$~pp fewer offers than the widest crossing at 100 and 150\,ms')
+    require('r','the two differed by at most $'+f(max(map(abs,far)))+'$~pp, and three of the four differences favored the widest crossing')
+    fast=[float(c['mixed',z,'300','elig']['mean_pp']) for z in ('600','1800')]
+    require('r','it blocked $'+f(min(fast))+'$ to $'+f(max(fast))+'$~pp more offers than up to three pathlets')
     sig=[k for k,q in c.items() if float(q['p_holm'])<.05 and k[-1]=='wide']
     assert len(sig)==10 and sum(k[2] in ('100','150') for k in sig)==8
     assert ('mixed','600','300','wide') in sig and ('mixed','1800','200','wide') in sig
@@ -174,15 +187,23 @@ def validate_claims():
     assert all(kib[c,'p3']>kib[c,'fastwide'] for c in DIMS[1])
     require('d',f'by ${min(pair):+.2f}$ to ${max(pair):+.2f}$~pp across the 16 settings')
     require('c','blocked up to $'+f(worst['wide'])+'$~pp more offers than the best summary')
-    require('c','positive bandwidth up to $'+f(worst['elig'])+'$~pp more')
+    require('c','the fastest crossing with free bandwidth up to $'+f(worst['elig'])+'$~pp more')
     require('c','\\fastwide{}, with at most two entries, stayed within $'+f(worst['fastwide'])+'$~pp of the best in every setting, and \\pathlet{3} within $'+f(worst['p3'])+'$~pp')
     for k in ('abstract','letter'):
         require(k,'blocked up to $'+f(worst['wide'])+'$ percentage points more requests than the best summary')
         require(k,'within $'+f(worst['fastwide'])+'$ points')
         require(k,'up to $'+f(worst['elig'])+'$')
     require('abstract','the fastest usable pathlet up to $'+f(worst['elig'])+'$')
-    require('abstract',f'Across {len(settings)} settings, the widest pathlet blocked up to')
-    require('h','within '+f(worst['fastwide'])+' points of the best summary in all 16 settings')
+    require('abstract',f'Across {len(settings)} settings, it blocked up to')
+    require('abstract','Our summary of one fast and one wide pathlet stayed within $'+f(worst['fastwide'])+'$ points')
+    require('letter','One fast and one wide crossing together stayed within $'+f(worst['fastwide'])+'$ points')
+    require('h','A fast and a wide pathlet stayed within '+f(worst['fastwide'])+f' points of the best in {len(settings)} settings')
+    require('i',f'Across the {len(settings)} settings, the widest crossing blocked up to $'+f(worst['wide'])
+            +'$~pp more offers than the best summary, and the fastest one with free bandwidth up to $'+f(worst['elig'])
+            +'$~pp. A fast and a wide pathlet together stayed within $'+f(worst['fastwide'])+'$~pp')
+    require('r','A fast and a wide pathlet together stayed within $'+f(worst['fastwide'])+f'$~pp of the best summary in all {len(settings)} settings of Experiment~B')
+    assert worst['fastwide']<min(worst['wide'],worst['elig'])
+    require('d','If the bounds are mixed or unknown, one fast and one wide pathlet together avoided the largest losses we observed')
     assert len(json.loads((ROOT/'A/parity.json').read_text())['rows'])==140
     print('Verified',len(checks),'validation claims and checked the direction of every adjusted comparison.')
 

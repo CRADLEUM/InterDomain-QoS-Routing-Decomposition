@@ -65,22 +65,23 @@ At $R=r$, $g_r$ is P3 minus WIDE-1 blocking with 3D search and $s_r$ is 2D minus
 The contrasts $g_1-g_3$ and $s_3-s_1$ measure the effect of retries on those gaps in percentage points (pp).
 \par\vspace{5pt}
 \begingroup\fontsize{9}{9.9}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrr@{}}\toprule $M$ & Contrast & Mean & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ & $p$ \\\midrule
-8 & $g_1$ & $2.358$ & $[1.709,\ 3.070]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & --- \\
-8 & $g_3$ & $-0.059$ & $[-0.427,\ 0.270]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & --- \\
+8 & $g_1$ & $2.358$ & $[1.709,\ 3.070]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & n/a \\
+8 & $g_3$ & $-0.059$ & $[-0.427,\ 0.270]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & n/a \\
 8 & $g_1-g_3$ & $2.417$ & $[1.753,\ 3.083]$ & $-2.000$ & $7.125$ & 34 & 0 & 6 & 0.000005 \\
-8 & $s_1$ & $0.005$ & $[-0.048,\ 0.081]$ & $-0.625$ & $0.938$ & 3 & 35 & 2 & --- \\
-8 & $s_3$ & $0.812$ & $[0.539,\ 1.145]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
+8 & $s_1$ & $0.005$ & $[-0.048,\ 0.081]$ & $-0.625$ & $0.938$ & 3 & 35 & 2 & n/a \\
+8 & $s_3$ & $0.812$ & $[0.539,\ 1.145]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & n/a \\
 8 & $s_3-s_1$ & $0.808$ & $[0.520,\ 1.153]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & 0.000010 \\
 \tightdivider
-64 & $g_1$ & $2.380$ & $[1.730,\ 3.108]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & --- \\
-64 & $g_3$ & $-0.030$ & $[-0.384,\ 0.284]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & --- \\
-64 & $g_1-g_3$ & $2.409$ & $[1.747,\ 3.089]$ & $-2.000$ & $7.125$ & 34 & 0 & 6 & --- \\
-64 & $s_1$ & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 & --- \\
-64 & $s_3$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
-64 & $s_3-s_1$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & --- \\
+64 & $g_1$ & $2.380$ & $[1.730,\ 3.108]$ & $-1.688$ & $7.812$ & 35 & 0 & 5 & n/a \\
+64 & $g_3$ & $-0.030$ & $[-0.384,\ 0.284]$ & $-2.938$ & $2.125$ & 22 & 2 & 16 & n/a \\
+64 & $g_1-g_3$ & $2.409$ & $[1.747,\ 3.089]$ & $-2.000$ & $7.125$ & 34 & 0 & 6 & n/a \\
+64 & $s_1$ & $0.000$ & \emph{constant} & $0.000$ & $0.000$ & 0 & 40 & 0 & n/a \\
+64 & $s_3$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & n/a \\
+64 & $s_3-s_1$ & $0.805$ & $[0.533,\ 1.137]$ & $-0.750$ & $3.688$ & 29 & 0 & 11 & n/a \\
 \bottomrule\end{tabular*}\par\endgroup
 \note{Signs count worlds. At $M=8$ we tested $g_1-g_3$, then $s_3-s_1$ after the first test passed at 0.05.
-Each two-sided sign-flip test uses 199,999 random assignments plus the observed one. Dashes denote descriptive contrasts.}
+Each two-sided sign-flip test uses 199,999 random assignments plus the observed one. For descriptive contrasts we give no
+$p$-value (n/a).}
 \subhead{Effect of increasing the candidate limit from 8 to 64}
 
 \begingroup\fontsize{9}{9.9}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule Summary & Search & $R$ & Mean (pp) & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ \\\midrule
@@ -160,9 +161,9 @@ a fast crossing for 20 units with the widest crossing when distinct.
 with no candidate plus the share exhausting setup, up to rounding. \textbf{Denied} is the percentage of requested
 bandwidth-time lost to blocking, weighting each request by its bandwidth times requested duration.
 \textbf{Tries} counts reservation attempts per offer. $F_c$ is conditional first-attempt failure in percent.
-\note{\textbf{KiB} gives realised publication payload. \textbf{Updates} counts paid publications.
+\note{\textbf{KiB} gives realized publication payload. \textbf{Updates} counts paid publications.
 \textbf{Deferred} counts unpaid timer and drift checks, including repeated checks of the same outstanding update.
-All entries are world means. A common cap allows different realised payloads.}
+All entries are world means. A common cap allows different realized payloads.}
 \newpage
 \heading{S3}{Experiment B \enspace Mixed demand}
 Offers request 10, 20 or 40 units with probabilities 0.4, 0.4 and 0.2. Expected demand is 20 units.
@@ -227,9 +228,9 @@ a fast crossing for 20 units with the widest crossing when distinct.
 with no candidate plus the share exhausting setup, up to rounding. \textbf{Denied} is the percentage of requested
 bandwidth-time lost to blocking, weighting each request by its bandwidth times requested duration.
 \textbf{Tries} counts reservation attempts per offer. $F_c$ is conditional first-attempt failure in percent.
-\note{\textbf{KiB} gives realised publication payload. \textbf{Updates} counts paid publications.
+\note{\textbf{KiB} gives realized publication payload. \textbf{Updates} counts paid publications.
 \textbf{Deferred} counts unpaid timer and drift checks, including repeated checks of the same outstanding update.
-All entries are world means. A common cap allows different realised payloads.}
+All entries are world means. A common cap allows different realized payloads.}
 \newpage
 \heading{S4}{Experiment B \enspace Outcomes by requested bandwidth}
 Each row reports three demand classes within the same mixed traffic stream. Across the 20 worlds,
@@ -301,7 +302,7 @@ entire stream and cannot be attributed to individual classes from these data.}
 \heading{S5}{Experiment B \enspace Paired comparisons with P3}
 Each row compares the listed one-entry summary with P3 at the same publication ceiling and delay
 bound. The mean is comparator blocking minus P3 blocking in percentage points. A positive difference
-favours P3. The sign columns count how many of the 20 paired worlds have positive, zero or negative
+favors P3. The sign columns count how many of the 20 paired worlds have positive, zero or negative
 differences. Cap is in KiB and $D$ in milliseconds.
 \par\vspace{9pt}
 \begingroup\fontsize{9.2}{14}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrrrrrr@{}}\toprule Demand & Cap & $D$ & Comparator & Mean & 95\% BCa interval & $+$ & $0$ & $-$ & Raw $p$ & Holm $p$ \\\midrule
@@ -396,28 +397,28 @@ and publication KiB are means across worlds.}
 At commit delay $L_c$ and $R=r$, $g_r$ is P3 minus WIDE-1 blocking and $I=g_1-g_3$, in percentage points (pp).
 \par\vspace{5pt}
 \begingroup\fontsize{9}{10.4}\selectfont\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrl@{}}\toprule Contrast & $L_c$ & Mean & 95\% BCa interval & Min. & Max. & $+$ & $0$ & $-$ & $p$ & Role \\\midrule
-$g_1$ & 0 & $-0.633$ & $[-0.959,\ -0.286]$ & $-2.875$ & $1.875$ & 8 & 1 & 31 & --- & Descriptive \\
-$g_3$ & 0 & $-0.236$ & $[-0.523,\ 0.181]$ & $-1.812$ & $3.625$ & 8 & 2 & 30 & --- & Descriptive \\
-$I$ & 0 & $-0.397$ & $[-0.691,\ -0.131]$ & $-2.562$ & $1.688$ & 12 & 7 & 21 & --- & Descriptive \\
+$g_1$ & 0 & $-0.633$ & $[-0.959,\ -0.286]$ & $-2.875$ & $1.875$ & 8 & 1 & 31 & n/a & Descriptive \\
+$g_3$ & 0 & $-0.236$ & $[-0.523,\ 0.181]$ & $-1.812$ & $3.625$ & 8 & 2 & 30 & n/a & Descriptive \\
+$I$ & 0 & $-0.397$ & $[-0.691,\ -0.131]$ & $-2.562$ & $1.688$ & 12 & 7 & 21 & n/a & Descriptive \\
 \tightdivider
-$g_1$ & 0.5 & $1.502$ & $[1.012,\ 2.000]$ & $-1.562$ & $5.812$ & 33 & 0 & 7 & --- & Descriptive \\
-$g_3$ & 0.5 & $0.047$ & $[-0.261,\ 0.370]$ & $-2.500$ & $2.375$ & 19 & 1 & 20 & --- & Descriptive \\
-$I$ & 0.5 & $1.455$ & $[0.958,\ 1.947]$ & $-1.812$ & $5.562$ & 31 & 1 & 8 & --- & Descriptive \\
+$g_1$ & 0.5 & $1.502$ & $[1.012,\ 2.000]$ & $-1.562$ & $5.812$ & 33 & 0 & 7 & n/a & Descriptive \\
+$g_3$ & 0.5 & $0.047$ & $[-0.261,\ 0.370]$ & $-2.500$ & $2.375$ & 19 & 1 & 20 & n/a & Descriptive \\
+$I$ & 0.5 & $1.455$ & $[0.958,\ 1.947]$ & $-1.812$ & $5.562$ & 31 & 1 & 8 & n/a & Descriptive \\
 \tightdivider
-$g_1$ & 2 & $2.758$ & $[2.122,\ 3.445]$ & $-0.875$ & $7.875$ & 36 & 1 & 3 & --- & Descriptive \\
-$g_3$ & 2 & $0.306$ & $[0.028,\ 0.608]$ & $-1.750$ & $2.688$ & 25 & 0 & 15 & --- & Descriptive \\
-$I$ & 2 & $2.452$ & $[1.891,\ 3.059]$ & $-0.500$ & $6.438$ & 36 & 0 & 4 & --- & Descriptive \\
+$g_1$ & 2 & $2.758$ & $[2.122,\ 3.445]$ & $-0.875$ & $7.875$ & 36 & 1 & 3 & n/a & Descriptive \\
+$g_3$ & 2 & $0.306$ & $[0.028,\ 0.608]$ & $-1.750$ & $2.688$ & 25 & 0 & 15 & n/a & Descriptive \\
+$I$ & 2 & $2.452$ & $[1.891,\ 3.059]$ & $-0.500$ & $6.438$ & 36 & 0 & 4 & n/a & Descriptive \\
 \tightdivider
-$g_1$ & 10 & $5.323$ & $[4.347,\ 6.410]$ & $0.125$ & $13.438$ & 40 & 0 & 0 & --- & Descriptive \\
-$g_3$ & 10 & $0.881$ & $[0.547,\ 1.211]$ & $-1.125$ & $3.438$ & 31 & 1 & 8 & --- & Descriptive \\
-$I$ & 10 & $4.442$ & $[3.562,\ 5.341]$ & $-1.500$ & $10.000$ & 36 & 0 & 4 & --- & Descriptive \\
+$g_1$ & 10 & $5.323$ & $[4.347,\ 6.410]$ & $0.125$ & $13.438$ & 40 & 0 & 0 & n/a & Descriptive \\
+$g_3$ & 10 & $0.881$ & $[0.547,\ 1.211]$ & $-1.125$ & $3.438$ & 31 & 1 & 8 & n/a & Descriptive \\
+$I$ & 10 & $4.442$ & $[3.562,\ 5.341]$ & $-1.500$ & $10.000$ & 36 & 0 & 4 & n/a & Descriptive \\
 \tightdivider
-$I(2)-I(0)$ & --- & $2.848$ & $[2.188,\ 3.497]$ & $-1.312$ & $6.875$ & 36 & 0 & 4 & 0.000005 & Primary \\
-$I(0.5)-I(0)$ & --- & $1.852$ & $[1.380,\ 2.391]$ & $-0.562$ & $5.812$ & 34 & 0 & 6 & 0.000005 & Second in fixed sequence \\
-$I(10)-I(2)$ & --- & $1.991$ & $[1.411,\ 2.605]$ & $-1.812$ & $6.188$ & 35 & 0 & 5 & --- & Descriptive \\
+$I(2)-I(0)$ & n/a & $2.848$ & $[2.188,\ 3.497]$ & $-1.312$ & $6.875$ & 36 & 0 & 4 & 0.000005 & Primary \\
+$I(0.5)-I(0)$ & n/a & $1.852$ & $[1.380,\ 2.391]$ & $-0.562$ & $5.812$ & 34 & 0 & 6 & 0.000005 & Second in fixed sequence \\
+$I(10)-I(2)$ & n/a & $1.991$ & $[1.411,\ 2.605]$ & $-1.812$ & $6.188$ & 35 & 0 & 5 & n/a & Descriptive \\
 \bottomrule\end{tabular*}\par\endgroup
 \note{Signs count worlds. The protocol tests $I(2)-I(0)$ first and $I(0.5)-I(0)$ only if the first
 test passes at 0.05. Each two-sided sign-flip test uses 199,999 random assignments plus the observed one.
-All other rows are descriptive. Intervals are marginal, with 200,000 paired world resamples. The four sampled
+All other rows are descriptive and have no $p$-value (n/a). Intervals are marginal, with 200,000 paired world resamples. The four sampled
 commit delays do not identify a continuous or monotone response.}
 \end{document}

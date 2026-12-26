@@ -20,7 +20,7 @@
   xticklabels={\textsc{node},\textsc{star},\textsc{elig-1},\textsc{wide-1},\textsc{p}(2),\textsc{p}(3),\textsc{p}(5),\textsc{fastwide}},
   x tick label style={rotate=30, anchor=east, font=\scriptsize},
   xmin=-0.6, xmax=7.6, ymin=-16, ymax=24, legend pos=north east,
-  extra y ticks={0}, extra y tick style={grid style={solid, black!60}},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid style={solid, black!60}},
 ]
 \addplot+[only marks, color=blue!75!black, mark=square*, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
     (-0.15,17.5312) += (0,3.1219) -= (0,2.7844)
@@ -50,7 +50,7 @@
   xlabel={Publication volume (KiB per 1{,}600 offers, log scale)},
   ylabel={Blocking (\%)},
   xmode=log, log ticks with fixed point, xtick={100,300,1000,3000},
-  xmin=120, xmax=6000, ymin=13, ymax=30,
+  xmin=85, xmax=6000, ymin=13, ymax=30,
   legend style={at={(0.98,0.68)}, anchor=north east},
 ]
 \addplot+[only marks, color=teal!75!black, mark=*, mark options={solid,fill=teal!75!black}, mark size=2.1pt] coordinates {
@@ -74,16 +74,19 @@
 };
 \addlegendentry{Timer only}
 \node[left, font=\scriptsize, text=teal!65!black] at (axis cs:1016.7,26.375) {\textsc{mesh}};
-\node[below, font=\scriptsize, text=teal!65!black] at (axis cs:1136.6,17.384) {\textsc{elig-1}};
+\node[above, font=\scriptsize, text=teal!65!black] at (axis cs:1136.6,17.384) {\textsc{elig-1}};
 \node[below, font=\scriptsize, text=teal!65!black] at (axis cs:365.4,15.731) {\textsc{wide-1}};
 \node[above, font=\scriptsize, text=teal!65!black] at (axis cs:2167.6,16.459) {\textsc{p}(2)};
 \node[below, font=\scriptsize, text=teal!65!black] at (axis cs:2977.8,15.750) {\textsc{p}(3)};
 \node[right, font=\scriptsize, text=teal!65!black] at (axis cs:3516.7,15.737) {\textsc{p}(5)};
 \node[left, font=\scriptsize, text=teal!65!black] at (axis cs:1958.7,16.194) {\textsc{fw}};
-\node[left, xshift=-2pt, font=\tiny, text=blue!70!black] at (axis cs:199.7,28.534) {\textsc{mesh}};
-\node[left, xshift=-2pt, font=\tiny, text=blue!70!black] at (axis cs:199.7,21.331) {\textsc{elig-1}};
-\node[left, xshift=-2pt, font=\tiny, text=blue!70!black] at (axis cs:199.7,16.113) {\textsc{wide-1}};
-\node[above, yshift=3pt, font=\tiny, text=blue!70!black] at (axis cs:399.4,17.594) {\textsc{p}(3)};
+\node[left, xshift=-2pt, font=\scriptsize, text=blue!70!black] at (axis cs:199.7,28.534) {\textsc{mesh}};
+\node[left, xshift=-2pt, font=\scriptsize, text=blue!70!black] at (axis cs:199.7,21.331) {\textsc{elig-1}};
+\node[left, xshift=-2pt, font=\scriptsize, text=blue!70!black] at (axis cs:199.7,16.113) {\textsc{wide-1}};
+\node[above, yshift=1pt, font=\scriptsize, text=blue!70!black] at (axis cs:327.6,18.328) {\textsc{p}(2)};
+\node[left, xshift=-2pt, font=\scriptsize, text=blue!70!black] at (axis cs:322.4,17.959) {\textsc{fw}};
+\node[above right, xshift=-3pt, font=\scriptsize, text=blue!70!black] at (axis cs:399.4,17.594) {\textsc{p}(3)};
+\node[right, xshift=2pt, font=\scriptsize, text=blue!70!black] at (axis cs:438.8,17.519) {\textsc{p}(5)};
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

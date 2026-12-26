@@ -52,7 +52,7 @@ def join(points) -> str:
 C1_STYLE = {
     "timer_only": ("Timer only", "blue!75!black", "square*"),
     "drift_symmetric": ("Symmetric drift", "teal!75!black", "*"),
-    "band": ("Utilisation band", "violet!80!black", "diamond*"),
+    "band": ("Utilization band", "violet!80!black", "diamond*"),
     "drift_drop_only": ("No zero recovery", "red!75!black", "triangle*"),
 }
 
@@ -86,7 +86,7 @@ def fig_triggers() -> str:
   xlabel={Refresh period $T_{\mathrm{adv}}$ (log scale)},
   ylabel={Conditional first-attempt failure $F_c$ (\%)},
   xmode=log, log ticks with fixed point, xtick={10,20,40,80,160,320},
-  ymin=0, ymax=30, legend pos=north west,
+  ymin=0, ymax=35, ytick={0,10,20,30}, legend pos=north west,
 ]
 """
     for mode in ["timer_only", "drift_symmetric", "drift_drop_only"]:
@@ -123,7 +123,7 @@ def fig_triggers() -> str:
 """
     for t_lbl, pos in [("0.75", "above, yshift=2pt"), ("0.50", "below, yshift=-2pt")]:
         r = D.cell("c1", f"c1|mesh_eligible|drift_symmetric|p320|t{t_lbl}|{S}")
-        body += (f"\\node[{pos}, font=\\tiny, text=teal!65!black] at "
+        body += (f"\\node[{pos}, font=\\scriptsize, text=teal!65!black] at "
                  f"(axis cs:{D.mean(r, 'pub_bytes'):.1f},{D.pct(r):.3f}) {{$\\theta={t_lbl}$}};\n")
     body += END
     return body
@@ -151,20 +151,23 @@ def fig_summaries() -> str:
     labels = {"mesh": r"\textsc{mesh}", "mesh_eligible": r"\textsc{elig-1}", "mesh_widest": r"\textsc{wide-1}",
               "pathlet2": r"\textsc{p}(2)", "pathlet3": r"\textsc{p}(3)", "pathlet5": r"\textsc{p}(5)",
               "fastwide": r"\textsc{fw}"}
-    anchor = {"mesh": "left", "mesh_eligible": "below", "mesh_widest": "below", "pathlet2": "above",
+    anchor = {"mesh": "left", "mesh_eligible": "above", "mesh_widest": "below", "pathlet2": "above",
               "pathlet3": "below", "pathlet5": "right", "fastwide": "left"}
     notes = "\n".join(
         f"\\node[{anchor[t]}, font=\\scriptsize, text=teal!65!black] at "
         f"(axis cs:{D.mean(D.s2rows(t), 'pub_bytes'):.1f},{D.pct(D.s2rows(t)):.3f}) {{{labels[t]}}};"
         for t in labels)
     t_notes = "\n".join(
-        f"\\node[{pos}, font=\\tiny, text=blue!70!black] at "
+        f"\\node[{pos}, font=\\scriptsize, text=blue!70!black] at "
         f"(axis cs:{D.mean(D.s2rows(t, S, 'timer_only'), 'pub_bytes'):.1f},{D.pct(D.s2rows(t, S, 'timer_only')):.3f}) {{{labels[t]}}};"
         for t, pos in [
             ("mesh", "left, xshift=-2pt"),
             ("mesh_eligible", "left, xshift=-2pt"),
             ("mesh_widest", "left, xshift=-2pt"),
-            ("pathlet3", "above, yshift=3pt"),
+            ("pathlet2", "above, yshift=1pt"),
+            ("fastwide", "left, xshift=-2pt"),
+            ("pathlet3", "above right, xshift=-3pt"),
+            ("pathlet5", "right, xshift=2pt"),
         ])
 
     body = PREAMBLE + r"""\begin{groupplot}[
@@ -178,7 +181,7 @@ def fig_summaries() -> str:
   xticklabels={""" + ",".join(FIG2_LABELS) + r"""},
   x tick label style={rotate=30, anchor=east, font=\scriptsize},
   xmin=-0.6, xmax=7.6, ymin=-16, ymax=24, legend pos=north east,
-  extra y ticks={0}, extra y tick style={grid style={solid, black!60}},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid style={solid, black!60}},
 ]
 """
     body += (f"\\addplot+[only marks, color=blue!75!black, mark=square*, {ERR}] coordinates {{\n    "
@@ -191,7 +194,7 @@ def fig_summaries() -> str:
   xlabel={Publication volume (KiB per 1{,}600 offers, log scale)},
   ylabel={Blocking (\%)},
   xmode=log, log ticks with fixed point, xtick={100,300,1000,3000},
-  xmin=120, xmax=6000, ymin=13, ymax=30,
+  xmin=85, xmax=6000, ymin=13, ymax=30,
   legend style={at={(0.98,0.68)}, anchor=north east},
 ]
 """
@@ -231,11 +234,11 @@ def fig_ledger() -> str:
              f"{pts(D.AGE, 'dom_eta_mean_post', 100.0)}\n}};\n")
     body += r"\nextgroupplot[" + "\n  title={(c) First-attempt failure},\n" + axis + \
         "  ylabel={$F_c$ (\\%)},\n  ymin=0, ymax=26,\n" + \
-        "  legend style={at={(0.98,0.03)}, anchor=south east, font=\\tiny, row sep=-1pt, inner sep=2pt},\n]\n"
-    for rank, label, color, mark in [(S, "Advertised-shortest", "blue!75!black", "square*"),
-                                     (M, "Max-margin", "orange!80!black", "triangle*"),
-                                     (D.AGE, "Age-aware", "teal!75!black", "*")]:
-        body += (f"\\addplot+[color={color}, mark={mark}, mark options={{solid,fill={color}}}, thick, {ERR}] coordinates {{\n    "
+        "  legend style={at={(0.98,0.03)}, anchor=south east, row sep=-1pt, inner sep=2pt},\n]\n"
+    for rank, label, color, mark, shift in [(S, "Shortest", "blue!75!black", "square*", "-2.4pt"),
+                                            (M, "Max-margin", "orange!80!black", "triangle*", "0pt"),
+                                            (D.AGE, "Age-aware", "teal!75!black", "*", "2.4pt")]:
+        body += (f"\\addplot+[xshift={shift}, color={color}, mark={mark}, mark options={{solid,fill={color}}}, thick, {ERR}] coordinates {{\n    "
                  f"{pts(rank, 'setup_failure_rate', 100.0)}\n}};\n\\addlegendentry{{{label}}}\n")
     body += END
     return body
@@ -262,7 +265,7 @@ def fig_architecture() -> str:
 ]
 \node[box] (dom) {\textbf{Domain Interiors}\\Private residual\\links ($D_0,\dots,D_{m-1}$)};
 \node[box, right=of dom] (sum) {\textbf{Summary Design}\\9 rules for\\advertising\\crossings};
-\node[box, right=of sum] (trig) {\textbf{Update Trigger}\\Timer, drift,\\utilisation band};
+\node[box, right=of sum] (trig) {\textbf{Update Trigger}\\Timer, drift,\\utilization band};
 \node[box, right=of trig] (led) {\textbf{Shared Ledger}\\Commit delay $L_c$\\($c_i = s_i + L_c$)};
 
 \node[ctrl, below=of dom] (inst) {\textbf{Installer}\\3 contracts, cap $R$\\rollback on refusal};
@@ -294,7 +297,7 @@ def fig_architecture() -> str:
 
 \begin{scope}[on background layer]
   \node[draw=blue!25, fill=blue!2, rounded corners=3pt, fit=(dom)(sum)(trig)(led),
-        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=blue!60!black, anchor=west]north west:Dissemination Plane}] {};
+        inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=blue!60!black, anchor=west, fill=white, inner sep=1.5pt, xshift=2mm]north west:Dissemination Plane}] {};
   \node[draw=teal!30, fill=teal!2, rounded corners=3pt, fit=(inst)(rank)(search)(view),
         inner sep=5.5pt, label={[font=\scriptsize\bfseries, text=teal!70!black, anchor=center, fill=white]north:Routing \& Reservation Plane}] {};
 \end{scope}

@@ -1,18 +1,20 @@
 # When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing
 
-Replication archive, version 2.0.1 (21 December 2026), for the article of
+Replication archive, version 2.0.2 (26 December 2026), for the article of
 this title by M. K. Uludag, M. Karakus, E. Guler, F. Ayaz, K. Nahrstedt
-and S. Uludag. The DOI of this version is 10.5281/zenodo.25506305. The DOI
-of all versions is 10.5281/zenodo.25405092. Version 2.0.1 corrects one
-statement of this guide about `provenance/original-SHA256SUMS`. Its
-programs and data are those of version 2.0.0. Version 1.0.0 holds earlier
+and S. Uludag. The DOI of this version is 10.5281/zenodo.25661368. The DOI
+of all versions is 10.5281/zenodo.25405092. The simulation programs and the
+run records are the same as in version 2.0.1. The figure and table sources, the
+supplement text and the programs that compare the article with the records
+now match the current text of the article. Version 1.0.0 holds earlier
 experiments that the article does not use.
 
-The archive contains the original experiment records, exploratory retry
-evidence, three independent validation experiments and the programs needed
-to recompute the numerical results. The manuscript and correspondence are
-distributed separately. Programs and data are under the MIT License
-(`LICENSE`). `CITATION.cff` gives the citation.
+The archive holds the records of all runs behind the article, the plans that
+were written before the planned runs, and the programs that recompute the
+numerical results. The runs are the original studies, the exploratory retry
+runs and Experiments A, B and C on new worlds. The manuscript and the
+correspondence are distributed separately. Programs and data are under the
+MIT License (`LICENSE`). `CITATION.cff` gives the citation.
 
 ## Verify a fresh extraction
 
@@ -50,10 +52,10 @@ All paths below are relative to `simulator/`.
 | `runs/paperb_rev4/pilot/` and `regression/` | Calibration, timing and default-option controls. |
 | `runs/paperb_rev4/tables/` and `analysis/figs/` | The original numerical table rows and four editable figure sources. |
 | `runs/paperb_rev4/rq3_replay/` | The exploratory one-attempt runs, same-state replay, examples and instructions. |
-| `runs/paperb_rev5/PLAN.md` and `PLAN.sha256` | Local prospective protocol for the independent tests, retained byte for byte. |
-| `runs/paperb_rev5/A/` | Forty paired worlds with 16 trajectories each. The parity records refer to earlier simulations, outside the 640 validation trajectories. |
+| `runs/paperb_rev5/PLAN.md` and `PLAN.sha256` | Protocol of Experiments A and B, written before their runs and kept byte for byte. |
+| `runs/paperb_rev5/A/` | Forty paired worlds with 16 trajectories each. The parity records refer to earlier simulations, outside the 640 trajectories of the experiment. |
 | `runs/paperb_rev5/B/` | Twenty other worlds with 80 trajectories each. The separate pilot comparison covers the five summaries and both ceilings. The B README defines the cost and per-class fields. |
-| `runs/paperb_rev5/PLAN_C.md` and `PLAN_C.sha256` | Local prospective protocol for Experiment C, written after A and B were complete and retained byte for byte. |
+| `runs/paperb_rev5/PLAN_C.md` and `PLAN_C.sha256` | Protocol of Experiment C, written after A and B were complete and before its own runs, and kept byte for byte. |
 | `runs/paperb_rev5/C/` | Forty further worlds with 16 trajectories each, at four commit delays. The parity and Python reference records refer to earlier worlds, outside the 640 trajectories. |
 | `runs/paperb_rev5/installers/` | Exploratory one-attempt runs under the two alternative installers on the 20 original worlds, with three-attempt reruns that reproduce Study 7. |
 | `runs/paperb_rev5/rankers/` | Exploratory one-attempt runs under max-margin ranking on the 20 original worlds, with three-attempt reruns that reproduce Study 2. |
@@ -69,7 +71,7 @@ and **3 in B**. Zero always denotes no candidate. Each B budget is an
 allowance for publication bytes with per-domain pacing. The actual bytes
 spent may differ across policies.
 
-## Rerun the independent tests
+## Rerun Experiments A, B and C
 
 Use a Linux host with g++ supporting C++17. The drivers compile into
 temporary directories. Use new destinations. Run the following from the
@@ -136,8 +138,8 @@ bash scripts/launch_rev4_arm13.sh
 
 See `runs/paperb_rev4/rq3_replay/README.md` for the replay procedure.
 The earlier option tests are available via
-`python3 -B scripts/test_rev4_options.py`. Measured operational peering and traffic data and alternative installation contracts for the new
-validation campaigns would require separate experiments.
+`python3 -B scripts/test_rev4_options.py`. The archive contains no measured
+traffic or peering data.
 
 ## Match the author package
 
@@ -163,10 +165,11 @@ python3 -B scripts/validation_c_analysis.py --paper
 
 ## Changes and provenance
 
-The new release adds the three independent grids, the exploratory installer and ranking runs, per-offer outcome codes,
-native simulation source, pilot and parity checks, numerical analysis,
-updated graphics sources and a standalone verifier. The release excludes
-machine logs, binaries, editorial files and private workflow annotations.
+Compared with version 1.0.0, the archive adds Experiments A, B and C, the
+exploratory installer and ranking runs, an outcome code for every offer of
+the new experiments, the C++ simulation source, the pilot and parity checks,
+the numerical analysis, the figure sources and a standalone verifier. It
+leaves out machine logs, binaries, editorial files and private notes.
 
 - `SHA256SUMS` fingerprints the distributed files. The historical hashes
   under `provenance/` refer to the originals before export. Use the

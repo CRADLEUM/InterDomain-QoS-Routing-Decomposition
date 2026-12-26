@@ -65,9 +65,9 @@
   xmin=0.8, xmax=130,
   ylabel={$F_c$ (\%)},
   ymin=0, ymax=26,
-  legend style={at={(0.98,0.03)}, anchor=south east, font=\tiny, row sep=-1pt, inner sep=2pt},
+  legend style={at={(0.98,0.03)}, anchor=south east, row sep=-1pt, inner sep=2pt},
 ]
-\addplot+[color=blue!75!black, mark=square*, mark options={solid,fill=blue!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+\addplot+[xshift=-2.4pt, color=blue!75!black, mark=square*, mark options={solid,fill=blue!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
     (1,1.5486) += (0,0.7363) -= (0,0.5062)
     (3,9.6444) += (0,1.6440) -= (0,1.5930)
     (6,13.3100) += (0,1.9934) -= (0,1.9538)
@@ -76,8 +76,8 @@
     (51,19.9233) += (0,2.5973) -= (0,2.6204)
     (101,20.3342) += (0,2.4918) -= (0,2.7190)
 };
-\addlegendentry{Advertised-shortest}
-\addplot+[color=orange!80!black, mark=triangle*, mark options={solid,fill=orange!80!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+\addlegendentry{Shortest}
+\addplot+[xshift=0pt, color=orange!80!black, mark=triangle*, mark options={solid,fill=orange!80!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
     (1,1.3374) += (0,0.5972) -= (0,0.4381)
     (3,7.9644) += (0,1.5675) -= (0,1.5838)
     (6,11.7896) += (0,2.1786) -= (0,1.9892)
@@ -87,7 +87,7 @@
     (101,20.7793) += (0,2.7137) -= (0,2.8050)
 };
 \addlegendentry{Max-margin}
-\addplot+[color=teal!75!black, mark=*, mark options={solid,fill=teal!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
+\addplot+[xshift=2.4pt, color=teal!75!black, mark=*, mark options={solid,fill=teal!75!black}, thick, error bars/.cd, y dir=both, y explicit, error bar style={solid}] coordinates {
     (1,1.2901) += (0,0.6125) -= (0,0.4306)
     (3,8.7206) += (0,1.7072) -= (0,1.7762)
     (6,12.1822) += (0,2.2232) -= (0,2.2170)
