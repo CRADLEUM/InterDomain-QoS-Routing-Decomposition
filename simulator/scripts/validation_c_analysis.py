@@ -123,9 +123,19 @@ def claims():
     require('d','The default delay is $'+f'{100*2/HOLD:.1f}'+r'\%$ of the mean holding time')
     require('letter','$'+f(g['I','0']['mean_pp'])+'$ points when updates were visible at once and $'
             +f(g['I','10']['mean_pp'])+'$ points at the longest commit delay tested')
-    require('abstract','With later updates, retries favored extra pathlets more, from $'+f(g['I','0']['mean_pp'])
-            +'$ points without delay to $'+f(g['I','10']['mean_pp'])+'$ at the longest tested')
-    require('h',f(g['I','0']['mean_pp'])+' to '+f(g['I','10']['mean_pp'])+' points')
+    late=('0.5','2','10')
+    assert float(g['g1','0']['high'])<0 and all(float(g['g1',k]['low'])>0 for k in late)
+    assert all(float(g['g3',k]['mean_pp'])<.2*float(g['g1',k]['mean_pp']) for k in late)
+    require('abstract','Yet extra pathlets can do harm. With loose limits, late updates and no retries, more requests fail. '
+            'Retries recover most of this loss, and immediate updates prevent it')
+    require('h','Blockchain delay can turn extra pathlets from a gain into a loss without retries. - Retries recover most of that loss')
+    require('d','With a commit delay they did, and two more attempts removed most of it')
+    write=9.472
+    require('l',f'it took ${write:.1f}$\\,s on average to write a QoS record')
+    require('l','For connections of five minutes, this gives a ratio of $'+f'{100*write/300:.1f}'+r'\%$, close to our default')
+    assert [round(write*HOLD/float(k)/60) for k in ('0.5','10')]==[19,1]
+    require('d',f'With the ${write:.1f}$\\,s measured for TRAQR')
+    require('d','from about 19 minutes down to about one minute')
     require('i','when updates were visible at once ('+one('0')+')')
     require('i','as the commit delay grew, by '+one('10')+' at the longest delay in that experiment')
     require('r','It was '+one('0')+' when updates were visible at once and '+one('10')+' at $L_c=10$')
@@ -135,7 +145,7 @@ def claims():
 
 TEXTS={'e':'sections/06e-validation-c.tex','m':'sections/05-evaluation-setup.tex',
        'd':'sections/07-discussion.tex','c':'sections/08-conclusion.tex',
-       'i':'sections/01-introduction.tex','r':'sections/06-results.tex',
+       'i':'sections/01-introduction.tex','r':'sections/06-results.tex','l':'sections/06b-ledger.tex',
        'abstract':'Elsevier-CompElecEng_InterDomain-QoS-Routing-Decomposition.tex',
        'letter':'cover_letter_Computers_Electrical_Engineering.tex','h':'highlights.txt'}
 

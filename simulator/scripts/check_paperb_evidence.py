@@ -178,6 +178,9 @@ def triggers():
     at = [(t, p) for t in (E, Q) for p in D.PERIODS]
     fact("event triggers use more bytes than the timer at every period",
          all(min(kibm(c(t, k, p)) for k in ("drift_symmetric", "band")) > kibm(c(t, "timer_only", p)) for t, p in at))
+    fact("the timer matters far less under event triggers", max(map(abs, event)) < 0.1 * min(timer))
+    for where in ("abstract", "highlights"):
+        need(where, "Event-triggered updates make timers matter less but cost more traffic")
     fact("the band uses fewer bytes than drift at every period, with blocking within 0.2 pp",
          all(kibm(c(t, "band", p)) < kibm(c(t, "drift_symmetric", p))
              and abs(D.pct(c(t, "band", p)) - D.pct(c(t, "drift_symmetric", p))) < 0.2 for t, p in at))
@@ -427,6 +430,9 @@ def ledger():
     eta = [100 * D.mean(L(E, lag), "dom_eta_mean_post") for lag in (2, 100)]
     need("01-introduction", f"omitted on average ${eta[0]:.1f}\\%$ of the record's age at the default delay and ${eta[1]:.1f}\\%$ at the longest delay we studied")
     need("06-results", f"omit on average ${eta[0]:.1f}\\%$ of the record's age at $L_c=2$ and ${eta[1]:.1f}\\%$ at $L_c=100$")
+    fact("the wait is over a third of the age at the default delay and over half at longer delays",
+         eta[0] > 100 / 3 and all(D.mean(L(E, lag), "dom_eta_mean_post") > 0.5 for lag in D.LAGS if lag > 2))
+    need("07-discussion", "In Study~4 this wait made up more than a third of a record's age at the default delay, and more than half at every longer delay")
     need(sec, f"On \\mesh{{}} the full sweep raises $F_c$ by {mag(con(L('mesh', 100), L('mesh', 0), 'setup_failure_rate'))} and blocking by {mag(con(L('mesh', 100), L('mesh', 0)))}")
     fact("immediate visibility equals zero delay in every world",
          all(same(L(t, lag, k, "no_ledger"), L(t, 0, k)) for t in ["mesh", E] for lag in (2, 25) for k in (S, M, A)))
@@ -531,7 +537,8 @@ def retry_results():
     need('07-discussion',f"Blocking was {P(x['WIDE_3D_R3']['block_pct'])} vs.\\ {P(a['block_pct'])}")
     need('08-conclusion',f"{same} of {win} successes unique to bandwidth-aware search")
     need('letter',f"Of {win} requests admitted only by bandwidth-aware search, {same} succeeded")
-    need('highlights',f"{same} of {win} gains kept the same borders")
+    fact("more than nine in ten gains of the bandwidth-aware search came from a retry", same / win > 0.9)
+    need('highlights', "Bandwidth-aware search also helps mainly there")
     need('01-introduction',f"the two searches admitted the same offers on the first attempt. Of the {win} offers that only the bandwidth-aware search admitted, {same} succeeded on a retry through the same border routers")
     need(sec,f"Of the {win} admissions unique to the bandwidth-aware search, {same} came from a retry through the same border routers")
     need('07-discussion', f"the {same} successful same-border retries in Section")

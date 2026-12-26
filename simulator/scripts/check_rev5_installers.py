@@ -113,7 +113,6 @@ def claims(res):
     base = PAPER.parent
     files = {"r": "sections/06-results.tex", "d": "sections/07-discussion.tex",
              "c": "sections/08-conclusion.tex", "i": "sections/01-introduction.tex",
-             "abstract": "Elsevier-CompElecEng_InterDomain-QoS-Routing-Decomposition.tex",
              "letter": "cover_letter_Computers_Electrical_Engineering.tex"}
     text = {k: " ".join((base / v).read_text().split()) for k, v in files.items()}
     done = []
@@ -144,7 +143,6 @@ def claims(res):
     assert e2e["I"]["lo"] < 0 < e2e["I"]["hi"]
     need("c", f"the retry effect was {pp(e2e['I'])} in exploratory runs, with an interval that includes zero")
     need("i", "In exploratory runs under an end-to-end delay check, it was absent")
-    need("abstract", "An end-to-end delay check removed this effect")
     need("letter", f"end-to-end delay check it was ${f2(e2e['I']['est'])}$ points")
     return len(done)
 

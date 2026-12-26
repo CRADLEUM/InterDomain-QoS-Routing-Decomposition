@@ -93,18 +93,19 @@ def validate_claims():
     mech=g['8','s3-s1']
     w,p,v=(a[x,j,'8','3'] for x,j in [('wide','3D'),('p3','3D'),('p3','2D')])
     share=f"{100*float(w['mean_KiB'])/float(p['mean_KiB']):.1f}"
-    for k in ('abstract','letter','c','d','i'):
+    for k in ('letter','c','d','i'):
         require(k,'$'+share+r'\%$')
     require('i','They reduced blocking by $'+f(primary['mean_pp'])+'$~pp more for up to three pathlets')
     require('letter','reduced blocking by $'+f(primary['mean_pp'])+'$ percentage points more for up to three pathlets than for the widest crossing alone')
     require('c','reduced blocking by $'+f(primary['mean_pp'])+r'$~pp more for \pathlet{3} than for \wide{}')
     require('letter', '$['+f(primary['low'])+','+f(primary['high'])+']$')
     assert float(g['8','g1']['low'])>0 and float(g['8','g3']['low'])<0<float(g['8','g3']['high'])
-    require('abstract','At a loose delay bound, the widest pathlet alone blocked fewer requests than up to three pathlets with one attempt, '
-            'and about as many with three attempts, for $'+share+r'\%$ of the bytes')
+    assert float(share)<20
+    require('abstract','Under loose delay limits, the widest pathlet alone usually serves about as many requests as up to three, with far less traffic')
+    require('h','At loose delay limits, the widest pathlet alone does about as well as up to three')
     require('d','It blocked fewer offers than extra pathlets with one attempt and about as many with three, and it published far fewer bytes')
     assert float(g['8','s1']['low'])<0<float(g['8','s1']['high']) and float(g['8','s3']['low'])>0
-    require('abstract','Bandwidth-aware search helped mainly on retries')
+    require('abstract','Bandwidth-aware search also helps mainly on retries')
     require('r',f"the advantage of this search grew from ${float(g['8','s1']['mean_pp']):.3f}$~pp with one attempt to ${f(g['8','s3']['mean_pp'])}$~pp with three")
     require('r','With one attempt they blocked $'+f(g['8','g1']['mean_pp'])+'$~pp more offers than the widest crossing alone')
     for k in ('g1','g3','g1-g3','s3-s1'): require('a',rng(g['8',k]))
@@ -171,9 +172,23 @@ def validate_claims():
     worst={s:max(gap[s].values()) for s in TAGS}
     single=[(blocked[k,'wide']-blocked[k,'elig'])/320 for k in settings]
     assert all((x>0)==(k[2] in (100,150)) for k,x in zip(settings,single))
+    require('abstract','Under tight limits, a fast pathlet is the better single choice')
     require('b','ranged from $'+f(min(map(abs,single)))+'$ to $'+f(max(map(abs,single)))+'$~pp. A domain')
     require('b',r'\wide{} blocked up to $'+f(worst['wide'])+r'$~pp more and \elig{} up to $'+f(worst['elig'])+'$~pp more')
-    require('b','by up to $'+f(max(min(gap['wide'][k],gap['elig'][k]) for k in settings))+'$~pp. With at most two entries')
+    one={k:min(gap['wide'][k],gap['elig'][k]) for k in settings}
+    assert all(max(DIMS[2],key=lambda h:one[d,t,h])==150 for d,t in itertools.product(*DIMS[:2]))
+    mid,loose=([v for k,v in one.items() if k[2]==h] for h in (150,300))
+    span='$'+f(min(mid))+'$ to $'+f(max(mid))+'$~pp'
+    better='the better single crossing blocked '+span+' more offers than the best summary'
+    require('b','by up to $'+f(max(one.values()))+r'$~pp. This gap was largest at 150\,ms in all four combinations of demand and ceiling, with '
+            +span+', and at most $'+f(max(loose))+r'$~pp at 300\,ms. With at most two entries')
+    require('i',r'Extra pathlets helped most at the bound of 150\,ms, between these extremes. There, even '+better
+            +r'. At 300\,ms this gap was at most $'+f(max(loose))+'$~pp')
+    require('r',r'Extra pathlets helped most at 150\,ms, between the tightest and the loosest bounds. There, even '+better)
+    require('d','The better of the two blocked '+span+' more offers than the best summary')
+    require('c',r'Extra pathlets helped most at 150\,ms. There, even '+better)
+    require('letter',r'Extra pathlets helped most at a delay bound of 150\,ms, between the tightest and the loosest bounds')
+    require('abstract','Extra pathlets help most between these extremes')
     require('b','within $'+f(worst['fastwide'])+'$~pp of the best summary in every setting')
     require('b','stayed within $'+f(worst['p3'])+'$~pp. The mean blocking')
     pair=[(blocked[k,'fastwide']-blocked[k,'p3'])/320 for k in settings]
@@ -189,15 +204,12 @@ def validate_claims():
     require('c','blocked up to $'+f(worst['wide'])+'$~pp more offers than the best summary')
     require('c','the fastest crossing with free bandwidth up to $'+f(worst['elig'])+'$~pp more')
     require('c','\\fastwide{}, with at most two entries, stayed within $'+f(worst['fastwide'])+'$~pp of the best in every setting, and \\pathlet{3} within $'+f(worst['p3'])+'$~pp')
-    for k in ('abstract','letter'):
-        require(k,'blocked up to $'+f(worst['wide'])+'$ percentage points more requests than the best summary')
-        require(k,'within $'+f(worst['fastwide'])+'$ points')
-        require(k,'up to $'+f(worst['elig'])+'$')
-    require('abstract','the fastest usable pathlet up to $'+f(worst['elig'])+'$')
-    require('abstract',f'Across {len(settings)} settings, it blocked up to')
-    require('abstract','Our summary of one fast and one wide pathlet stayed within $'+f(worst['fastwide'])+'$ points')
+    require('letter','blocked up to $'+f(worst['wide'])+'$ percentage points more requests than the best summary')
+    require('letter','up to $'+f(worst['elig'])+'$')
+    assert worst['fastwide']<1
+    require('abstract','One fast and one wide pathlet, the pair we propose, stay close to the best at every tested limit')
+    require('h','One fast and one wide pathlet stay close to the best at every tested delay limit')
     require('letter','One fast and one wide crossing together stayed within $'+f(worst['fastwide'])+'$ points')
-    require('h','A fast and a wide pathlet stayed within '+f(worst['fastwide'])+f' points of the best in {len(settings)} settings')
     require('i',f'Across the {len(settings)} settings, the widest crossing blocked up to $'+f(worst['wide'])
             +'$~pp more offers than the best summary, and the fastest one with free bandwidth up to $'+f(worst['elig'])
             +'$~pp. A fast and a wide pathlet together stayed within $'+f(worst['fastwide'])+'$~pp')

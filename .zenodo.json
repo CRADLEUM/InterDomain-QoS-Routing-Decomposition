@@ -1,8 +1,8 @@
 {
-  "title": "When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing: Replication Archive",
+  "title": "When Do More Pathlets Help? Search, Retries and Stale State in QoS Routing for Multi-Domain SDN: Replication Archive",
   "upload_type": "software",
-  "version": "2.0.2",
-  "description": "Replication archive for the article 'When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing' (Uludag et al., 2026). It contains the inter-domain pathlet simulator with a modeled ledger commit delay, the protocols of three planned experiments (A, B and C) on new simulated internetworks, the records of 15,860 earlier trajectories, an outcome code for every offer in the 2,880 trajectories of these experiments, exploratory installer and ranking runs, the native C++ validation driver, the analysis and table sources, and a standalone verifier that recomputes the reported numbers. Version 1.0.0 holds earlier experiments that the article does not use. Supported in part by TUBITAK project 120E448.",
+  "version": "2.0.3",
+  "description": "Replication archive for the article 'When Do More Pathlets Help? Search, Retries and Stale State in QoS Routing for Multi-Domain SDN' (Uludag et al., 2026). It contains the inter-domain pathlet simulator with a modeled ledger commit delay, the protocols of three planned experiments (A, B and C) on new simulated internetworks, the records of 15,860 earlier trajectories, an outcome code for every offer in the 2,880 trajectories of these experiments, exploratory installer and ranking runs, the native C++ validation driver, the analysis and table sources, and a standalone verifier that recomputes the reported numbers. Version 1.0.0 holds earlier experiments that the article does not use. Supported in part by TUBITAK project 120E448.",
   "creators": [
     {
       "name": "Uludag, Mehmed Kerem",
@@ -32,6 +32,7 @@
   "license": "MIT",
   "keywords": [
     "inter-domain routing",
+    "multi-domain SDN",
     "QoS routing",
     "topology aggregation",
     "stale link state",
@@ -43,7 +44,7 @@
   "related_identifiers": [
     {
       "relation": "isSupplementTo",
-      "identifier": "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposition/tree/v2.0.2",
+      "identifier": "https://github.com/CRADLEUM/InterDomain-QoS-Routing-Decomposition/tree/v2.0.3",
       "scheme": "url"
     }
   ]

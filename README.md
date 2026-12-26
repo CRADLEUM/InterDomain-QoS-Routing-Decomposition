@@ -1,13 +1,13 @@
-# When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing
+# When Do More Pathlets Help? Search, Retries and Stale State in QoS Routing for Multi-Domain SDN
 
-Replication archive, version 2.0.2 (26 December 2026), for the article of
+Replication archive, version 2.0.3 (26 December 2026), for the article of
 this title by M. K. Uludag, M. Karakus, E. Guler, F. Ayaz, K. Nahrstedt
-and S. Uludag. The DOI of this version is 10.5281/zenodo.25661368. The DOI
-of all versions is 10.5281/zenodo.25405092. The simulation programs and the
-run records are the same as in version 2.0.1. The figure and table sources, the
-supplement text and the programs that compare the article with the records
-now match the current text of the article. Version 1.0.0 holds earlier
-experiments that the article does not use.
+and S. Uludag. The DOI of this version is 10.5281/zenodo.25665463. The DOI
+of all versions is 10.5281/zenodo.25405092. This version carries the new title
+of the article. The simulation programs, the run records and the numerical
+results are the same as in version 2.0.2. The programs that compare the
+article with the records match the text of the article of 26 December 2026.
+Version 1.0.0 holds earlier experiments that the article does not use.
 
 The archive holds the records of all runs behind the article, the plans that
 were written before the planned runs, and the programs that recompute the

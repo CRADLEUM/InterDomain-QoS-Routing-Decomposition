@@ -90,7 +90,7 @@ PRE = r"""\documentclass[10pt,a4paper]{article}
 \usepackage[margin=17mm,top=20mm,bottom=19mm,headheight=20pt,headsep=17pt,footskip=24pt]{geometry}
 \usepackage{newtxtext,newtxmath,booktabs,fancyhdr,xcolor,microtype}
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={When Do More Pathlets Help? Search, Retries and Stale State in Inter-Domain QoS Routing},pdfsubject={Supplementary tables for Experiments A, B and C},pdfauthor={}}
+\hypersetup{pdftitle={When Do More Pathlets Help? Search, Retries and Stale State in QoS Routing for Multi-Domain SDN},pdfsubject={Supplementary tables for Experiments A, B and C},pdfauthor={}}
 \pdfstringdefDisableCommands{\def\enspace{ }}
 \definecolor{ink}{HTML}{193B50}
 \definecolor{muted}{HTML}{435965}
@@ -102,7 +102,7 @@ PRE = r"""\documentclass[10pt,a4paper]{article}
 \fancyhf{}
 \fancyhead[L]{\color{muted}\footnotesize\scshape When Do More Pathlets Help?}
 \fancyhead[R]{\color{muted}\footnotesize Numerical supplement}
-\fancyfoot[L]{\color{muted}\footnotesize Inter-domain QoS routing}
+\fancyfoot[L]{\color{muted}\footnotesize QoS routing for multi-domain SDN}
 \fancyfoot[R]{\color{ink}\footnotesize S\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height\headrulewidth\hfill}}
@@ -114,7 +114,7 @@ PRE = r"""\documentclass[10pt,a4paper]{article}
 \newcommand{\topline}[1]{{\color{ink}\bfseries #1}}
 \begin{document}
 {\fontsize{15}{17}\selectfont\color{ink}\bfseries When Do More Pathlets Help?\\
-Search, Retries and Stale State in Inter-Domain QoS Routing\par}
+Search, Retries and Stale State in QoS Routing for Multi-Domain SDN\par}
 \vspace{5pt}
 \pdfbookmark[1]{S1. Search and reservation attempts}{S1}
 \subhead{S1. Experiment A \enspace Search and reservation attempts}

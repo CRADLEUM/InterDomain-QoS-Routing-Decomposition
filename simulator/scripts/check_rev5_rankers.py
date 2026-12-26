@@ -87,7 +87,6 @@ def claims(res):
     files = {"s": "sections/05-evaluation-setup.tex", "r": "sections/06-results.tex",
              "d": "sections/07-discussion.tex", "c": "sections/08-conclusion.tex",
              "i": "sections/01-introduction.tex",
-             "abstract": "Elsevier-CompElecEng_InterDomain-QoS-Routing-Decomposition.tex",
              "letter": "cover_letter_Computers_Electrical_Engineering.tex"}
     text = {k: " ".join((PAPER / v).read_text().split()) for k, v in files.items()}
     done = []
@@ -120,7 +119,6 @@ def claims(res):
     need("d", f"the retry effect was {pp(m['I'])} under max-margin ranking against {pp(s['I'])}")
     need("i", f"It was also smaller under max-margin ranking ({both} on the original internetworks)")
     need("c", f"It was also smaller under max-margin ranking, {pp(m['I'])} against {pp(s['I'])}")
-    need("abstract", "and max-margin ranking reduced it (exploratory)")
     need("letter", "It was also smaller under max-margin ranking")
     return len(done)
 
